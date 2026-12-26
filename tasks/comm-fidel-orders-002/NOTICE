@@ -1,0 +1,19 @@
+Third-party material in comm-fidel-orders-002
+
+HHD-Ethiopic v1.0 (25 May 2023)
+https://zenodo.org/records/7978722
+DOI 10.5281/zenodo.7978722
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The deposit is attributed to anonymous-Author.  The associated study is by
+Birhanu Hailu Belay and colleagues.  Its test manuscript images and published
+transcriptions supply the task material.
+
+Sixteen lines from the test_rand split are rearranged onto two comparison
+plates, enlarged with nearest-neighbor interpolation, and binarized as in the
+published source scans.  Seventeen positions discussed in authoring/README.md
+are marked with small editorial dashes beneath the writing.  The lookup table
+and the conversion to syllable-order digits were added for this task.  The
+underlying writing is not retouched or rewritten.  See solution/derivation.md
+for the source-line identifiers and the displayed orders.
