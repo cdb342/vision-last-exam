@@ -1,0 +1,33 @@
+schema_version="1.4"
+artifacts=[{source="/workspace/answer.json",destination="answer.json"}]
+[task]
+name="vle/comm-inscription-register-001"
+version="0.3.0"
+description="Reconstruct a diplomatic glyph register for two Greek wall inscriptions"
+keywords=["vle","real","D11","comm"]
+[metadata]
+benchmark="Vision's Last Exam (VLE)"
+domain="D11 Human Communication"
+capability="III. Super-Decoding"
+modality="multi_image"
+source_platform="Bessarion / Sfikas et al. (DAS 2024)"
+source_id="Bessarion@34f693d-epigrafi2-DSC_0381"
+source_license="CC-BY-SA-4.0"
+face_policy="strict_zero_face"
+audio_removed=true
+image_count=3
+image_resolution="1580x2160"
+reward_rule="Recover at least 24 of 27 complete inscription excerpts including their division into outlined groups."
+[agent]
+timeout_sec=7200
+[environment]
+build_timeout_sec=600
+cpus=4
+memory_mb=8192
+storage_mb=10240
+workdir="/workspace"
+network_mode="public"
+[verifier]
+timeout_sec=120
+environment_mode="shared"
+user="root"

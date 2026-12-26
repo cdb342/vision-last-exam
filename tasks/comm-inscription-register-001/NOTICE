@@ -1,0 +1,23 @@
+Third-party material in comm-inscription-register-001
+
+The Bessarion dataset, DAS 2024
+Giorgos Sfikas, Panagiotis Dimitrakopoulos, George Retsinas,
+Christophoros Nikou and Pinelopi Kitsiou
+https://www.cs.uoi.gr/~sfikas/DAS2024-bessarion.pdf
+https://github.com/Archaeocomputers/Bessarion/tree/34f693d11a5d76a4d0f7ad6edfd2c46b974e2da2
+Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The source photographs are epigrafi2 at Agia Triada, Molyvdoskepasti, and
+DSC_0381 at Moni XX, Gkrimpovo.  The corresponding PAGE XML files provide the
+Word and Glyph polygons and transcriptions.  Both annotation levels were
+created within the same Bessarion project; no claim is made that independent
+epigraphers supplied separate readings.
+
+The task crops selected words, applies grayscale conversion, one-percent
+contrast stretching and Lanczos scaling, and places the original photograph
+beside a copy with alternating red and blue outlines from the PAGE Glyph
+polygons.  The derived worksheets, crop records, group readings and tally
+remain available under CC BY-SA 4.0.  Attribution and the same license must
+be preserved for adaptations.  See authoring/README.md and
+solution/derivation.md for the selected identifiers, coordinates and groups.
