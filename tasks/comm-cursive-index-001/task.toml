@@ -1,0 +1,33 @@
+schema_version="1.4"
+artifacts=[{source="/workspace/answer.json",destination="answer.json"}]
+[task]
+name="vle/comm-cursive-index-001"
+version="0.6.0"
+description="Recover broken index entries from historical cursive Japanese"
+keywords=["vle","palaeography","D11","comm"]
+[metadata]
+benchmark="Vision's Last Exam (VLE)"
+domain="D11 Human Communication"
+capability="I. Micro-Perception"
+modality="multi_image"
+source_platform="CODH / NIJL"
+source_id="doi:10.20676/00000340 / 200022050 v2"
+source_license="CC-BY-SA-4.0"
+face_policy="strict_zero_face"
+audio_removed=true
+image_count=2
+image_resolution="2404x3527..2410x3562"
+reward_rule="All 14 entries of four kana each must match exactly at all 56 positions."
+[agent]
+timeout_sec=7200
+[environment]
+build_timeout_sec=600
+cpus=4
+memory_mb=8192
+storage_mb=10240
+workdir="/workspace"
+network_mode="public"
+[verifier]
+timeout_sec=120
+environment_mode="shared"
+user="root"
