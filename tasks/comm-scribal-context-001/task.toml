@@ -2,7 +2,7 @@ schema_version="1.4"
 artifacts=[{source="/workspace/answer.json",destination="answer.json"}]
 [task]
 name="vle/comm-scribal-context-001"
-version="0.3.0"
+version="0.4.0"
 description="Restore a medieval concordance of signs in context"
 keywords=["vle","real","D11","comm"]
 [metadata]
@@ -17,7 +17,7 @@ face_policy="strict_zero_face"
 audio_removed=true
 image_count=2
 image_resolution="3200x880..3175x737"
-reward_rule="Restore the ordered sign contexts on eight lines. Weighted edit cost may not exceed 17 percent of the reference count."
+reward_rule="All 81 sign types and their four context letters must match exactly in reading order."
 [agent]
 timeout_sec=7200
 [environment]

@@ -1,6 +1,6 @@
 # 缩写上下文索引
 
-图 A 是 6025_0010-0 的 (470,2600,3670,3480) 区域，图 B 是 6025_0012-0 的 (455,613,3630,1350) 区域，右下不含。八行均在 ALTO 和随附 TXT 中逐字对勘，来自同一学术发布。每行建立未展开的底字串，记录标记位置。M 对应 U+0303、U+033E。V 为上标元音。D 为 U+F1AC。剩余类别对应题面字形。每条截取左右各两个底字母，行界补下划线。M 和 V 接受左右各一位的附着位置。不同标记不占字母位置。看不清的字母若只影响一个上下文字符，计半个错误。
+图 A 是 6025_0010-0 的 (470,2600,3670,3480) 区域，图 B 是 6025_0012-0 的 (455,613,3630,1350) 区域，右下不含。八行均在 ALTO 和随附 TXT 中逐字对勘，来自同一学术发布。每行建立未展开的底字串，记录标记位置。M 包括 U+0303、U+033E、U+1DD1。V 为上标元音。D 为 U+F1AC。剩余类别对应题面字形。每条截取左右各两个底字母，行界补下划线。题面列出每个标记前的底字母数，避免浮标归属歧义。不同标记不占字母位置。每个字符均须正确。
 
 |序|页|原行序|行 ID|学术转写|底字串|索引|
 |---|---|---|---|---|---|---|
@@ -13,4 +13,4 @@
 |7|12|3|eSc_line_5933c81c|hoc płuere.recipiat coclear unũ ⁊ ponat supͣ pͧnas in olla.ꝑua cooꝑta.⁊ ꝑ|hocpluererecipiatcoclearunuponatsuppnasinollapuacooptap|plSue nuMpo nuEpo upVpn ppVna apSua opSta taEp_ apS__|
 |8|12|4|eSc_line_4d80f4c8|embotũ recipiat fumũ infra matricẽ.⁊ hec fiat.ꝑ.ii.uł.iii.dies : Si|emboturecipiatfumuinframatricehecfiatpiiuliiidiessi|tuMre muMin ceMhe ceEhe tpSii ulSii|
 
-共 81 组。以半分为单位，允许的最高代价为 13.5。
+共 81 组。逐项精确匹配。

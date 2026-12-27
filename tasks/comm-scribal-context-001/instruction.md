@@ -14,9 +14,20 @@ Sign codes
 - D — baseline or descending 3-shaped abbreviation tail, for example after b or s.
 - R — 2-like rum ending ꝵ with a long stroke across its tail.
 
-For floating M or V marks, the same context taken one base position to the left or right of the reference attachment is also accepted. Index the entire line identified by the approximate baseline endpoints below. Coordinates are original pixels in A.jpg and B.jpg, measured rightward and downward from the upper left. Ignore other lines, including stray ascenders or descenders.
+Use the following attachment offsets for all signs, including floating marks. Each number is the count of normalized base letters before one sign in that line. Count a struck base itself before its sign. Independent signs add no base letter. Read marks with equal offsets in written order, stroke before superscript. The numbers locate context windows only. Infer the sign types and letters from the images. For example, offset 2 in the hypothetical base string "abcd" places a sign between "ab" and "cd".
 
-Write /workspace/answer.json as a JSON array of eight arrays in the order given. Each line must have 1 to 30 five-character entries in reading order. The score uses minimum-cost sequence alignment separately per line. A missing entry, an extra entry or a wrong code costs 1. For the correct code, a single incorrect context character costs 0.5 and two or more cost 1. The total cost must not exceed 17 percent of the reference entry count.
+Line 1   3 4 7 10 15 15 22 22 23 33 41 45 46 46
+Line 2   4 12 15 25 28 30 36 40 40 42 42 47
+Line 3   7 8 8 9 10 10 28 34 37
+Line 4   1 15 30 35 39 42
+Line 5   2 3 5 8 14 17 26 32 34 37 38 40 40 44 46
+Line 6   1 9 14 17 21 34 36 42 47 51
+Line 7   5 27 27 35 36 46 52 54 55
+Line 8   6 18 30 30 38 42
+
+Index the entire line identified by the approximate baseline endpoints below. Coordinates are original pixels in A.jpg and B.jpg, measured rightward and downward from the upper left. Ignore other lines, including stray ascenders or descenders.
+
+Write /workspace/answer.json as a JSON array of eight arrays in the order given. Give one five-character entry per offset in the stated order, with no extra or missing entries. All 81 sign types and their four context letters must match exactly in reading order.
 
 1. A (171,176) to (2988,261)
 2. A (171,337) to (2921,418)

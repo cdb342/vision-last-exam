@@ -19,6 +19,4 @@ Changes
 The two excerpts were cropped at original scale, converted to grayscale
 and re-encoded as JPEG without EXIF. Eight lines of transcription were
 used to derive ordered five-character entries. The adaptation groups
-signs into eight classes, normalizes base letters and permits adjacent
-attachment positions for floating marks. See authoring/README.md for
-the original file hashes and reproduction instructions.
+signs into eight classes, normalizes base letters and supplies the attachment offsets for all signs. No alternative offsets are accepted. Source hashes appear in authoring/README.md.
