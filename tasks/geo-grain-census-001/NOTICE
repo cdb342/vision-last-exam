@@ -1,0 +1,16 @@
+ImageGrains 2.0 dataset, version v2, 15 December 2025
+David Mair, Ariel do Prado, Philippos Garefalakis, Amanda Lily Wild,
+Fanny Ville, Bennet Schuster, Jürgen Österle, Stefano Claudio Fabbri,
+Camille Litty, Stefan Achleitner, Sebastian Leistner, Clemens Hiller
+and Fritz Schlunegger.
+https://doi.org/10.5281/zenodo.17866827
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+CT fields David0011_1, David0013_1, David0015_1 and David0056_1 from
+IG2_data.zip (field/pebble/CT). Converted the JPEGs to grayscale PNGs
+and added an outline example. Derived a seeded inventory from the supplied
+instance masks by filling enclosed background components of up to two pixels,
+filtering and matching neighboring sections and extracting exterior contours.
+The matching, selection and scoring rules are the contributor's own.
+No endorsement by the original authors is implied.
