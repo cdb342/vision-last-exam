@@ -1,0 +1,2 @@
+Hodan et al., T-LESS, WACV 2017. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . https://huggingface.co/datasets/bop-benchmark/tless primesense BOP19 scene 19 frames 140,1,128,145,150,263,278,387,394,401,411,435. Added labels in key. The inspection trace is a pixel-space planning constraint. Truth disks derived from official visible masks.
+T-LESS by Hodan et al. Images are reproduced with labels on the reference frame only. https://bop.felk.cvut.cz/datasets/

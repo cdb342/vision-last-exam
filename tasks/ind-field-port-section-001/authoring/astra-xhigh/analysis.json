@@ -1,0 +1,19 @@
+{
+  "total": 44,
+  "errors": {
+    "1BCG": "1C misses the radius-5 support at (387,253)",
+    "1AEI": "1A misses the radius-5 support at (324,130)",
+    "3AFG": "3G misses the radius-5 support at (316,363)",
+    "3DGI": "3I misses the radius-5 support at (476,378)",
+    "5AFG": "5G misses the radius-5 support at (508,192)",
+    "5ADI": "5D misses the radius-5 support at (327,297)",
+    "7EFI": "7F misses the radius-5 support at (321,226)",
+    "7AFI": "7F misses the radius-5 support at (321,226)",
+    "8CGH": "8G misses the radius-5 support at (300,194)",
+    "8BCG": "8B misses the radius-5 support at (316,260)",
+    "9FGI": "9G misses the radius-5 support at (388,204)",
+    "9FGH": "9G misses the radius-5 support at (389,202)",
+    "11DHI": "11H misses the radius-5 support at (470,233)",
+    "11BDF": "11F misses the radius-5 support at (188,224)"
+  }
+}
