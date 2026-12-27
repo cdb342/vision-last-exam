@@ -2,7 +2,7 @@ schema_version="1.4"
 artifacts=[{source="/workspace/answer.json",destination="answer.json"}]
 [task]
 name="vle/comm-inscription-register-001"
-version="0.3.0"
+version="0.4.0"
 description="Reconstruct a diplomatic glyph register for two Greek wall inscriptions"
 keywords=["vle","real","D11","comm"]
 [metadata]
@@ -17,7 +17,7 @@ face_policy="strict_zero_face"
 audio_removed=true
 image_count=3
 image_resolution="1580x2160"
-reward_rule="Recover at least 24 of 27 complete inscription excerpts including their division into outlined groups."
+reward_rule="All 27 rows must match exactly, including each letter and every group boundary."
 [agent]
 timeout_sec=7200
 [environment]

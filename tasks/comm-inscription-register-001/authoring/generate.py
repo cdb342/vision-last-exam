@@ -64,34 +64,3 @@ for code,(page,words) in plates.items():
 allletters=collections.Counter(''.join(u for v in ans.values() for u in v))
 tally=' '.join(c+str(allletters[c]) for c in alphabet if allletters[c])
 (out/'gt.json').write_text(json.dumps(ans,ensure_ascii=False))
-(out/'meta.json').write_text(json.dumps(dict(title='Reconstruct a diplomatic glyph register for two Greek wall inscriptions',slug='comm-inscription-register-001',source_platform='Bessarion / Sfikas et al. (DAS 2024)',source_id='Bessarion@34f693d-epigrafi2-DSC_0381',source_license='CC-BY-SA-4.0',capability='III. Super-Decoding',rule='Recover at least 24 of 27 complete inscription excerpts including their division into outlined groups.')))
-(out/'instruction.md').write_text("""Reconstruct the readings of a lost Greek epigraphic register. A.jpg, B.jpg and C.jpg each have nine horizontal rows. A is from one site and B and C are from a second site. In every row the left photograph shows the original writing. The right repeats it with a thin outline around each group of letters to be read. Read only those outlined groups, from left to right. Their outlines alternate red and blue, starting with red. Ignore anything outside the outlines. The two copies have identical scale.
-
-Give the one to four letters represented by each group in their order in the word. Watch for shared strokes, inserted or superscript letters, conventional scribal signs and cursive forms. Some excerpts contain shortened words. Do not supply missing letters from the full word. Preserve the actual spelling, even for homophones and names. Ignore accents, breathings, abbreviation bars and punctuation. Use uppercase Greek ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ with Σ for lunate and final sigma. Separate adjacent groups with one ASCII period. For example, a row containing a single Κ, a combined ΑΙ and a final Σ would read "Κ.ΑΙ.Σ".
-
-The numbers of groups per row, from top down, are
-"""+'\n'.join(counts)+"""
-
-Here is the total number of occurrences of each letter over all 27 rows together. This is a reading aid, not a separate scoring condition.
-"""+tally+"""
-
-Write /workspace/answer.json as a JSON object with exactly the keys "A", "B", "C". Each value must be an array of nine strings in top-to-bottom order. Use one string per row with periods as shown and no spaces. At least 24 of the 27 rows must be correct in full, including the grouping.""")
-(out/'judge.py').write_text("""def judge(answer,gt):
- if type(answer)!=dict or set(answer)!=set(gt):return False
- n=0
- for k,rows in gt.items():
-  if type(answer[k])!=list or len(answer[k])!=9:return False
-  for a,b in zip(answer[k],rows):
-   if type(a)!=str or not 1<=len(a)<=64:return False
-   if any(not 1<=len(v)<=4 or any(c not in 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ' for c in v) for v in a.split('.')):return False
-   n+=int(a==b)
- return n>=24
-""")
-(out/'notes.md').write_text("""# 分组释读
-
-Bessarion，Sfikas 等，DAS 2024，CC BY-SA 4.0。A 取自 epigrafi2，B 和 C 取自 DSC_0381。自每个 Word 手工多边形内筛出 Glyph 框中心，沿横向排序，要求字组串联与 Word 原始转写严格一致。两级标注出自同一项目。每个原照片段与右列的轮廓片段逐像素共用底图。坐标范围为原图裁切，右下角不包含。观察右列划分后在左列读字，先认清多次出现的合字，再用逐字统计排查异体或拼写问题。全局频次由构建程序从原转写产生。最多容许三条记录有争议。表中列出每条的原标注标识和逐组答案。
-
-|图及行|词|原裁切|组 ID|释读|
-|---|---|---|---|---|
-"""+'\n'.join(log))
-print(sum(f.stat().st_size for f in out.glob('*.jpg')),ans,tally)

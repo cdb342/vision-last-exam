@@ -10,6 +10,6 @@ C   6 10 5 7 7 8 6 4 5
 Here is the total number of occurrences of each letter over all 27 rows together. This is a reading aid, not a separate scoring condition.
 Α23 Β4 Γ5 Δ3 Ε13 Ζ1 Η10 Θ4 Ι15 Κ5 Λ4 Μ5 Ν18 Ξ2 Ο26 Π12 Ρ16 Σ16 Τ7 Υ15 Φ1 Χ3 Ω1
 
-Write /workspace/answer.json as a JSON object with exactly the keys "A", "B", "C". Each value must be an array of nine strings in top-to-bottom order. Use one string per row with periods as shown and no spaces. At least 24 of the 27 rows must be correct in full, including the grouping.
+Write /workspace/answer.json as a JSON object with exactly the keys "A", "B", "C". Each value must be an array of nine strings in top-to-bottom order. Use one string per row with periods as shown and no spaces. All 27 rows must match exactly, including each letter and every group boundary.
 
 Submit a single UTF-8 JSON file (at most 1 MiB) with unique object keys and finite numbers. Use exactly the stated schema. Object key order and whitespace do not matter.
