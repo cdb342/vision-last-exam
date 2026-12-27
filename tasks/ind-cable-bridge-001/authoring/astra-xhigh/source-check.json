@@ -1,0 +1,10 @@
+{
+  "images": 9,
+  "terminal_pairs": 45,
+  "bridges": 64,
+  "distinct_shortest_midpoints": 118,
+  "all_shortest_midpoints_agree": 64,
+  "min_probe_radius": 6,
+  "max_span": 79.83107164506812,
+  "exceptions": []
+}

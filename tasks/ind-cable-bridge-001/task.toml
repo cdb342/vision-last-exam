@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
+[task]
+name = "vle/ind-cable-bridge-001"
+version = "1.0.0"
+description = "Bridge cable occlusions with paired optical probes"
+keywords = ["vle", "ind", "D04"]
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D04 Industrial Engineering"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "mediaTUM, Technical University of Munich"
+source_id = "doi:10.14459/2022mp1690303 S3, nine five-cable trays"
+source_license = "CC-BY-SA-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 9
+image_resolution = "1280x960"
+reward_rule = "All exits and ordered blockers exact. Visible radius-4 disks on adjacent runs with span <= 100 px."
+[agent]
+timeout_sec = 7200
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

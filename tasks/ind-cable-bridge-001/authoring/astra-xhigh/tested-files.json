@@ -1,0 +1,23 @@
+{
+  "NOTICE": "16d0d6f1ce4a970609a030c141740f299187dab865ddb4a2e58975d29bd707b7",
+  "authoring/cable.py": "2b08768950ee1b003c6fc1bb5b00c17aea14686ee175f939c4e68756603bee35",
+  "authoring/loom.py": "8c97ab604bc56e7c3ed4b30bb6c90e711213412e2330e7018e401b85f7fa5a39",
+  "authoring/source.json": "283595648229d2efca549d7cbf1f7f373d0fbac2b4a64febac3d9ee1339a83ba",
+  "environment/Dockerfile": "bcec3a13c6172d15e712e7a3b09dae688643191c2f3d1756a33fc87ca13f7799",
+  "environment/assets/A.jpg": "d3a315cb12fb471163edddee58a95f0c514b70147c171ba3d7f641e14367e900",
+  "environment/assets/B.jpg": "cfe3b6fa9823d6582d38ba19ed1bffa73ebeb5192cba7aac5b1f523278c7715b",
+  "environment/assets/C.jpg": "117dc85e9acf7c8787bb944b3188d012a7b1e1d32ea577cd7a93c723677d3e1c",
+  "environment/assets/D.jpg": "fceb53d033dc03496f036e641d9a5d9d3365fabeb3053a909d61cd5ee2bfeec5",
+  "environment/assets/E.jpg": "7d14b85dbc99635a7253471eff0eab78b8baa876cb39fbc5de0c0b5025e83100",
+  "environment/assets/F.jpg": "4b9f70dab1b9803c897142cb02cc1eb009896fa7a8545d794e14f84baa52cb9a",
+  "environment/assets/G.jpg": "c08ccf4c10ccd197d083a2e25195a9d0f6e7a74cf18b3a1686c6cbf467f6a691",
+  "environment/assets/H.jpg": "e6571b05a845ac45c58595c63a1849800b29368c2068c315a4bd90051f97995e",
+  "environment/assets/I.jpg": "9d877c38d96bc3f119ba3a83102c7a3d06d1f211b287551ca9fd90393a712071",
+  "instruction.md": "cfee7442682e5f7918dd8a588da96e7fdc4af11ac20519490b936ae6c0bb9587",
+  "solution/derivation.md": "d2df0b99456175916c5fda17b4e2a35dbe183447297051ecab73d4636501b8ab",
+  "solution/solve.sh": "70a13a4989158fc11094bbe64d5183a9d110ab4ce4b6b7084875420da6b6bfce",
+  "task.toml": "6fe435a5fc250ae9d9d828c2253347775ae925313576c03f4714217a94bec4a6",
+  "tests/evaluate.py": "e2b2eafbe38d506ba10d7dfff66853b0ace3411681e4374d5d9cd7060cdda78e",
+  "tests/gt.json": "38fffc4385f083cb408f5ae2fdb7c9d2f09c09f8478fe4ccd154b00fdfe40a6d",
+  "tests/test.sh": "09ea162058a7ac49e84e2ae890d5b727e5d7f939be00de6eb141614c649ddef5"
+}

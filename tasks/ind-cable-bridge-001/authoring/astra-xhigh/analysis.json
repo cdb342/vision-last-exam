@@ -1,0 +1,47 @@
+{
+  "passed": {
+    "terminals": 45,
+    "gap_counts": 45,
+    "blockers": 64,
+    "spans": 64,
+    "disks": 127,
+    "disk_pixels_with_multiplicity": 6269
+  },
+  "failed_rules": [
+    "G1/1/after"
+  ],
+  "misses": [
+    {
+      "tray": "G",
+      "entry": 1,
+      "gap": 1,
+      "position": "after",
+      "submitted": [
+        739,
+        324
+      ],
+      "outside": [
+        [
+          739,
+          328
+        ],
+        [
+          740,
+          327
+        ],
+        [
+          741,
+          327
+        ]
+      ],
+      "legal_one_example": [
+        739,
+        323
+      ],
+      "column_range": [
+        314,
+        327
+      ]
+    }
+  ]
+}

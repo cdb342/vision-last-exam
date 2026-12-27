@@ -1,0 +1,6 @@
+Jonas Dirr, Jiajun Yao, Andre Siepmann, Daniel Gebauer and Rüdiger Daub, Dataset for Instance Segmentation of Deformable Linear Objects, Technical University of Munich, 2022.
+https://doi.org/10.14459/2022mp1690303
+https://mediatum.ub.tum.de/1690303
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+Nine unmodified S3 photographs renamed for this exercise. The derived polygons (integer rounding), shuffled probe references and crossing data retain CC BY-SA 4.0. The inspection scenario and limits were added for this task. See authoring/source.json for member names, digests and original annotation IDs.
