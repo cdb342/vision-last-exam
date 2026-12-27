@@ -1,0 +1,5 @@
+# Daxinzhuang-18K · attribution for panel A
+
+Deqing Ji, Tianyang Xue, Qingzhu Wang, Wenkang Ma, Jianfeng Lang, Hui Fang, Changhe Tu and Lin Lu. [Daxinzhuang-18K: A Large-Scale 2D Benchmark for Pottery Sherd Retrieval and Virtual Anastylosis, v1.0.0](https://zenodo.org/records/21553799). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Photographs and expert refits come from the gold-standard archive for Ash Pit H690 at Daxinzhuang, Jinan, Shandong.
+
+The adaptation selects complete components, permutes identifiers on each face independently, applies independent quarter-turns, clears RGB under fully transparent pixels, strips metadata and expresses pairwise poses in the displayed exterior coordinates. The scale and alpha channels are preserved. Review figures align interior views by reflection and rigid registration for comparison. This adaptation defines the scoring tolerances and diagnostic metrics. No endorsement by the data creators is implied.

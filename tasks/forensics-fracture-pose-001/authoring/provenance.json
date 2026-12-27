@@ -1,0 +1,531 @@
+{
+  "groups": [
+    [
+      30,
+      31,
+      32
+    ],
+    [
+      50,
+      51,
+      52
+    ],
+    [
+      61,
+      62,
+      63
+    ],
+    [
+      38,
+      39,
+      40,
+      41
+    ],
+    [
+      44,
+      45,
+      46,
+      47
+    ]
+  ],
+  "ids": {
+    "E": [
+      41,
+      44,
+      52,
+      50,
+      47,
+      45,
+      46,
+      32,
+      40,
+      39,
+      31,
+      51,
+      63,
+      38,
+      30,
+      62,
+      61
+    ],
+    "I": [
+      41,
+      38,
+      63,
+      52,
+      51,
+      45,
+      61,
+      32,
+      30,
+      39,
+      47,
+      62,
+      50,
+      31,
+      44,
+      46,
+      40
+    ]
+  },
+  "files": {
+    "E01.png": {
+      "source": "JDX-41_exterior.png",
+      "md5": "6dee322b0d42a6bc5f2649675ea348c3",
+      "turns_ccw": 1,
+      "sha256": "c9f28396cf5560558080719c8516dd6b815f519b1f3bf82f1aab5b58a6aa2648"
+    },
+    "E02.png": {
+      "source": "JDX-44_exterior.png",
+      "md5": "517cb92a3d3fd3bcbc0762155b7b1365",
+      "turns_ccw": 3,
+      "sha256": "41e5d7f55c050c7a99c02943621d447c2662f6d979a4068af071c0c581e53bdf"
+    },
+    "E03.png": {
+      "source": "JDX-52_exterior.png",
+      "md5": "d2197a08d0505f69a4e84dbf295a7fc4",
+      "turns_ccw": 3,
+      "sha256": "e7f9fdb0eb0a5ee5c0dddd1efb56afcb81b2595bc81293a23e383f94b90a23f9"
+    },
+    "E04.png": {
+      "source": "JDX-50_exterior.png",
+      "md5": "fa9aa4f3d439bde3f86c41d0b666adf1",
+      "turns_ccw": 0,
+      "sha256": "ee723b770d7d5e7c65170aa01b8252c5131f74693e407433df9fcc656f940c9f"
+    },
+    "E05.png": {
+      "source": "JDX-47_exterior.png",
+      "md5": "fb0f3a51a0dcc670d339a19b668b8bfb",
+      "turns_ccw": 1,
+      "sha256": "b16c14abd7b0c1e6abc2e0cea3b5257217250f8dd1ceca91d64db493ba2ed0b0"
+    },
+    "E06.png": {
+      "source": "JDX-45_exterior.png",
+      "md5": "1bff042301f982ed3421b602133edca4",
+      "turns_ccw": 2,
+      "sha256": "6d9bad6d5c6d01ac1b71173a1f68244ae148861cbbde14709ab6800358bd64cb"
+    },
+    "E07.png": {
+      "source": "JDX-46_exterior.png",
+      "md5": "fb4a5bcb6cca28be50f02ae8e7cfd5f1",
+      "turns_ccw": 1,
+      "sha256": "abac3dc37f2a9f8151347e8eaff085d22c1bcbdd5a2bdb55c12218b4b6556206"
+    },
+    "E08.png": {
+      "source": "JDX-32_exterior.png",
+      "md5": "66ee80f6ab7bd9152194cf8797de4fd8",
+      "turns_ccw": 1,
+      "sha256": "927b6c6de18164cae88b8f767f51cc67c086d47623d6f8593ddd05c80ac9dddd"
+    },
+    "E09.png": {
+      "source": "JDX-40_exterior.png",
+      "md5": "ff4dbb500b0b7b180b7bb24b8963d0d3",
+      "turns_ccw": 3,
+      "sha256": "3c93ce69c8f6c6459ab053190faca742c9de39bfe2455579595adb3d2e1232ea"
+    },
+    "E10.png": {
+      "source": "JDX-39_exterior.png",
+      "md5": "ded86bc31607eab852a6297a5d547af7",
+      "turns_ccw": 3,
+      "sha256": "2c9b7e3a307aa80a1922f7b0f1f02a7214838e3daf39f18008f5c564a87f0496"
+    },
+    "E11.png": {
+      "source": "JDX-31_exterior.png",
+      "md5": "6ac38d4504e529823d7fd8c14ebcce22",
+      "turns_ccw": 3,
+      "sha256": "6532f123b9edeb1ec20c16f1d8e8f9f0abe3ac26b740113f99034047140ee924"
+    },
+    "E12.png": {
+      "source": "JDX-51_exterior.png",
+      "md5": "9c9a6a8fed6ce8ea6c14abf0ec6343bd",
+      "turns_ccw": 3,
+      "sha256": "f50c30e27a2694f3ba3f467785008ee6fc3e8a8c1d757e547f39a5b54886e8cd"
+    },
+    "E13.png": {
+      "source": "JDX-63_exterior.png",
+      "md5": "86e7c435ccc320f85b8a216a12a82d3d",
+      "turns_ccw": 1,
+      "sha256": "6b331a6e76a4a104c52b2313771d5bfc346c10a4b68f9ce52a45b109634038de"
+    },
+    "E14.png": {
+      "source": "JDX-38_exterior.png",
+      "md5": "7c85bcec63f529fece1e770475de5898",
+      "turns_ccw": 3,
+      "sha256": "9a2cbaac973f265a4973421a560ac2faffea5985d41e9b61365be5a766f08717"
+    },
+    "E15.png": {
+      "source": "JDX-30_exterior.png",
+      "md5": "669e594693c0270a1a974ed686d9b7e4",
+      "turns_ccw": 2,
+      "sha256": "7e06c937265af367993b0828453a26ad2ab0f5a56c3ae901011e8554129d7169"
+    },
+    "E16.png": {
+      "source": "JDX-62_exterior.png",
+      "md5": "a62ebb8fb1623921747001e408e03a7d",
+      "turns_ccw": 0,
+      "sha256": "85d193ad970d191c02877500faef9508cd02866d5490e66210ea28192302f6a3"
+    },
+    "E17.png": {
+      "source": "JDX-61_exterior.png",
+      "md5": "d217cabdb94c6a9127008c4925435411",
+      "turns_ccw": 2,
+      "sha256": "564255c3897b6181249fa8fc0747f894f057dd3adf3c54cd82a85167e643ba46"
+    },
+    "I01.png": {
+      "source": "JDX-41_interior.png",
+      "md5": "4982f3b2e14a3b9d474a553538ab4f97",
+      "turns_ccw": 3,
+      "sha256": "8c18c28e595537f850e98ab509385d7b98c42683975e1a812efa133f739d3d04"
+    },
+    "I02.png": {
+      "source": "JDX-38_interior.png",
+      "md5": "1851b82c038bfb40f00cb76723d61f43",
+      "turns_ccw": 0,
+      "sha256": "f2f07fc13e03a53325994fa19ab5052531106af9a981dd5ed9458c5818d41fa5"
+    },
+    "I03.png": {
+      "source": "JDX-63_interior.png",
+      "md5": "940497d7049ddbc747f31701eb519ffc",
+      "turns_ccw": 3,
+      "sha256": "9318e3c5ae0f056f666d9ce65f882ce115ad8abb4b517113c34bed87251fb696"
+    },
+    "I04.png": {
+      "source": "JDX-52_interior.png",
+      "md5": "4feca92812ba8d5e19b681a7d32433a7",
+      "turns_ccw": 0,
+      "sha256": "9612b7964090cb6e9b214caaf5e998e917699074f55d66363e43270d1b14cfba"
+    },
+    "I05.png": {
+      "source": "JDX-51_interior.png",
+      "md5": "22277ad9657e3ef246febb1fcbb2bbc4",
+      "turns_ccw": 0,
+      "sha256": "ebfe852c9ba341cb51557fb0890c43ca8a7b45d592a0ff5ed93217dbd5835215"
+    },
+    "I06.png": {
+      "source": "JDX-45_interior.png",
+      "md5": "452a5b7dac2672b6da0948d8b06e1731",
+      "turns_ccw": 0,
+      "sha256": "720c1002b4aa8d9f78ffa0d56f0272ea0067ea0fa4c13390a3ff78d6eabe3793"
+    },
+    "I07.png": {
+      "source": "JDX-61_interior.png",
+      "md5": "609a69d4ab42e4e1873a6f989e024d21",
+      "turns_ccw": 1,
+      "sha256": "81a7fc68816958ef6be26ef390f02dc040771a42922e75ee2b023a3c4e02f1c8"
+    },
+    "I08.png": {
+      "source": "JDX-32_interior.png",
+      "md5": "f8195d8d66a95b4a900b8154ca3d0a4d",
+      "turns_ccw": 2,
+      "sha256": "27adb6588e79d8af498bff0b826e718f4340e1d8c8ae89e64fc0d1a561c85724"
+    },
+    "I09.png": {
+      "source": "JDX-30_interior.png",
+      "md5": "3b60156ef7902b4ce479aa86ede090ff",
+      "turns_ccw": 1,
+      "sha256": "f31cbbb1a902c1c630bc8460fada93acc692c7cafe1761b7acce0210305f3569"
+    },
+    "I10.png": {
+      "source": "JDX-39_interior.png",
+      "md5": "d1c6ad157f2feba9f8a89dd5490684c2",
+      "turns_ccw": 0,
+      "sha256": "4424c67a69af5cb8f6cb83625404ab152ff024f5d203b69c913f0e653f2a048b"
+    },
+    "I11.png": {
+      "source": "JDX-47_interior.png",
+      "md5": "d7a84dbc2e24a93be390889f32988f22",
+      "turns_ccw": 1,
+      "sha256": "a42a9bafb2938c62205f6f86938e8dee91f201419f680f32be48613fdc19062d"
+    },
+    "I12.png": {
+      "source": "JDX-62_interior.png",
+      "md5": "02184232b478f843352da761a392898a",
+      "turns_ccw": 1,
+      "sha256": "f65495b2ad8e5722868fd7b9e1b3cc093d918a2d0b05ff114243fa467df59daa"
+    },
+    "I13.png": {
+      "source": "JDX-50_interior.png",
+      "md5": "c7b55ca95cf6999ac8ab2cdd83327642",
+      "turns_ccw": 3,
+      "sha256": "5b1ec58433f9fccba59bb3565336a7942e397eb536be7879b11a175761dbb56e"
+    },
+    "I14.png": {
+      "source": "JDX-31_interior.png",
+      "md5": "e0e552ab18900706a685a282fc77e77b",
+      "turns_ccw": 2,
+      "sha256": "e3f093f4931dfacf4f6258c90a3e2a17a4129ab98b543d68a6f394cdea3b881c"
+    },
+    "I15.png": {
+      "source": "JDX-44_interior.png",
+      "md5": "684297f3c6473c9f981d9ebab0d5b40c",
+      "turns_ccw": 0,
+      "sha256": "5f089a7cdad6ab934b7ae715ab1f47c7fa2bea09017ae88d1361b18e042a380e"
+    },
+    "I16.png": {
+      "source": "JDX-46_interior.png",
+      "md5": "26189d5ef5bc9ac3dcd5aa13f7cfbe2e",
+      "turns_ccw": 3,
+      "sha256": "ab048502f8ab6e191d85b18430342defeb20dd383495fa54099f715c46627f3b"
+    },
+    "I17.png": {
+      "source": "JDX-40_interior.png",
+      "md5": "4a379c7685fd22cc055bbb9f6de1c578",
+      "turns_ccw": 0,
+      "sha256": "b9ea69e699e3020db204200bc9e06bdf9ecde47273daed4642b9cfadd967bbfd"
+    }
+  },
+  "records": [
+    {
+      "pair_id": 26,
+      "side": "exterior",
+      "img_a": "JDX-30_exterior.png",
+      "img_b": "JDX-31_exterior.png",
+      "A_action": [
+        -8.664373690905833,
+        -113.12591910218035,
+        0.9982005399352042,
+        -0.059964006479444595
+      ],
+      "B_action": [
+        10.335626309094167,
+        132.87408089781965,
+        0.9427546655283462,
+        -0.3334870921408144
+      ]
+    },
+    {
+      "pair_id": 27,
+      "side": "exterior",
+      "img_a": "JDX-31_exterior.png",
+      "img_b": "JDX-32_exterior.png",
+      "A_action": [
+        -28.150285126769738,
+        158.0275541169557,
+        0.4535961214255769,
+        0.8912073600614355
+      ],
+      "B_action": [
+        23.849714873230262,
+        -132.9724458830443,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair_id": 34,
+      "side": "exterior",
+      "img_a": "JDX-38_exterior.png",
+      "img_b": "JDX-39_exterior.png",
+      "A_action": [
+        150.67441892794466,
+        22.281593174475475,
+        1.0,
+        0.0
+      ],
+      "B_action": [
+        -190.32558107205534,
+        -28.718406825524525,
+        0.7248360107409049,
+        -0.6889214451105515
+      ]
+    },
+    {
+      "pair_id": 35,
+      "side": "exterior",
+      "img_a": "JDX-39_exterior.png",
+      "img_b": "JDX-41_exterior.png",
+      "A_action": [
+        -20.888046463586207,
+        -23.507941634788885,
+        0.9872272833756269,
+        -0.15931820661424598
+      ],
+      "B_action": [
+        139.1119535364138,
+        157.4920583652111,
+        -0.9204396175879814,
+        0.3908847788984506
+      ]
+    },
+    {
+      "pair_id": 36,
+      "side": "exterior",
+      "img_a": "JDX-39_exterior.png",
+      "img_b": "JDX-40_exterior.png",
+      "A_action": [
+        151.8584109891538,
+        6.898585071564725,
+        -0.06914844865406305,
+        -0.9976063813191736
+      ],
+      "B_action": [
+        -155.1415890108462,
+        -7.101414928435275,
+        0.5570225467662169,
+        0.8304973704919708
+      ]
+    },
+    {
+      "pair_id": 37,
+      "side": "exterior",
+      "img_a": "JDX-40_exterior.png",
+      "img_b": "JDX-41_exterior.png",
+      "A_action": [
+        16.422259599265864,
+        -28.324911898530754,
+        0.9800665778412416,
+        -0.1986693307950612
+      ],
+      "B_action": [
+        -104.57774040073414,
+        181.67508810146924,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair_id": 39,
+      "side": "exterior",
+      "img_a": "JDX-44_exterior.png",
+      "img_b": "JDX-45_exterior.png",
+      "A_action": [
+        50.583913627225066,
+        19.998793670577637,
+        0.07073720166770202,
+        -0.9974949866040544
+      ],
+      "B_action": [
+        -51.416086372774934,
+        -21.001206329422363,
+        -0.06914844865406305,
+        0.9976063813191736
+      ]
+    },
+    {
+      "pair_id": 40,
+      "side": "exterior",
+      "img_a": "JDX-45_exterior.png",
+      "img_b": "JDX-46_exterior.png",
+      "A_action": [
+        -138.46803905518146,
+        -28.62473523147814,
+        -0.5389614493995126,
+        -0.8423304316366449
+      ],
+      "B_action": [
+        22.531960944818536,
+        4.375264768521859,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair_id": 41,
+      "side": "exterior",
+      "img_a": "JDX-46_exterior.png",
+      "img_b": "JDX-47_exterior.png",
+      "A_action": [
+        -28.270949115615338,
+        -107.65549027110322,
+        0.13042370873814466,
+        -0.9914583481916865
+      ],
+      "B_action": [
+        28.729050884384662,
+        111.34450972889678,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair_id": 43,
+      "side": "exterior",
+      "img_a": "JDX-50_exterior.png",
+      "img_b": "JDX-51_exterior.png",
+      "A_action": [
+        115.07444450138682,
+        131.1017289177407,
+        0.9928086358538663,
+        -0.11971220728891938
+      ],
+      "B_action": [
+        -99.92555549861318,
+        -112.8982710822593,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair_id": 44,
+      "side": "exterior",
+      "img_a": "JDX-50_exterior.png",
+      "img_b": "JDX-52_exterior.png",
+      "A_action": [
+        108.26948241903193,
+        -41.36794161853191,
+        0.9982005399352042,
+        0.059964006479444595
+      ],
+      "B_action": [
+        -126.73051758096807,
+        47.63205838146809,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair_id": 45,
+      "side": "exterior",
+      "img_a": "JDX-51_exterior.png",
+      "img_b": "JDX-52_exterior.png",
+      "A_action": [
+        -13.453803050781627,
+        -116.59006505075848,
+        0.9758974493306055,
+        0.2182296230808693
+      ],
+      "B_action": [
+        17.546196949218373,
+        158.40993494924152,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair_id": 52,
+      "side": "exterior",
+      "img_a": "JDX-61_exterior.png",
+      "img_b": "JDX-62_exterior.png",
+      "A_action": [
+        33.40732445839187,
+        79.15101772274016,
+        0.9982005399352042,
+        -0.059964006479444595
+      ],
+      "B_action": [
+        -60.59267554160813,
+        -144.84898227725984,
+        1.0,
+        0.0
+      ]
+    },
+    {
+      "pair_id": 53,
+      "side": "exterior",
+      "img_a": "JDX-62_exterior.png",
+      "img_b": "JDX-63_exterior.png",
+      "A_action": [
+        37.80863949694259,
+        78.64916527044537,
+        0.847255111013416,
+        -0.5311861979208835
+      ],
+      "B_action": [
+        -52.19136050305741,
+        -108.35083472955463,
+        1.0,
+        0.0
+      ]
+    }
+  ]
+}
