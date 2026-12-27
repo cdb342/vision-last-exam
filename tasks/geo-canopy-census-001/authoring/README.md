@@ -1,0 +1,9 @@
+# Source and reproduction
+
+Ben G. Weinstein and collaborators, NeonTreeEvaluation. [Original benchmark paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC8282040/) and [public release](https://zenodo.org/records/5914554). The images and annotations used here come from the [CC0-1.0 repository](https://github.com/weecology/NeonTreeEvaluation/tree/96b29d566ca7ea9f604de3e1235c503ab101cb8a) under [its license](https://github.com/weecology/NeonTreeEvaluation/blob/96b29d566ca7ea9f604de3e1235c503ab101cb8a/LICENSE). Original imagery from the National Ecological Observatory Network. No endorsement implied.
+
+In that revision, retrieve evaluation/RGB/BONA_012_2019.tif, evaluation/RGB/NIWO_004_2018.tif, annotations/BONA_012_2019.xml and annotations/NIWO_004_2018.xml. The TIFF Git object IDs are 6c68a1e8bf7986fcce3586ed7b46e2eba2f53612 and efff3905f3afce73518f877f0d9140510e04b460. The generator checks XML IDs and independent SHA-256 values for the entire decoded RGB images. With Python 3 and Pillow, run `python generate.py EMPTY_DIRECTORY REPOSITORY_ROOT`. Only names, file format and non-pixel metadata were changed. Original color samples and box coordinates are untouched. No source lookup occurs during evaluation.
+
+Counts and rectangles are human interpretation from RGB images. They are not surveyed physical stem counts or exact canopy masks. The source paper reports uncertainty between annotators.
+
+This seeded edition requires all 189 matches and retains every source box. The seed file records only rounded box centers. The missing quantities are individual extents. The two plots are assessed separately with the same 2/5 overlap threshold. Run `python generate.py OUTPUT REPOSITORY_ROOT` in Python 3.11 with Pillow. Compare the PNGs by decoded pixel values, seeds.json with environment/assets/seeds.json and gt.json with tests/gt.json. The published evaluation/RGB/benchmark_annotations.csv is an alternative export of those same annotations.

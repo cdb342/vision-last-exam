@@ -1,0 +1,7 @@
+# Reference reconstruction
+
+For each plot, start with one rectangle per seed. Interpret the seed as a box midpoint, including for clipped trees. Compare the green radial textures and the dark gaps between them on the enlarged original. On the closed canopy in A, trace the spread toward neighboring centers without treating their perpendicular bisectors as hard borders. In B, use the difference between the branch texture and the offset cast shadow. Reject the shadow when estimating width. Keep a common center while varying width and height separately and use the integer pixel edges of the resulting support.
+
+The target is agreement with a published photo interpretation. Crown edges can be uncertain. The overlap criterion allows extent error on every tree, while a missing individual fails the inventory. The original study tested overlap thresholds from 0.3 to 0.6 and selected 0.4 for crown detection. On these two plots, uniformly expanding or contracting all four sides by one pixel still matches all 189 boxes. This check models pixel quantization, not inter-observer agreement.
+
+For reproducible grading, the oracle emits the complete source inventory in native XML coordinates. It is a reference export, not a claim of automatic recovery from RGB. See authoring/README.md for data and checks.

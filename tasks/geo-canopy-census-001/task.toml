@@ -1,0 +1,33 @@
+schema_version="1.4"
+artifacts=[{source="/workspace/answer.json",destination="answer.json"}]
+[task]
+name="vle/geo-canopy-census-001"
+version="0.2.0"
+description="Recover all 189 crown extents from two center-indexed aerial inventories"
+keywords=["vle","real","D05","geo"]
+[metadata]
+benchmark="Vision's Last Exam (VLE)"
+domain="D05 Civil & Earth Sciences"
+capability="II. Hyper-Capacity"
+modality="multi_image"
+source_platform="NEON / NeonTreeEvaluation"
+source_id="weecology/NeonTreeEvaluation@96b29d566ca7ea9f604de3e1235c503ab101cb8a BONA012 NIWO004"
+source_license="CC0-1.0"
+face_policy="strict_zero_face"
+audio_removed=true
+image_count=2
+image_resolution="400x400"
+reward_rule="Complete one-to-one matching of 82 and 107 distinct boxes with IoU >= 0.40 for every crown."
+[agent]
+timeout_sec=7200
+[environment]
+build_timeout_sec=600
+cpus=4
+memory_mb=8192
+storage_mb=10240
+workdir="/workspace"
+network_mode="public"
+[verifier]
+timeout_sec=120
+environment_mode="shared"
+user="root"
