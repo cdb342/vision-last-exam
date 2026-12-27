@@ -1,0 +1,23 @@
+{
+  "NOTICE": "d38909102637a2d3af0a9464c0521da42dd76edd03079cf1f7602b6c24872bcc",
+  "authoring/README.md": "e0818ab558fc534d5d65ad293a7cb545677da5ac3631daed750d9761c95b59ca",
+  "environment/Dockerfile": "bcec3a13c6172d15e712e7a3b09dae688643191c2f3d1756a33fc87ca13f7799",
+  "environment/assets/section_01.jpg": "b37290140f1fe56d876db8cc77b58c85872bd000107e52c9eacbc37a315b7aa8",
+  "environment/assets/section_02.jpg": "b1ac545674c3aa780b83010fa0c6a379acb4a562aa35776dc56630e1fec0a900",
+  "environment/assets/section_03.jpg": "568264459b89044214587a00a1f93692b254fd7327b03d6df9b284a5ebbdc6a6",
+  "environment/assets/section_04.jpg": "e73bd68315782869b7d90767bd5991c45d2274e0356d5ef402d021c543db289f",
+  "environment/assets/section_05.jpg": "f206de5115184e9043f59fab4ad5c74ddbfcc1e76911603d951daaa9f66cd866",
+  "environment/assets/section_06.jpg": "34bf8347a5ad4cf9781d58841cda7a8908571ed4831483cee97f33a465567a71",
+  "environment/assets/section_07.jpg": "e9474a00b8516d3e0a8631a58e62e8afc8b0bc538466d2cc20c9f7283f497fc6",
+  "environment/assets/section_08.jpg": "126c91d140b028d9ed33236f8db98d581f804042f9810585cd321a128101f171",
+  "environment/assets/section_09.jpg": "1e0c6750465758aafc99a3e0be2ba2a11d064510c8f1010889786b10d79b20c1",
+  "environment/assets/section_10.jpg": "3fb1544a9a7075cc7276090e4f7435615848d0744880329ea559f39825e04066",
+  "instruction.md": "73346ac1683690dd7a221403eb321074d58e65ee4fafdb7263bf30b507c3896b",
+  "solution/derivation.md": "e8f804fbddcec4cb7ea2440e04ab331fb3a38090643f1e7ee7741e6af6771aed",
+  "solution/solve.sh": "796113b3b8d35b1718726633e6d1a302e8cf0fbf2721a2748f88f0b30fde04f8",
+  "task.toml": "1b543f1bf683224eb062d8e62fd276cb293f918a5c63957c72760466be1bbead",
+  "tests/evaluate.py": "2b85a1610d4807bbf43184150d5d9b6250289f566c5a50f4f290cd6466a74da8",
+  "tests/gt.json": "5b84d09940d86a4844b16d75feb6fcdb16ed1b270666ebadb538fb543cab5147",
+  "tests/judge.py": "134ea0386e59a9155cc4f307dd0efce7934d1bdbc36443d616c3656a078f64bc",
+  "tests/test.sh": "8fa6e873c56429567044a3b8f8b142d748e9bf8b6c4d52c7bcc7684775c16162"
+}

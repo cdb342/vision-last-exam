@@ -1,0 +1,4 @@
+# Source and reproduction
+
+Ignacio Arganda-Carreras, H. Sebastian Seung, Ashwin Vishwanathan and Daniel R. Berger. [SNEMI3D, 3D Segmentation of neurites in EM images](https://zenodo.org/records/7142003), DOI [10.5281/zenodo.7142003](https://doi.org/10.5281/zenodo.7142003), distributed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The release credits the Lichtman Lab at Harvard University for the imagery, including Daniel R. Berger, Richard Schalek, Narayanan Kasthuri, Juan-Carlos Tapia, Kenneth Hayworth and Jeff W. Lichtman. Daniel R. Berger manually annotated the mouse cortex volume. The creators have not endorsed this adaptation.
+Cropped ten aligned sections, encoded as grayscale JPEGs, and traced the connected components from three manual labels.
