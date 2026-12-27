@@ -1,0 +1,160 @@
+{
+ "summary": "42/216 digits wrong, 42 edits",
+ "example": "A1 position 3 `2` → `6`, position 4 `4` → `6`, position 8 `7` → `5`, position 12 `6` → `4`",
+ "mismatches": [
+  {
+   "item": "A1",
+   "expected": "616636356664",
+   "submitted": "612436376666",
+   "positions_1_based": [
+    3,
+    4,
+    8,
+    12
+   ],
+   "edits": 4
+  },
+  {
+   "item": "A3",
+   "expected": "611167214661",
+   "submitted": "411161216161",
+   "positions_1_based": [
+    1,
+    6,
+    9,
+    10
+   ],
+   "edits": 4
+  },
+  {
+   "item": "A4",
+   "expected": "131161116614651",
+   "submitted": "131162146614651",
+   "positions_1_based": [
+    6,
+    8
+   ],
+   "edits": 2
+  },
+  {
+   "item": "A5",
+   "expected": "5716631656661",
+   "submitted": "1416631656661",
+   "positions_1_based": [
+    1,
+    2
+   ],
+   "edits": 2
+  },
+  {
+   "item": "A6",
+   "expected": "211667111372",
+   "submitted": "211667114372",
+   "positions_1_based": [
+    9
+   ],
+   "edits": 1
+  },
+  {
+   "item": "A7",
+   "expected": "37266616656461",
+   "submitted": "57214616672461",
+   "positions_1_based": [
+    1,
+    4,
+    5,
+    10,
+    11
+   ],
+   "edits": 5
+  },
+  {
+   "item": "B1",
+   "expected": "41645616134",
+   "submitted": "41665616131",
+   "positions_1_based": [
+    4,
+    11
+   ],
+   "edits": 2
+  },
+  {
+   "item": "B2",
+   "expected": "1167663165611",
+   "submitted": "1112663165611",
+   "positions_1_based": [
+    3,
+    4
+   ],
+   "edits": 2
+  },
+  {
+   "item": "B3",
+   "expected": "626651161616614661146",
+   "submitted": "626171161611114261166",
+   "positions_1_based": [
+    4,
+    5,
+    12,
+    13,
+    16,
+    20
+   ],
+   "edits": 6
+  },
+  {
+   "item": "B4",
+   "expected": "17216241666",
+   "submitted": "13216241426",
+   "positions_1_based": [
+    2,
+    9,
+    10
+   ],
+   "edits": 3
+  },
+  {
+   "item": "B5",
+   "expected": "613164616117",
+   "submitted": "613464616114",
+   "positions_1_based": [
+    4,
+    12
+   ],
+   "edits": 2
+  },
+  {
+   "item": "B6",
+   "expected": "16166721633",
+   "submitted": "16662721653",
+   "positions_1_based": [
+    3,
+    5,
+    10
+   ],
+   "edits": 3
+  },
+  {
+   "item": "B7",
+   "expected": "676564166611411",
+   "submitted": "661761166611411",
+   "positions_1_based": [
+    2,
+    3,
+    4,
+    6
+   ],
+   "edits": 4
+  },
+  {
+   "item": "B8",
+   "expected": "216414672666",
+   "submitted": "216416672646",
+   "positions_1_based": [
+    6,
+    11
+   ],
+   "edits": 2
+  }
+ ]
+}
