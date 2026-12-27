@@ -1,0 +1,5 @@
+Daniel Scharstein and Richard Szeliski, High-Accuracy Stereo Depth Maps Using Structured Light, IEEE CVPR 2003.
+https://vision.middlebury.edu/stereo/data/scenes2003/
+https://vision.middlebury.edu/stereo/data/scenes2003/newdata/cones/cones-png-2.zip
+
+Middlebury Stereo Datasets expressly grants permission to use and publish the images and disparity maps at https://vision.middlebury.edu/stereo/data/ and requests citation of the paper above. The authors retain their rights. The two source images were stacked vertically without changing their pixels. The disparity maps supplied the five reference measurements and are omitted from the solver environment. The scene contains a wooden mask, with no people.

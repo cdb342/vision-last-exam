@@ -1,0 +1,33 @@
+{
+  "media_bytes": 730308,
+  "checks": [
+    "malformed-0",
+    "malformed-1",
+    "malformed-2",
+    "malformed-3",
+    "malformed-4",
+    "malformed-5",
+    "malformed-6",
+    "malformed-7",
+    "reference",
+    "length",
+    "missing occlusion",
+    "bool",
+    "0 inclusive -1",
+    "0 outside -1",
+    "0 inclusive 1",
+    "0 outside 1",
+    "2 inclusive -1",
+    "2 outside -1",
+    "2 inclusive 1",
+    "2 outside 1",
+    "3 inclusive -1",
+    "3 outside -1",
+    "3 inclusive 1",
+    "3 outside 1",
+    "4 inclusive -1",
+    "4 outside -1",
+    "4 inclusive 1",
+    "4 outside 1"
+  ]
+}

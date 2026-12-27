@@ -1,0 +1,3 @@
+Use the Cones archive linked in NOTICE. SHA-256 d6643ac19554ba790d05c3a12454a3502e2df80d4fbe75c3fa6e483ea34f133a. Concatenate RGB decodings of im2.png and im6.png by rows. Both halves agree exactly with the supplied input. Read disp2.png and disp6.png using the method in solution/derivation.md. At query three, the adjacent pixel to the right has disparity 48.75 instead of 33.75. The convention is explicit because a one-column change in reverse sampling switches the surface.
+
+The query set predates this packaging. Development results informed its selection for further testing. The reference values and the 2-pixel acceptance range are unchanged. No view names or source metadata are in the input.
