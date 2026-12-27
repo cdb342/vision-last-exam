@@ -1,0 +1,200 @@
+{
+  "A": {
+    "reference_leaves": 26,
+    "submitted_leaves": 26,
+    "samples": 87,
+    "plant": {
+      "false_splits": 0,
+      "false_merges": 0,
+      "examples": []
+    },
+    "leaf": {
+      "false_splits": 0,
+      "false_merges": 0,
+      "examples": []
+    }
+  },
+  "B": {
+    "reference_leaves": 28,
+    "submitted_leaves": 27,
+    "samples": 105,
+    "plant": {
+      "false_splits": 245,
+      "false_merges": 220,
+      "examples": [
+        {
+          "error": "split",
+          "ids": [
+            1,
+            22
+          ],
+          "xy": [
+            [
+              152,
+              376
+            ],
+            [
+              264,
+              460
+            ]
+          ],
+          "source_plant_leaf": [
+            [
+              80,
+              1049
+            ],
+            [
+              80,
+              1052
+            ]
+          ]
+        },
+        {
+          "error": "merge",
+          "ids": [
+            4,
+            22
+          ],
+          "xy": [
+            [
+              404,
+              712
+            ],
+            [
+              264,
+              460
+            ]
+          ],
+          "source_plant_leaf": [
+            [
+              125,
+              1038
+            ],
+            [
+              80,
+              1052
+            ]
+          ]
+        }
+      ]
+    },
+    "leaf": {
+      "false_splits": 0,
+      "false_merges": 5,
+      "examples": [
+        {
+          "error": "merge",
+          "ids": [
+            11,
+            22
+          ],
+          "xy": [
+            [
+              208,
+              516
+            ],
+            [
+              264,
+              460
+            ]
+          ],
+          "source_plant_leaf": [
+            [
+              125,
+              1045
+            ],
+            [
+              80,
+              1052
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "C": {
+    "reference_leaves": 22,
+    "submitted_leaves": 22,
+    "samples": 77,
+    "plant": {
+      "false_splits": 0,
+      "false_merges": 0,
+      "examples": []
+    },
+    "leaf": {
+      "false_splits": 4,
+      "false_merges": 4,
+      "examples": [
+        {
+          "error": "split",
+          "ids": [
+            14,
+            48
+          ],
+          "xy": [
+            [
+              348,
+              572
+            ],
+            [
+              348,
+              516
+            ]
+          ],
+          "source_plant_leaf": [
+            [
+              325,
+              842
+            ],
+            [
+              325,
+              842
+            ]
+          ]
+        },
+        {
+          "error": "merge",
+          "ids": [
+            10,
+            48
+          ],
+          "xy": [
+            [
+              376,
+              516
+            ],
+            [
+              348,
+              516
+            ]
+          ],
+          "source_plant_leaf": [
+            [
+              325,
+              841
+            ],
+            [
+              325,
+              842
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "D": {
+    "reference_leaves": 29,
+    "submitted_leaves": 29,
+    "samples": 137,
+    "plant": {
+      "false_splits": 0,
+      "false_merges": 0,
+      "examples": []
+    },
+    "leaf": {
+      "false_splits": 0,
+      "false_merges": 0,
+      "examples": []
+    }
+  }
+}

@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = [{source="/workspace/answer.json", destination="answer.json"}]
+[task]
+name = "vle/bio-rosette-lineage-001"
+version = "1.0.0"
+description = "Reconstruct nested leaf and plant membership from field samples"
+keywords = ["vle", "bio", "D03"]
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D03 Life Sciences & Agri-Food"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "PhenoBench, University of Bonn"
+source_id = "PhenoBench-v110 validation split, four June 5 fields"
+source_license = "CC-BY-SA-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 4
+image_resolution = "560x1024"
+reward_rule = "Exact leaf and plant partitions in each view, invariant to permutations."
+[agent]
+timeout_sec = 7200
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"

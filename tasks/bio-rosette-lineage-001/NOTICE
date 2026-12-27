@@ -1,0 +1,7 @@
+Jan Weyler, Federico Magistri, Elias Marks, Yue Linn Chong, Matteo Sodano, Gianmarco Roggiolani, Nived Chebrolu, Cyrill Stachniss and Jens Behley. PhenoBench — A Large Dataset and Benchmarks for Semantic Image Interpretation in the Agricultural Domain. IEEE TPAMI 46(12), 2024.
+© University of Bonn. PhenoBench v1.1.0, validation split.
+https://www.phenobench.org/dataset.html
+https://www.phenobench.org/data/PhenoBench-v110.zip
+CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+
+This distribution uses the current dataset-specific publisher grant of CC BY-SA 4.0, including commercial use, for the version linked above. The older archive README lists BY-NC-SA. The four native-resolution rectangular crops, re-encoded without metadata, and the derived point and grouping data are shared under CC BY-SA 4.0. See authoring/source.json for names, offsets, source hashes and instance keys.

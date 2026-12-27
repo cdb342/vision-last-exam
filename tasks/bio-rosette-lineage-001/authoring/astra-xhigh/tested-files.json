@@ -1,0 +1,17 @@
+{
+  "NOTICE": "fdea163bc87dba7bcd361a2b14c8efd06eebf203a2c7fd8ff1bbb180513143e8",
+  "authoring/rosettes.py": "8d00eb71785a21417ef05148d692197be21408f46a3937b36922701b200d1680",
+  "authoring/source.json": "cd715c645c821506ca0b3cce587c4001c8bb94d3935ac7771e66c5e85f0c8374",
+  "environment/Dockerfile": "bcec3a13c6172d15e712e7a3b09dae688643191c2f3d1756a33fc87ca13f7799",
+  "environment/assets/A.png": "1050ee76b5968021b5fb1dd36d06525be7f6042830d382fa1a241cf195adfd84",
+  "environment/assets/B.png": "ea45153737cc29627eae2ec99580c37a632b8757fd6dfe2a29b9299bf39e38eb",
+  "environment/assets/C.png": "37d15621fa4ebdad9124b3a9e9627c9f14b01e37d552b3d110789bb4524fed53",
+  "environment/assets/D.png": "f81020c6d7dcb05c5e05981313c4157ed827b94cf347bf7d81943b6817e1b823",
+  "instruction.md": "805cbe771c1878723bac9c26968da2b168fa9e611e2a08d9ba477bb0a9ffc720",
+  "solution/derivation.md": "66f44fd4d5bfa45dddb7d42e121e8b9edd7dcbbf80ddec2c15bc8e04026b23df",
+  "solution/solve.sh": "7537ff9d4f36dd3ae41dacd6d421e0278b20731296fc4e715097cbe966677a91",
+  "task.toml": "25b08617b5005edae462612c08bb615cbd41af4d8bbbc1f89b0b711a5a59fecf",
+  "tests/evaluate.py": "faa840a831efb2930815b8e8bf542ddfa44ee203d64fc9faf07be01698b86f82",
+  "tests/gt.json": "b80999baa8418f441ba34b6a4ed83d4759eec71a613f4f0a2e18769d7b12a38d",
+  "tests/test.sh": "09ea162058a7ac49e84e2ae890d5b727e5d7f939be00de6eb141614c649ddef5"
+}
