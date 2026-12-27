@@ -1,0 +1,9 @@
+{
+  "total": 16,
+  "errors": {
+    "3": "missing B",
+    "4": "missing B",
+    "10": "LOCK A vs AB, REBOUND B vs -, missing B",
+    "13": "A:2,235,333 lacks retained support, missing E"
+  }
+}

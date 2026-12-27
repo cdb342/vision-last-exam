@@ -1,0 +1,34 @@
+schema_version = "1.4"
+artifacts = [{source="/workspace/answer.txt", destination="answer.txt"}]
+[task]
+name="vle/ind-field-latch-replay-006"
+version="0.3.0"
+description="Separate overlapping ring engagement from fixture stops on a six-up press"
+keywords=["vle","industrial-inspection","cad","D04","ind"]
+[metadata]
+benchmark="Vision's Last Exam (VLE)"
+domain="D04 Industrial Engineering"
+capability="III. Super-Decoding"
+modality="audio_visual"
+source_platform="zenodo"
+source_id="CERTH-1209203-6up-v4"
+source_license="CC BY 4.0 and Apache-2.0"
+face_policy="strict_zero_face"
+audio_removed=false
+video_resolution="1260x834"
+video_fps=24
+video_duration_sec=54
+reward_rule="All 16 lines must pass. No partial credit or omitted IDs."
+[agent]
+timeout_sec=7200
+[environment]
+build_timeout_sec=600
+cpus=4
+memory_mb=8192
+storage_mb=10240
+workdir="/workspace"
+network_mode="public"
+[verifier]
+timeout_sec=120
+environment_mode="shared"
+user="root"
