@@ -1,0 +1,15 @@
+{
+  "NOTICE": "b09e360dcdc23f1a4e7969de230314c8f193daabd629a9ca26fd4c769de0c4cb",
+  "authoring/README.md": "fc88d173fdd42ad91583e2bace54f8bdced8a430d7578f0d190e7a550982c64d",
+  "environment/Dockerfile": "bcec3a13c6172d15e712e7a3b09dae688643191c2f3d1756a33fc87ca13f7799",
+  "environment/assets/A.jpg": "45558e76b549bc42fb35c4b425a846c580379b7a05cabe30efed9d7b1ac3cdf9",
+  "environment/assets/Atlas.jpg": "27636be02597c0fc3b6ed0df94378a75b5de9b8933b1f019ce9496006d50c5e3",
+  "environment/assets/B.jpg": "2af62be026155c8b15cc6ac070ef9d913db934717db8d77f79cbf010985c6611",
+  "instruction.md": "71c0aab579c1c128700dda1771dfc2911bd2ad898694e7630d220047ef4bd371",
+  "solution/derivation.md": "aededeb48c32840891e146334968d1693f4c3af8d77ea72ae548923260a819a6",
+  "solution/solve.sh": "b2f0297c21e47870a26759a1af5d6305775680c25b0e742e25804d3a9c4edad9",
+  "task.toml": "da302b538e9752d97d02d6a1ef8bc6d46933eaeff7d1e323b1ba2551c2320497",
+  "tests/evaluate.py": "2b85a1610d4807bbf43184150d5d9b6250289f566c5a50f4f290cd6466a74da8",
+  "tests/gt.json": "735f6e636f88931ff59b585de9e93fe451601d255b1f51651a979ba9d4ad4af8",
+  "tests/test.sh": "8fa6e873c56429567044a3b8f8b142d748e9bf8b6c4d52c7bcc7684775c16162"
+}

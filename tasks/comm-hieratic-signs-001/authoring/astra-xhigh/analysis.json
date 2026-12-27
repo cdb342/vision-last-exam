@@ -1,0 +1,10 @@
+{
+  "total": 36,
+  "errors": {
+    "A4": "class 11 vs 14",
+    "A12": "class 1 vs 16",
+    "A15": "class 6 vs 15",
+    "B1": "class 2 vs 14",
+    "B5": "class 6 vs 10"
+  }
+}

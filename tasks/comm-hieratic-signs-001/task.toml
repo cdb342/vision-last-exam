@@ -1,0 +1,33 @@
+schema_version="1.4"
+artifacts=[{source="/workspace/answer.json",destination="answer.json"}]
+[task]
+name="vle/comm-hieratic-signs-001"
+version="1.0.0"
+description="Separate hieratic sign groups in the Turin papyri"
+keywords=["vle","real","D11","comm"]
+[metadata]
+benchmark="Vision's Last Exam (VLE)"
+domain="D11 Human Communication"
+capability="III. Super-Decoding"
+modality="multi_image"
+source_platform="Museo Egizio Turin / Crossing Boundaries, Zenodo"
+source_id="10.5281/zenodo.20553713, DDD 010, 016, 017, 051, 053, 092, 096, 098, 099, 101, 102, 103, 105, 110, 111, 115, 117"
+source_license="CC-BY-NC-SA-4.0"
+face_policy="strict_zero_face"
+audio_removed=true
+image_count=3
+image_resolution="1200x1848..1200x1674"
+reward_rule="All 36 integer class IDs must match in tile order."
+[agent]
+timeout_sec=7200
+[environment]
+build_timeout_sec=600
+cpus=4
+memory_mb=8192
+storage_mb=10240
+workdir="/workspace"
+network_mode="public"
+[verifier]
+timeout_sec=120
+environment_mode="shared"
+user="root"
