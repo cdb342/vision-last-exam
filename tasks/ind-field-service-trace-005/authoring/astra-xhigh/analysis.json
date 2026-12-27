@@ -1,0 +1,9 @@
+{
+  "total": 42,
+  "errors": {
+    "1M6": "(409,183) lacks radius-4 support on serial M6",
+    "3M6": "(254,200) lacks radius-4 support on serial M6",
+    "3R4": "(320,339) lacks radius-4 support on serial R4",
+    "4H5": "(307,227) lacks radius-4 support on serial H5"
+  }
+}
