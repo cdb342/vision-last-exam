@@ -12,8 +12,4 @@ transcriptions supply the task material.
 
 Sixteen lines from the test_rand split are rearranged onto two comparison
 plates, enlarged with nearest-neighbor interpolation, and binarized as in the
-published source scans.  Seventeen positions discussed in authoring/README.md
-are marked with small editorial dashes beneath the writing.  The lookup table
-and the conversion to syllable-order digits were added for this task.  The
-underlying writing is not retouched or rewritten.  See solution/derivation.md
-for the source-line identifiers and the displayed orders.
+published source scans.  All letters are retained. No editorial marks were added. The lookup table maps letters to syllable orders. Source identifiers are recorded in solution/derivation.md.
