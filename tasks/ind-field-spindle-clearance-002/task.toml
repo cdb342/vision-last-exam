@@ -1,0 +1,33 @@
+schema_version = "1.4"
+artifacts = [{source="/workspace/answer.txt", destination="answer.txt"}]
+[task]
+name="vle/ind-field-spindle-clearance-002"
+version="0.3.0"
+description="Select two-axis brush passes under holder clearance on robot-arm surfaces"
+keywords=["vle","industrial-inspection","cad","D04","ind"]
+[metadata]
+benchmark="Vision's Last Exam (VLE)"
+domain="D04 Industrial Engineering"
+capability="III. Super-Decoding"
+modality="multi_image"
+source_platform="github"
+source_id="SO-ARM100-L-brush-3D-v3"
+source_license="Apache-2.0"
+face_policy="strict_zero_face"
+audio_removed=true
+image_count=20
+image_resolution="672x672..1440x960..1500x1080"
+reward_rule="All 44 lines must pass. No partial credit or omitted IDs."
+[agent]
+timeout_sec=7200
+[environment]
+build_timeout_sec=600
+cpus=4
+memory_mb=8192
+storage_mb=10240
+workdir="/workspace"
+network_mode="public"
+[verifier]
+timeout_sec=120
+environment_mode="shared"
+user="root"

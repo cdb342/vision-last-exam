@@ -1,0 +1,11 @@
+{
+  "total": 44,
+  "errors": {
+    "1G": "at (336,191) disk reaches (332,191) outside part G",
+    "2D": "at (276,344) disk reaches (272,344) outside part D",
+    "3G": "at (253,377) disk reaches (249,377) outside part G",
+    "4D": "at (215,408) disk reaches (211,408) outside part D",
+    "8D": "at (285,417) disk reaches (281,417) outside part D",
+    "9G": "at (344,154) disk reaches (340,154) outside part G"
+  }
+}

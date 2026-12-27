@@ -1,0 +1,23 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "web_search": false,
+  "solver_container_networks": [],
+  "agent_exit_code": 0,
+  "harbor": "0.31.0",
+  "max_retries": 0,
+  "task_digest": "sha256:647cb10c0aca34945cb6b0974bb830d31cf3f1248c06b7cc538895b18a99060f",
+  "trial_id": "632f303c-339d-4119-ada7-c264716bc719",
+  "started": "2026-12-27T21:49:44.433261Z",
+  "finished": "2026-12-27T22:00:57.186250Z",
+  "instruction_sha256": "575d6e1988e941e4b2b5475d74a17aa2c19bd82ee7f3b9adef8693e9389cf200",
+  "answer_sha256": "d006a21ce55bc2b13e780715f6cfbcb56aafc89490be71cb96b8feb0b457abc6",
+  "report_sha256": "2ba1203667a7e2a2c135724ed6119e6b3ff350cfce10238f59d59055988416b3",
+  "tool_log_sha256": "4fef98b7e8dd78f6791eaf332f4fcdcae2c67b5d9e117e7f1d35fcd12d9dff50",
+  "tool_calls": 135,
+  "scores": {
+    "oracle": 1,
+    "nop": 0,
+    "xhigh": 0
+  }
+}
