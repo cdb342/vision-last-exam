@@ -1,4 +1,5 @@
 import json,sys,pathlib,math
+from decimal import Decimal
 P=pathlib.Path
 s,log=map(P,sys.argv[1:])
 def unique(x):
@@ -22,7 +23,7 @@ if s.is_file() and not s.is_symlink():
  r['status']='invalid'
  try:
   if s.stat().st_size>1048576:raise ValueError
-  x=json.loads(s.read_text(encoding='utf8'),object_pairs_hook=unique,parse_constant=invalid)
+  x=json.loads(s.read_text(encoding='utf8'),parse_float=Decimal,object_pairs_hook=unique,parse_constant=invalid)
   numbers(x)
   if custom:ok=judge(x,g)
   else:

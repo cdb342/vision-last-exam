@@ -2,7 +2,7 @@ schema_version="1.4"
 artifacts=[{source="/workspace/answer.json",destination="answer.json"}]
 [task]
 name="vle/geo-gravel-shapes-001"
-version="0.6.0"
+version="0.7.0"
 description="Identify scale-normalized impressions of partly occluded gravel"
 keywords=["vle","real","D05","geo"]
 [metadata]
@@ -17,7 +17,7 @@ face_policy="strict_zero_face"
 audio_removed=true
 image_count=23
 image_resolution="512x512..256x256"
-reward_rule="Locate 15 of 18 centers within 11 pixels and recover handedness and angle to 22 degrees for at least 12 of those."
+reward_rule="All 18 sources and mirror flags must match, each center within 11 pixels and each circular angle within 22 degrees."
 [agent]
 timeout_sec=7200
 [environment]
