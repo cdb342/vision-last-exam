@@ -1,0 +1,40 @@
+[
+  {
+    "model": "GPT-6.3 Astra High",
+    "key": "3a",
+    "answer_sha256": "64f9bf130f67f23b32f6c6d45819c4c15c2fb332e7c2d6a1b3566f32a59ca34e",
+    "reward": 0,
+    "failed": [
+      "2AD",
+      "4DA",
+      "4DB",
+      "4GB",
+      "6AF",
+      "7HD",
+      "9BG",
+      "9HG",
+      "11CE",
+      "12CH",
+      "12GB"
+    ],
+    "row_allowance": 3
+  },
+  {
+    "model": "GPT-6.3 Astra High",
+    "key": "3b",
+    "answer_sha256": "e0045caa43bc89e967ad7a3c4427c3fefdd6a9511c86f03a77cd54c9675e058f",
+    "reward": 0,
+    "failed": [
+      "1CE",
+      "2AF",
+      "4DA",
+      "4GB",
+      "6AF",
+      "6DB",
+      "9BG",
+      "11CE",
+      "12GB"
+    ],
+    "row_allowance": 3
+  }
+]

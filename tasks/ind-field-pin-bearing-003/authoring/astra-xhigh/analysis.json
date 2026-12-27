@@ -1,0 +1,12 @@
+{
+  "total": 59,
+  "errors": {
+    "4DA": "(414,214) lacks bilateral radius-4 support",
+    "4FA": "(468,136) lacks bilateral radius-4 support",
+    "9AF": "(446,377) lacks bilateral radius-4 support",
+    "9BG": "(298,246) lacks bilateral radius-4 support",
+    "11CE": "(167,353) lacks bilateral radius-4 support",
+    "12FA": "(306,489) lacks bilateral radius-4 support",
+    "12GB": "(330,233) lacks bilateral radius-4 support"
+  }
+}
