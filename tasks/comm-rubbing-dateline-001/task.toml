@@ -1,0 +1,36 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/comm-rubbing-dateline-001"
+version = "0.1.0"
+description = "Ritual dateline across historical impressions"
+keywords = ["oracle-bone", "epigraphy", "collation"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D11 Human Communication"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+audio_removed = true
+face_policy = "strict_zero_face"
+image_count = 3
+image_resolution = "536x730, 850x431, 373x850"
+source_platform = "Wikimedia Commons"
+source_id = "Heji 10116 / Xu 1.44.4 / Yi 126"
+source_license = "Public Domain Mark 1.0 (PD-scan, individual documentary rubbings only, see NOTICE)"
+reward_rule = "Binary full exact match of all typed fields and exact key set. No duplicate keys."
+
+[agent]
+timeout_sec = 2400
+[environment]
+build_timeout_sec = 900
+cpus = 3
+memory_mb = 4096
+storage_mb = 4096
+workdir = "/workspace"
+network_mode = "public"
+[verifier]
+timeout_sec = 60
+environment_mode = "shared"
+user = "root"

@@ -1,0 +1,80 @@
+[
+  {
+    "attempt": 1,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "started": "2026-12-27T18:48:44.705416Z",
+    "finished": "2026-12-27T18:53:24.997247Z",
+    "web_search": false,
+    "docker_networks": [],
+    "tool_count": 31,
+    "result": {
+      "day": "甲寅",
+      "turn": 270
+    },
+    "verdict": {
+      "reward": 0,
+      "exact_keys": true,
+      "matches": {
+        "day": false,
+        "turn": true
+      },
+      "fraction": 0.5
+    },
+    "digest": "sha256:3076dda27505d3df56ec95fd42af1266b9de9460fba4c40a3f1a099425c18390",
+    "prompt_sha256": "8a63a6643bd60ad41e1992aaa5d03726bc74ac58eb95d9390cb5a702164dbf1f",
+    "answer_sha256": "315a29e7c901ef786124e935758f0273112396070262da0b75736cb1d9d1d1ea"
+  },
+  {
+    "attempt": 2,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "started": "2026-12-27T18:48:45.990771Z",
+    "finished": "2026-12-27T18:54:01.898894Z",
+    "web_search": false,
+    "docker_networks": [],
+    "tool_count": 39,
+    "result": {
+      "day": "甲寅",
+      "turn": 270
+    },
+    "verdict": {
+      "reward": 0,
+      "exact_keys": true,
+      "matches": {
+        "day": false,
+        "turn": true
+      },
+      "fraction": 0.5
+    },
+    "digest": "sha256:3076dda27505d3df56ec95fd42af1266b9de9460fba4c40a3f1a099425c18390",
+    "prompt_sha256": "8a63a6643bd60ad41e1992aaa5d03726bc74ac58eb95d9390cb5a702164dbf1f",
+    "answer_sha256": "315a29e7c901ef786124e935758f0273112396070262da0b75736cb1d9d1d1ea"
+  },
+  {
+    "attempt": 3,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "started": "2026-12-27T18:49:00.447812Z",
+    "finished": "2026-12-27T18:55:21.665832Z",
+    "web_search": false,
+    "docker_networks": [],
+    "tool_count": 49,
+    "result": {
+      "day": "甲寅",
+      "turn": 270
+    },
+    "verdict": {
+      "reward": 0,
+      "exact_keys": true,
+      "matches": {
+        "day": false,
+        "turn": true
+      },
+      "fraction": 0.5
+    },
+    "digest": "sha256:3076dda27505d3df56ec95fd42af1266b9de9460fba4c40a3f1a099425c18390",
+    "prompt_sha256": "8a63a6643bd60ad41e1992aaa5d03726bc74ac58eb95d9390cb5a702164dbf1f",
+    "answer_sha256": "315a29e7c901ef786124e935758f0273112396070262da0b75736cb1d9d1d1ea"
+  }
+]

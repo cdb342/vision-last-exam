@@ -1,0 +1,131 @@
+{
+  "A.png": {
+    "book": "SSID-12923465_殷虛書契續編_卷1.pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:SSID-12923465_殷虛書契續編_卷1.pdf",
+    "ref": "续 1.44.4",
+    "page": 93,
+    "pos": "左下",
+    "render": [
+      2012,
+      3925
+    ],
+    "box": [
+      294,
+      2300,
+      830,
+      3030
+    ],
+    "pdf": "2b8cbfb7252b14572153f55f6bfe04e593c2748f3302e20695d16a7e684c70ef",
+    "proof": "15b39ad961ba0c131f0059f2280d011702090f1945da5f1604e1afafc942c777",
+    "native": [
+      536,
+      730
+    ],
+    "mask": [],
+    "maskScale": [
+      1.0,
+      1.0
+    ],
+    "pix": [
+      536,
+      730
+    ],
+    "inputSHA256": "6291035ac59af48813ea34b642ff61bf276134794441cbc9a797370dd755abb3",
+    "clockwise": 0,
+    "size": [
+      536,
+      730
+    ]
+  },
+  "B.png": {
+    "book": "SSID-13352925_殷契佚存_1.pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:SSID-13352925_殷契佚存_1.pdf",
+    "ref": "佚存 126",
+    "page": 63,
+    "pos": "右下",
+    "render": [
+      2080,
+      3824
+    ],
+    "box": [
+      1400,
+      2190,
+      1868,
+      3113
+    ],
+    "pdf": "1256da76875775cc25a4faf8fa147bdb02de319ff8f854468761ca0e26ea7c36",
+    "proof": "c97e66c58fdf18969ce83aefbf71d9601f64646b0124654d13159f8e58b82480",
+    "native": [
+      468,
+      923
+    ],
+    "mask": [
+      [
+        [
+          369,
+          0
+        ],
+        [
+          468,
+          0
+        ],
+        [
+          468,
+          153
+        ]
+      ]
+    ],
+    "maskScale": [
+      1.0,
+      1.0
+    ],
+    "pix": [
+      431,
+      850
+    ],
+    "inputSHA256": "47434fdb5c686da14c77f66319e98a59facd5d4d6a85cffd45e565d9447a992f",
+    "clockwise": 90,
+    "size": [
+      850,
+      431
+    ]
+  },
+  "cycle.png": {
+    "book": "SSID-12923468_殷虛書契續編_卷4.pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:SSID-12923468_殷虛書契續編_卷4.pdf",
+    "ref": "干支表",
+    "page": 4,
+    "pos": "右片",
+    "render": [
+      2008,
+      3920
+    ],
+    "box": [
+      1184,
+      1376,
+      1878,
+      2958
+    ],
+    "pdf": "890318fb82774f964a7b84edeeae9ad4adbfc59b2131ea9d67f5519161c50868",
+    "proof": "039b9e684786d8d53ddd372d7f692dc040e3b63a502afa839d6a92905b466f96",
+    "native": [
+      694,
+      1582
+    ],
+    "mask": [],
+    "maskScale": [
+      2.0701030927835053,
+      2.0696937697993665
+    ],
+    "pix": [
+      373,
+      850
+    ],
+    "inputSHA256": "c31919488ada64f46628bc5e40ddb480d721536c714c874fb94c3ce100f9b1f0",
+    "clockwise": 0,
+    "size": [
+      373,
+      850
+    ]
+  }
+}
