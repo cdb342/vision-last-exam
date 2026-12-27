@@ -1,0 +1,11 @@
+Trace 44 individual sediment grains through three equally spaced, aligned 224 by 224 X-ray sections A.png, B.png and C.png. X.png and outlines.png show a different field with example boundaries.
+
+The survey retains a coarse location index for B in zones.json. Each entry [column,row,count] gives the exact number of target centroids in one grid cell. Use 12 by 12 pixel cells starting at the top left. A pixel (x,y) belongs to column floor(x/12), row floor(y/12), both zero based. Round the centroid of a filled profile to the nearest pixel first, rounding halves up. Omitted cells contain no targets. Two cells have two targets each. Trace whole grains across cell borders. The cells locate centroids and do not clip outlines.
+
+Look for substantial bright profiles in those cells. On B each target covers at least 68 pixels, has mean 8-bit intensity above 176 and lies at least two pixels clear of the image edge (indices 2 through 221). Use the cell counts to check your selection. Follow each grain into A and C using shape, texture and position. Each reference neighbor has at least 0.46 intersection over union with its B profile. Fill internal texture and small holes. Keep touching grains separate. The location and selection cues are not separate grading constraints.
+
+Write /workspace/answer.json as an unordered array of exactly 44 triples. Each triple is [polygon_A,polygon_B,polygon_C] for one grain. Each polygon is a list of 3 to 300 [x,y] pairs in boundary order. Coordinates are integer pixel indices from 0 to 223 inclusive. The top left pixel is (0,0), x increases rightward and y downward. Pillow ImageDraw.polygon closes and fills the boundary including its edges. Within each section all 44 filled regions must be distinct.
+
+All 44 triples must match the reference triples one-to-one for reward 1. Otherwise the reward is 0. For a match, the pixel intersection area divided by the union area must be at least 0.55 in each of A, B and C for the same reference grain. There is no averaging across sections or allowance for omitted grains.
+
+Submit a single UTF-8 JSON file of at most 1 MiB. Use finite numbers and integer coordinates. Booleans and floating-point coordinates are invalid.
