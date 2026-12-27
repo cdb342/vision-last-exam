@@ -1,0 +1,26 @@
+{
+ "version": "0.4.0",
+ "verifier_cases": {
+  "reference": 1,
+  "missing": 0,
+  "empty": 0,
+  "truncated": 0,
+  "bad_encoding": 0,
+  "null": 0,
+  "nan": 0,
+  "infinite": 0,
+  "wrong_type": 0,
+  "empty_list": 0,
+  "duplicate": 0,
+  "extra": 0,
+  "missing_row": 0,
+  "order": 1,
+  "duplicate_exact": 0,
+  "key_space": 0,
+  "one_deleted": 0,
+  "one_added": 0,
+  "group_only": 0
+ },
+ "mutations_rejected": 339,
+ "mutations_checked": 339
+}

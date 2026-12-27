@@ -1,0 +1,12 @@
+{
+ "summary": "26/27 rows, grouping only",
+ "example": "B1 `ΑΝ.ΕΓ.Ε.Ρ.Θ.Η` → `ΑΝΕ.Γ.Ε.Ρ.Θ.Η`",
+ "mismatches": [
+  {
+   "item": "B1",
+   "expected": "ΑΝΕ.Γ.Ε.Ρ.Θ.Η",
+   "submitted": "ΑΝ.ΕΓ.Ε.Ρ.Θ.Η",
+   "difference": "grouping only"
+  }
+ ]
+}

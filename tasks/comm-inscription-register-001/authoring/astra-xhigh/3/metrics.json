@@ -1,0 +1,24 @@
+{
+ "summary": "24/27 rows, letter errors",
+ "example": "A3 `ΑΡ.Χ.ΕΙΝ` → `ΑΡ.Χ.ΗΝ`, B1 `ΑΝΗ.Γ.Ε.Ρ.Θ.Η` → `ΑΝΕ.Γ.Ε.Ρ.Θ.Η`, B6 `Α.Γ.ΟΥ` → `Α.ΓΙ.ΟΥ`",
+ "mismatches": [
+  {
+   "item": "A3",
+   "expected": "ΑΡ.Χ.ΗΝ",
+   "submitted": "ΑΡ.Χ.ΕΙΝ",
+   "difference": "letters differ"
+  },
+  {
+   "item": "B1",
+   "expected": "ΑΝΕ.Γ.Ε.Ρ.Θ.Η",
+   "submitted": "ΑΝΗ.Γ.Ε.Ρ.Θ.Η",
+   "difference": "letters differ"
+  },
+  {
+   "item": "B6",
+   "expected": "Α.ΓΙ.ΟΥ",
+   "submitted": "Α.Γ.ΟΥ",
+   "difference": "letters differ"
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "version": "0.4.0",
+ "frozen_at": "2026-12-27T23:15:02.597332+08:00",
+ "snapshot": "9c8ad0996a59e9e76cfdc5ed77a00ed70ad820c4",
+ "files": {
+  "NOTICE": "2222015da5c62d7514e060c29596c3ae2aef511e1e48b30fe332e67a2ff86628",
+  "authoring/README.md": "e77c41907e941c12f4f20824594079c1d104e12296c3bd47ebae32395e27c71f",
+  "authoring/audit.py": "4bf01b34dc88d441ddf07f17822a561e37531eb9e6ef620fc74e9b9990f3d0bb",
+  "authoring/generate.py": "bb8e9e4ec25a691eb6eabd010278dae2676978e5b51457ed8c45f50514941050",
+  "authoring/sample/12.xml": "78e5bc9e50e420ce3007459a651bbd26326a976411cf39b42c098a0d9bd6161e",
+  "authoring/sample/5.xml": "5f3bbbbf2728d21793e5d9998ddefabe47ba76117cf1bbd9ab4f88da1ffe22e0",
+  "authoring/sample/A.jpg": "ebd1c6a18b10138db2e805c8d94cabceddf3735dbf954c053eeb156a107c5c92",
+  "authoring/sample/B.jpg": "978306611b9def0c1c5e7255cde3b82d64ee7f2868f3e09bc82f1663be422194",
+  "authoring/sample/C.jpg": "5c1be18a68adb74ae72fe56f8b41bf24f443094d10cd064947cf537e510ac119",
+  "environment/Dockerfile": "bcec3a13c6172d15e712e7a3b09dae688643191c2f3d1756a33fc87ca13f7799",
+  "environment/assets/A.jpg": "ebd1c6a18b10138db2e805c8d94cabceddf3735dbf954c053eeb156a107c5c92",
+  "environment/assets/B.jpg": "978306611b9def0c1c5e7255cde3b82d64ee7f2868f3e09bc82f1663be422194",
+  "environment/assets/C.jpg": "5c1be18a68adb74ae72fe56f8b41bf24f443094d10cd064947cf537e510ac119",
+  "instruction.md": "3adc5b4c78e70b8653639cab5d342e774c0587d64e90f9357ffa4a84a768106e",
+  "solution/derivation.md": "3b6bbe726fb58a0539b78cee0ca2de4eec38fcde51e4fac71c5de0b7bdfcac9d",
+  "solution/solve.sh": "9b97c2639fadf739de086e5866b83ede97c1d4bd2de0804fe833914baf6a0ae4",
+  "task.toml": "56844653268dbbe89b5b8def622242ea3f611b0951dd23e59d8956c671b30d08",
+  "tests/evaluate.py": "2b85a1610d4807bbf43184150d5d9b6250289f566c5a50f4f290cd6466a74da8",
+  "tests/gt.json": "6f2fea05aef622398198b1f2c3748f3bd0aa995a908ef6094d56c17d6270c7ae",
+  "tests/judge.py": "463e8583ba9c649e1d5b4367a06c87427cc554dc8d3888ecefe9d466318cb438",
+  "tests/test.sh": "8fa6e873c56429567044a3b8f8b142d748e9bf8b6c4d52c7bcc7684775c16162"
+ },
+ "harbor_task_checksum": "cdc75cba0441dbcea49c8b9328889be4d96b05163e563279d0852d7d37ecd99c",
+ "harbor_lock_digest": "sha256:9457c9d7c811ab409e34baa8b0cecc10a97edba1e7d07c192e238752f6351933"
+}

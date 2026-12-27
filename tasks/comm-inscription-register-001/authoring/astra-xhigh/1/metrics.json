@@ -1,0 +1,18 @@
+{
+ "summary": "25/27 rows, letter errors",
+ "example": "A2 `ΤΕΙ.Α.Σ` → `ΤΕΛ.Ο.Σ`, B6 `ΟΛ.Γ.ΟΥ` → `Α.ΓΙ.ΟΥ`",
+ "mismatches": [
+  {
+   "item": "A2",
+   "expected": "ΤΕΛ.Ο.Σ",
+   "submitted": "ΤΕΙ.Α.Σ",
+   "difference": "letters differ"
+  },
+  {
+   "item": "B6",
+   "expected": "Α.ΓΙ.ΟΥ",
+   "submitted": "ΟΛ.Γ.ΟΥ",
+   "difference": "letters differ"
+  }
+ ]
+}

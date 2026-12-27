@@ -1,0 +1,23 @@
+{
+  "model": "gpt-6.3-astra",
+  "effort": "xhigh",
+  "web_search": false,
+  "docker_networks": [],
+  "instruction_sha256": "5d76a1396f80c37968892fc1f457f62c1eb8788f75be4aaa7ba85b91ce0403e3",
+  "task": "comm-inscription-register-001",
+  "trial": 1,
+  "commit_tested": "e4ba3aa2b79cea7200a5a00fc67c39397a8c30a6",
+  "harbor_version": "0.31.0",
+  "environment": "docker",
+  "harbor_task_checksum": "c22355a76aa0668b2da3f4bc04cb48eba98ed4e3646e88af1c16ef22a39afcbb",
+  "harbor_lock_digest": "sha256:25538a0d3ba92bd1ed41f62f3c5ac9561af8bfac039fe31eaee77d975d6363cf",
+  "max_retries": 0,
+  "started_at": "2026-12-27T09:13:47.634286Z",
+  "finished_at": "2026-12-27T09:30:18.769176Z",
+  "agent_exit_code": 0,
+  "agent_tool_calls_completed": 107,
+  "exception_info": null,
+  "reward": 1,
+  "answer_sha256": "daa3f06d8f27215bc2afd8f8baf0a032ff50c00b8b2a5fa0e2828513f4857227",
+  "report_sha256": "317457e3ae81a366453b107382c1eb808b2ea875cda97a2ebfed33f2e74c59fe"
+}
