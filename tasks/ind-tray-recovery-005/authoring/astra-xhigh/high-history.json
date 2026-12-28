@@ -1,0 +1,150 @@
+[
+  {
+    "case": "5a",
+    "blind_input_matches": false,
+    "archived_reward": 0,
+    "replayed": {
+      "reward": 0,
+      "checks": {
+        "AB:A": true,
+        "AB:B": true,
+        "AB_closure": true,
+        "BC:B": true,
+        "BC:C": true,
+        "BC_closure": true,
+        "CA:C": true,
+        "CA:A": true,
+        "CA_closure": true,
+        "spacing": true,
+        "area": false,
+        "stability": true
+      }
+    },
+    "answer_sha256": "d25cd040edeebcff25e613dd8fd2d959a36dc56d5f5efa57e726cb432cf90312",
+    "instruction_sha256": "df170f725a486bb119f4ed98787c546897a29677eac48736f7a435303bca1cc1",
+    "answer": "DATUM 272 317 417 319 402 331 366 292 372 258 268 290",
+    "original": {
+      "reward": 0,
+      "checks": {
+        "AB:A": true,
+        "AB:B": true,
+        "AB_closure": true,
+        "BC:B": true,
+        "BC:C": true,
+        "BC_closure": true,
+        "CA:C": true,
+        "CA:A": false
+      }
+    }
+  },
+  {
+    "case": "5b",
+    "blind_input_matches": false,
+    "archived_reward": 0,
+    "replayed": {
+      "reward": 0,
+      "checks": {
+        "AB:A": true,
+        "AB:B": true,
+        "AB_closure": true,
+        "BC:B": true,
+        "BC:C": true,
+        "BC_closure": true,
+        "CA:C": true,
+        "CA:A": false
+      }
+    },
+    "answer_sha256": "cedde4d031c82b955c37c46d4bd688f7ed81cc93ce6e0602787583c66af244f6",
+    "instruction_sha256": "df170f725a486bb119f4ed98787c546897a29677eac48736f7a435303bca1cc1",
+    "answer": "DATUM 275 316 417 311 397 289 369 252 365 288 262 301",
+    "original": {
+      "reward": 0,
+      "checks": {
+        "AB:A": true,
+        "AB:B": true,
+        "AB_closure": true,
+        "BC:B": true,
+        "BC:C": true,
+        "BC_closure": true,
+        "CA:C": true,
+        "CA:A": false
+      }
+    }
+  },
+  {
+    "case": "5c",
+    "blind_input_matches": true,
+    "archived_reward": 1,
+    "replayed": {
+      "reward": 1,
+      "checks": {
+        "AB:A": true,
+        "AB:B": true,
+        "AB_closure": true,
+        "BC:B": true,
+        "BC:C": true,
+        "BC_closure": true,
+        "CA:C": true,
+        "CA:A": true,
+        "CA_closure": true,
+        "spacing": true,
+        "area": true,
+        "stability": true
+      }
+    },
+    "answer_sha256": "0775a1d3d806f3ff95725a319becd5e68646cae0ec4ca378dd7b1961c2a0414f",
+    "instruction_sha256": "fdb6d18191d8b8311a8b7a2779f871dc0c3f612ead8759ca3f4544b41bf3bd25",
+    "answer": "DATUM 271 285 397 291 402 335 366 297 386 279 276 310",
+    "original": {
+      "reward": 1,
+      "checks": {
+        "AB:A": true,
+        "AB:B": true,
+        "AB_closure": true,
+        "BC:B": true,
+        "BC:C": true,
+        "BC_closure": true,
+        "CA:C": true,
+        "CA:A": true,
+        "CA_closure": true,
+        "spacing": true,
+        "area": true,
+        "stability": true
+      }
+    }
+  },
+  {
+    "case": "5d",
+    "blind_input_matches": true,
+    "archived_reward": 0,
+    "replayed": {
+      "reward": 0,
+      "checks": {
+        "AB:A": true,
+        "AB:B": true,
+        "AB_closure": true,
+        "BC:B": true,
+        "BC:C": true,
+        "BC_closure": true,
+        "CA:C": true,
+        "CA:A": false
+      }
+    },
+    "answer_sha256": "fa4b6e39f4f98507f6754bd5eb8e904080c75377759ce946e7906630c5e64533",
+    "instruction_sha256": "fdb6d18191d8b8311a8b7a2779f871dc0c3f612ead8759ca3f4544b41bf3bd25",
+    "answer": "DATUM 279 319 419 314 399 291 371 253 367 288 260 302",
+    "original": {
+      "reward": 0,
+      "checks": {
+        "AB:A": true,
+        "AB:B": true,
+        "AB_closure": true,
+        "BC:B": true,
+        "BC:C": true,
+        "BC_closure": true,
+        "CA:C": true,
+        "CA:A": false
+      }
+    }
+  }
+]

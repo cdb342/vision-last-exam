@@ -1,0 +1,5 @@
+Hodan et al., T-LESS, WACV 2017. https://huggingface.co/datasets/bop-benchmark/tless CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ . BOP19 test_primesense scene 20. Inventory frame 41, tagged by visible mask centers. Working RGB, raw depth and calibrations at (133, 260, 407) unmodified. The fallback controller and tolerances are virtual. Official instance index 11 zero based. Rigid fit confirmed the 18 instance positions. Tags and optical service request added. Reference uses radius 7, paired samples under 1.8 mm, and additional baseline and area margins. tests/gt.json lists admissible center indices (720*v+u) with raw depth per camera. Correspondence is defined by measurements, not exact equality of physical points.
+
+## Local audit
+
+Run `python3 authoring/verify.py` from the task directory using Python 3.11 with NumPy and OpenCV. This optional reviewer check uses the hidden author annotations. The agent has access only to the instruction and the files under environment/assets. The reference in solution/solve.sh is a known feasible answer. Grading is offline.

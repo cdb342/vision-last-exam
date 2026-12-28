@@ -1,0 +1,1 @@
+{"reward": 1, "checks": {"AB:A": true, "AB:B": true, "AB_closure": true, "BC:B": true, "BC:C": true, "BC_closure": true, "CA:C": true, "CA:A": true, "CA_closure": true, "spacing": true, "area": true, "stability": true}}
