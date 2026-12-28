@@ -1,0 +1,62 @@
+[
+  {
+    "case": "3a",
+    "blind_input_matches": true,
+    "archived_reward": 0,
+    "replayed": {
+      "reward": 0,
+      "checks": {
+        "stop": true,
+        "baseline": true,
+        "plus_land": false,
+        "plus_engagement": false,
+        "minus_land": true,
+        "minus_engagement": true
+      }
+    },
+    "answer_sha256": "11c6aae1b7c7f5354495fed2eea156637fe219c342d57fe96f9cbc1c7bf64b63",
+    "instruction_sha256": "9b2af14ed214c38edf443e4272a60d5ac1e081aeef1423f068d6ef14d2f50454",
+    "answer": "FIT 423 173 495 392 3",
+    "original": {
+      "reward": 0,
+      "checks": {
+        "stop": true,
+        "baseline": true,
+        "plus_land": false,
+        "plus_engagement": false,
+        "minus_land": true,
+        "minus_engagement": true
+      }
+    }
+  },
+  {
+    "case": "3b",
+    "blind_input_matches": true,
+    "archived_reward": 1,
+    "replayed": {
+      "reward": 1,
+      "checks": {
+        "stop": true,
+        "baseline": true,
+        "plus_land": true,
+        "plus_engagement": true,
+        "minus_land": true,
+        "minus_engagement": true
+      }
+    },
+    "answer_sha256": "8def440118322b8848ec988a171af305e862e60b5123efadedba3467cf6d2a52",
+    "instruction_sha256": "9b2af14ed214c38edf443e4272a60d5ac1e081aeef1423f068d6ef14d2f50454",
+    "answer": "FIT 498 337 526 482 6",
+    "original": {
+      "reward": 1,
+      "checks": {
+        "stop": true,
+        "baseline": true,
+        "plus_land": true,
+        "plus_engagement": true,
+        "minus_land": true,
+        "minus_engagement": true
+      }
+    }
+  }
+]
