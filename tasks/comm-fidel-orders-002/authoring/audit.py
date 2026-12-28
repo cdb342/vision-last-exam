@@ -77,7 +77,7 @@ def audit_source():
         code = "".join(table[c] for c in letters)
         rebuilt[plate].append(code)
         retained += len(code)
-    assert retained == 216 and rebuilt == GT
+    assert retained == 197 and rebuilt == GT
     for name in ("A.png", "B.png"):
         image = Image.open(ROOT / "environment/assets" / name)
         assert image.size == (1640, 1392) and image.mode == "1"

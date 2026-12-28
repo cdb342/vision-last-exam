@@ -37,7 +37,7 @@ for pi,pn in enumerate('AB'):
   ink=runs(r);assert len(ink)==len(line)
  counts.append([len(q)for q in gt[pn]])
  sheet.convert('1').save(o/(pn+'.png'),compress_level=0)
-assert total==216
+assert total==197
 print(total,counts)
 (o/'gt.json').write_text(json.dumps(gt))
 (o/'lines.md').write_text('\n'.join(rows))

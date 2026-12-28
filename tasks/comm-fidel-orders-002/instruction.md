@@ -2,7 +2,7 @@ A collection catalogues handwritten Ethiopic by the order of each written syllab
 
 A.png and B.png each show eight independent lines from top to bottom. Read each line from left to right. Count every syllabic letter once. Ignore the Ethiopic word separator ፡, including when one dot is faint or merges with the other. Ignore stray specks. Small feet, loops, internal gaps and strokes attached to a letter can distinguish the orders. Preserve fragmentary words at both ends. The scans were binarized by the source project.
 
-All 216 syllabic letters are scored. Each reported digit corresponds to exactly one letter.
+All 197 syllabic letters are scored. Each reported digit corresponds to exactly one letter.
 
 Here is the lookup table. Each row is a series in column order 1 through 7. For example, the printed text ማም፡ሌ would give "465". Use the columns, without copying any letters. If you transcribe a letter to Unicode first, its column in this table equals 1 + (ord(letter) % 8). All target letters belong to these rows.
 
@@ -47,8 +47,8 @@ Here is the lookup table. Each row is a series in column order 1 through 7. For 
 |ፐ|ፑ|ፒ|ፓ|ፔ|ፕ|ፖ|
 
 Required lengths from top to bottom on each plate
-A   12 18 12 15 13 12 14 14
-B   11 13 21 11 12 11 15 12
+A   10 13 11 11 18 11 11 12
+B   12 12 13 11 14 11 15 12
 
 Write /workspace/answer.json as a JSON object with exactly two keys "A" and "B". Each value must be an array of eight strings of digits 1 through 7, in line order. Every length and every digit must match exactly.
 
