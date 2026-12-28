@@ -1,0 +1,4397 @@
+{
+  "summary": {
+    "A": {
+      "best_seed_square_matches": 75,
+      "side": 35
+    },
+    "B": {
+      "best_seed_square_matches": 75,
+      "side": 20
+    },
+    "all": {
+      "original": 189,
+      "retained": 171,
+      "tested": 102175,
+      "min_iou": "2/5",
+      "min_trim": "24/29"
+    },
+    "small": {
+      "original": 53,
+      "retained": 35,
+      "tested": 21000,
+      "min_iou": "2/5",
+      "min_trim": "1"
+    },
+    "overlapping": {
+      "original": 104,
+      "retained": 98,
+      "tested": 58625,
+      "min_iou": "14/33",
+      "min_trim": "24/29"
+    },
+    "both": {
+      "original": 17,
+      "retained": 11,
+      "tested": 6375,
+      "min_iou": "14/33",
+      "min_trim": "1"
+    },
+    "neighbor_cut": {
+      "ordered_pairs": 147,
+      "min_iou": "3/5"
+    }
+  },
+  "boxes": {
+    "A": [
+      {
+        "id": "A1",
+        "box": [
+          251,
+          110,
+          291,
+          161
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 132,
+        "worst": "141/170",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          251,
+          110,
+          291,
+          161
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A2",
+        "box": [
+          362,
+          336,
+          400,
+          370
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 235,
+        "worst": "15/19",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          362,
+          336,
+          400,
+          370
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A3",
+        "box": [
+          350,
+          175,
+          400,
+          228
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 140,
+        "worst": "1127/1325",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          350,
+          175,
+          400,
+          228
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A4",
+        "box": [
+          1,
+          164,
+          38,
+          219
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 90,
+        "worst": "153/185",
+        "tested": 500,
+        "passed": 500,
+        "trimmed": [
+          1,
+          164,
+          38,
+          219
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A5",
+        "box": [
+          1,
+          71,
+          24,
+          114
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "741/989",
+        "tested": 500,
+        "passed": 500,
+        "trimmed": [
+          1,
+          71,
+          24,
+          114
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A6",
+        "box": [
+          28,
+          88,
+          54,
+          112
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "55/78",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          28,
+          88,
+          54,
+          112
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A7",
+        "box": [
+          244,
+          159,
+          266,
+          187
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 54,
+        "worst": "54/77",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          244,
+          159,
+          266,
+          187
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A8",
+        "box": [
+          78,
+          11,
+          107,
+          42
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "675/899",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          78,
+          11,
+          107,
+          42
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A9",
+        "box": [
+          337,
+          364,
+          398,
+          400
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 216,
+        "worst": "152/183",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          337,
+          364,
+          398,
+          400
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A10",
+        "box": [
+          94,
+          129,
+          136,
+          175
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 173,
+        "worst": "19/23",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          94,
+          129,
+          136,
+          175
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A11",
+        "box": [
+          186,
+          366,
+          221,
+          397
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 75,
+        "worst": "27/35",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          186,
+          366,
+          221,
+          397
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A12",
+        "box": [
+          41,
+          16,
+          71,
+          49
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "377/495",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          41,
+          16,
+          71,
+          49
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A13",
+        "box": [
+          325,
+          146,
+          352,
+          174
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 14,
+        "worst": "46/63",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          325,
+          146,
+          352,
+          174
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A14",
+        "box": [
+          74,
+          309,
+          110,
+          344
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 14,
+        "worst": "248/315",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          74,
+          309,
+          110,
+          344
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A15",
+        "box": [
+          222,
+          195,
+          247,
+          223
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 112,
+        "worst": "18/25",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          222,
+          195,
+          247,
+          223
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A16",
+        "box": [
+          17,
+          320,
+          37,
+          337
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 40,
+        "worst": "52/85",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          17,
+          322,
+          37,
+          337
+        ],
+        "trim_iou": "15/17"
+      },
+      {
+        "id": "A17",
+        "box": [
+          50,
+          199,
+          80,
+          230
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 133,
+        "worst": "117/155",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          50,
+          199,
+          80,
+          230
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A18",
+        "box": [
+          303,
+          302,
+          363,
+          355
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 266,
+        "worst": "686/795",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          303,
+          302,
+          363,
+          355
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A19",
+        "box": [
+          185,
+          153,
+          207,
+          177
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 39,
+        "worst": "15/22",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          185,
+          153,
+          207,
+          177
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A20",
+        "box": [
+          73,
+          211,
+          103,
+          247
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 133,
+        "worst": "104/135",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          73,
+          211,
+          103,
+          247
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A21",
+        "box": [
+          46,
+          265,
+          88,
+          310
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 14,
+        "worst": "779/945",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          46,
+          265,
+          88,
+          310
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A22",
+        "box": [
+          185,
+          6,
+          210,
+          27
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "17/25",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          185,
+          6,
+          210,
+          27
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A23",
+        "box": [
+          90,
+          259,
+          130,
+          300
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "333/410",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          90,
+          259,
+          130,
+          300
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A24",
+        "box": [
+          296,
+          2,
+          329,
+          36
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "145/187",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          296,
+          2,
+          329,
+          36
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A25",
+        "box": [
+          154,
+          158,
+          186,
+          189
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 152,
+        "worst": "189/248",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          154,
+          158,
+          186,
+          189
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A26",
+        "box": [
+          281,
+          43,
+          327,
+          94
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "329/391",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          281,
+          43,
+          327,
+          94
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A27",
+        "box": [
+          303,
+          278,
+          335,
+          307
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 332,
+        "worst": "175/232",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          303,
+          278,
+          335,
+          302
+        ],
+        "trim_iou": "24/29"
+      },
+      {
+        "id": "A28",
+        "box": [
+          1,
+          257,
+          20,
+          293
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 15,
+        "worst": "40/57",
+        "tested": 500,
+        "passed": 500,
+        "trimmed": [
+          1,
+          257,
+          20,
+          293
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A29",
+        "box": [
+          244,
+          63,
+          274,
+          92
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "65/87",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          244,
+          63,
+          274,
+          92
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A30",
+        "box": [
+          185,
+          29,
+          218,
+          64
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 32,
+        "worst": "899/1155",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          185,
+          29,
+          218,
+          64
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A31",
+        "box": [
+          326,
+          250,
+          361,
+          290
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 164,
+        "worst": "279/350",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          326,
+          250,
+          361,
+          290
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A32",
+        "box": [
+          151,
+          333,
+          181,
+          372
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 108,
+        "worst": "7/9",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          151,
+          333,
+          181,
+          372
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A33",
+        "box": [
+          29,
+          134,
+          63,
+          174
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 127,
+        "worst": "27/34",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          29,
+          134,
+          63,
+          174
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A34",
+        "box": [
+          196,
+          336,
+          229,
+          369
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 75,
+        "worst": "841/1089",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          196,
+          336,
+          229,
+          369
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A35",
+        "box": [
+          41,
+          311,
+          61,
+          336
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "84/125",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          41,
+          311,
+          61,
+          336
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A36",
+        "box": [
+          160,
+          93,
+          218,
+          151
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 242,
+        "worst": "729/841",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          160,
+          93,
+          218,
+          151
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A37",
+        "box": [
+          309,
+          173,
+          337,
+          201
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 12,
+        "worst": "36/49",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          309,
+          173,
+          337,
+          201
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A38",
+        "box": [
+          92,
+          345,
+          123,
+          376
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 48,
+        "worst": "729/961",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          92,
+          345,
+          123,
+          376
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A39",
+        "box": [
+          139,
+          16,
+          171,
+          47
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "189/248",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          139,
+          16,
+          171,
+          47
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A40",
+        "box": [
+          130,
+          107,
+          162,
+          141
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 140,
+        "worst": "105/136",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          130,
+          107,
+          160,
+          141
+        ],
+        "trim_iou": "15/16"
+      },
+      {
+        "id": "A41",
+        "box": [
+          37,
+          65,
+          59,
+          84
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "135/209",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          37,
+          65,
+          59,
+          84
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A42",
+        "box": [
+          16,
+          303,
+          37,
+          322
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 58,
+        "worst": "85/133",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          16,
+          303,
+          37,
+          322
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A43",
+        "box": [
+          206,
+          148,
+          229,
+          173
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 56,
+        "worst": "399/575",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          206,
+          148,
+          229,
+          173
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A44",
+        "box": [
+          366,
+          265,
+          400,
+          312
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "645/799",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          366,
+          265,
+          400,
+          312
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A45",
+        "box": [
+          19,
+          278,
+          44,
+          304
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 33,
+        "worst": "231/325",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          19,
+          278,
+          44,
+          304
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A46",
+        "box": [
+          330,
+          208,
+          357,
+          236
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 165,
+        "worst": "46/63",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          330,
+          208,
+          357,
+          236
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A47",
+        "box": [
+          329,
+          85,
+          380,
+          139
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 72,
+        "worst": "1175/1377",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          329,
+          85,
+          380,
+          139
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A48",
+        "box": [
+          108,
+          29,
+          131,
+          57
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 32,
+        "worst": "114/161",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          108,
+          29,
+          131,
+          57
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A49",
+        "box": [
+          115,
+          303,
+          157,
+          351
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 212,
+        "worst": "209/252",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          115,
+          303,
+          157,
+          349
+        ],
+        "trim_iou": "23/24"
+      },
+      {
+        "id": "A50",
+        "box": [
+          341,
+          1,
+          400,
+          63
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "1595/1829",
+        "tested": 300,
+        "passed": 300,
+        "trimmed": [
+          341,
+          1,
+          400,
+          63
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A51",
+        "box": [
+          6,
+          219,
+          40,
+          249
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 119,
+        "worst": "13/17",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          6,
+          219,
+          40,
+          249
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A52",
+        "box": [
+          63,
+          49,
+          112,
+          88
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 81,
+        "worst": "75/91",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          63,
+          49,
+          112,
+          87
+        ],
+        "trim_iou": "38/39"
+      },
+      {
+        "id": "A53",
+        "box": [
+          238,
+          373,
+          270,
+          400
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "161/216",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          238,
+          373,
+          270,
+          400
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A54",
+        "box": [
+          269,
+          240,
+          319,
+          282
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 64,
+        "worst": "437/525",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          269,
+          240,
+          319,
+          282
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A55",
+        "box": [
+          184,
+          231,
+          248,
+          296
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 150,
+        "worst": "183/208",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          184,
+          231,
+          248,
+          296
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A56",
+        "box": [
+          240,
+          210,
+          272,
+          240
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 175,
+        "worst": "91/120",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          240,
+          210,
+          272,
+          240
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A57",
+        "box": [
+          242,
+          283,
+          289,
+          322
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 78,
+        "worst": "1505/1833",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          242,
+          283,
+          289,
+          322
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A58",
+        "box": [
+          154,
+          48,
+          187,
+          79
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 76,
+        "worst": "261/341",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          154,
+          48,
+          187,
+          79
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A59",
+        "box": [
+          57,
+          346,
+          91,
+          380
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "225/289",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          57,
+          346,
+          91,
+          380
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A60",
+        "box": [
+          120,
+          57,
+          156,
+          101
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 44,
+        "worst": "80/99",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          120,
+          57,
+          156,
+          101
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A61",
+        "box": [
+          133,
+          178,
+          165,
+          217
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 121,
+        "worst": "245/312",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          133,
+          178,
+          165,
+          217
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A62",
+        "box": [
+          151,
+          219,
+          182,
+          258
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 188,
+        "worst": "315/403",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          151,
+          219,
+          182,
+          258
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A63",
+        "box": [
+          33,
+          232,
+          59,
+          260
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 119,
+        "worst": "66/91",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          33,
+          232,
+          59,
+          260
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A64",
+        "box": [
+          220,
+          67,
+          243,
+          93
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "209/299",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          220,
+          67,
+          243,
+          93
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A65",
+        "box": [
+          209,
+          173,
+          229,
+          198
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 101,
+        "worst": "84/125",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          209,
+          173,
+          229,
+          198
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A66",
+        "box": [
+          123,
+          349,
+          151,
+          382
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 56,
+        "worst": "58/77",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          123,
+          351,
+          151,
+          382
+        ],
+        "trim_iou": "31/33"
+      },
+      {
+        "id": "A67",
+        "box": [
+          371,
+          131,
+          400,
+          167
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 72,
+        "worst": "200/261",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          371,
+          131,
+          400,
+          167
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A68",
+        "box": [
+          291,
+          108,
+          326,
+          148
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 2,
+        "worst": "279/350",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          291,
+          108,
+          326,
+          148
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A69",
+        "box": [
+          23,
+          341,
+          56,
+          376
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "899/1155",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          23,
+          341,
+          56,
+          376
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A70",
+        "box": [
+          215,
+          98,
+          254,
+          144
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 240,
+        "worst": "245/299",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          218,
+          98,
+          254,
+          144
+        ],
+        "trim_iou": "12/13"
+      },
+      {
+        "id": "A71",
+        "box": [
+          1,
+          123,
+          27,
+          146
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "209/299",
+        "tested": 500,
+        "passed": 500,
+        "trimmed": [
+          1,
+          123,
+          27,
+          146
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A72",
+        "box": [
+          357,
+          237,
+          380,
+          264
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 56,
+        "worst": "19/27",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          357,
+          237,
+          380,
+          264
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A73",
+        "box": [
+          223,
+          1,
+          280,
+          32
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "477/589",
+        "tested": 500,
+        "passed": 500,
+        "trimmed": [
+          223,
+          1,
+          280,
+          32
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A74",
+        "box": [
+          122,
+          221,
+          155,
+          254
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 132,
+        "worst": "841/1089",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          122,
+          221,
+          151,
+          254
+        ],
+        "trim_iou": "29/33"
+      },
+      {
+        "id": "A75",
+        "box": [
+          260,
+          183,
+          290,
+          211
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 196,
+        "worst": "26/35",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          260,
+          183,
+          290,
+          211
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A76",
+        "box": [
+          174,
+          188,
+          217,
+          226
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 148,
+        "worst": "663/817",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          174,
+          188,
+          217,
+          226
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A77",
+        "box": [
+          272,
+          352,
+          332,
+          400
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 87,
+        "worst": "77/90",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          272,
+          352,
+          332,
+          400
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A78",
+        "box": [
+          62,
+          137,
+          95,
+          183
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 75,
+        "worst": "203/253",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          62,
+          137,
+          95,
+          183
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A79",
+        "box": [
+          306,
+          202,
+          331,
+          233
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 25,
+        "worst": "567/775",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          306,
+          202,
+          331,
+          233
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A80",
+        "box": [
+          60,
+          87,
+          115,
+          132
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 112,
+        "worst": "697/825",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          60,
+          87,
+          115,
+          132
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A81",
+        "box": [
+          229,
+          322,
+          268,
+          365
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "35/43",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          229,
+          322,
+          268,
+          365
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "A82",
+        "box": [
+          280,
+          195,
+          305,
+          224
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 160,
+        "worst": "21/29",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          280,
+          195,
+          305,
+          224
+        ],
+        "trim_iou": "1"
+      }
+    ],
+    "B": [
+      {
+        "id": "B1",
+        "box": [
+          133,
+          115,
+          149,
+          125
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "9/20",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          133,
+          115,
+          149,
+          125
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B2",
+        "box": [
+          302,
+          34,
+          320,
+          55
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "17/27",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          302,
+          34,
+          320,
+          55
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B3",
+        "box": [
+          77,
+          381,
+          109,
+          400
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "105/152",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          77,
+          381,
+          109,
+          400
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B4",
+        "box": [
+          371,
+          97,
+          386,
+          115
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "77/135",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          371,
+          97,
+          386,
+          115
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B5",
+        "box": [
+          117,
+          32,
+          129,
+          42
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "2/5",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          117,
+          32,
+          129,
+          42
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B6",
+        "box": [
+          69,
+          5,
+          86,
+          21
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "39/68",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          69,
+          5,
+          86,
+          21
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B7",
+        "box": [
+          63,
+          254,
+          81,
+          269
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "77/135",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          63,
+          254,
+          81,
+          269
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B8",
+        "box": [
+          91,
+          23,
+          102,
+          30
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "3/11",
+        "tested": 625,
+        "passed": 599,
+        "trimmed": [
+          91,
+          23,
+          102,
+          30
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B9",
+        "box": [
+          296,
+          351,
+          308,
+          362
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 20,
+        "worst": "14/33",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          296,
+          351,
+          308,
+          362
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B10",
+        "box": [
+          218,
+          357,
+          238,
+          378
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 88,
+        "worst": "68/105",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          218,
+          357,
+          238,
+          378
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B11",
+        "box": [
+          68,
+          75,
+          78,
+          86
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "21/55",
+        "tested": 625,
+        "passed": 624,
+        "trimmed": [
+          68,
+          75,
+          78,
+          86
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B12",
+        "box": [
+          334,
+          334,
+          351,
+          354
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "52/85",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          334,
+          334,
+          351,
+          354
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B13",
+        "box": [
+          383,
+          81,
+          394,
+          91
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 7,
+        "worst": "21/55",
+        "tested": 625,
+        "passed": 624,
+        "trimmed": [
+          383,
+          81,
+          394,
+          91
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B14",
+        "box": [
+          150,
+          185,
+          197,
+          222
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 112,
+        "worst": "1419/1739",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          150,
+          185,
+          197,
+          222
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B15",
+        "box": [
+          58,
+          101,
+          72,
+          118
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "65/119",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          58,
+          101,
+          72,
+          118
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B16",
+        "box": [
+          1,
+          54,
+          15,
+          65
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "5/11",
+        "tested": 500,
+        "passed": 500,
+        "trimmed": [
+          1,
+          54,
+          15,
+          65
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B17",
+        "box": [
+          303,
+          320,
+          333,
+          355
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 20,
+        "worst": "403/525",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          303,
+          320,
+          333,
+          355
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B18",
+        "box": [
+          138,
+          62,
+          159,
+          81
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "85/133",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          138,
+          62,
+          159,
+          81
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B19",
+        "box": [
+          20,
+          260,
+          39,
+          278
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 7,
+        "worst": "35/57",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          20,
+          260,
+          39,
+          278
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B20",
+        "box": [
+          265,
+          364,
+          280,
+          385
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "187/315",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          265,
+          364,
+          280,
+          385
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B21",
+        "box": [
+          38,
+          271,
+          54,
+          288
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 49,
+        "worst": "39/68",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          38,
+          271,
+          54,
+          288
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B22",
+        "box": [
+          284,
+          380,
+          300,
+          395
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "11/20",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          284,
+          380,
+          300,
+          395
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B23",
+        "box": [
+          388,
+          43,
+          400,
+          59
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 4,
+        "worst": "1/2",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          388,
+          43,
+          400,
+          59
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B24",
+        "box": [
+          224,
+          293,
+          262,
+          324
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "459/589",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          224,
+          293,
+          262,
+          324
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B25",
+        "box": [
+          293,
+          364,
+          303,
+          374
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "9/25",
+        "tested": 625,
+        "passed": 624,
+        "trimmed": [
+          293,
+          364,
+          303,
+          374
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B26",
+        "box": [
+          38,
+          133,
+          64,
+          158
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 14,
+        "worst": "231/325",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          38,
+          133,
+          64,
+          158
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B27",
+        "box": [
+          109,
+          14,
+          131,
+          31
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 8,
+        "worst": "117/187",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          109,
+          14,
+          131,
+          31
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B28",
+        "box": [
+          249,
+          355,
+          263,
+          380
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "3/5",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          249,
+          355,
+          263,
+          380
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B29",
+        "box": [
+          157,
+          101,
+          169,
+          111
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "2/5",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          157,
+          101,
+          169,
+          111
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B30",
+        "box": [
+          223,
+          53,
+          250,
+          78
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 18,
+        "worst": "161/225",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          223,
+          53,
+          250,
+          78
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B31",
+        "box": [
+          87,
+          31,
+          102,
+          46
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 6,
+        "worst": "121/225",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          87,
+          31,
+          102,
+          46
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B32",
+        "box": [
+          273,
+          195,
+          302,
+          221
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "275/377",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          273,
+          195,
+          302,
+          221
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B33",
+        "box": [
+          100,
+          43,
+          116,
+          57
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 6,
+        "worst": "15/28",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          100,
+          43,
+          116,
+          57
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B34",
+        "box": [
+          314,
+          363,
+          321,
+          371
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 7,
+        "worst": "3/14",
+        "tested": 625,
+        "passed": 575,
+        "trimmed": [
+          314,
+          364,
+          321,
+          371
+        ],
+        "trim_iou": "7/8"
+      },
+      {
+        "id": "B35",
+        "box": [
+          53,
+          298,
+          79,
+          319
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 17,
+        "worst": "187/273",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          53,
+          298,
+          79,
+          319
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B36",
+        "box": [
+          12,
+          66,
+          22,
+          80
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "3/7",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          12,
+          66,
+          22,
+          80
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B37",
+        "box": [
+          336,
+          97,
+          346,
+          111
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 1,
+        "worst": "3/7",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          336,
+          97,
+          346,
+          111
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B38",
+        "box": [
+          103,
+          287,
+          123,
+          308
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 12,
+        "worst": "68/105",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          103,
+          287,
+          123,
+          308
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B39",
+        "box": [
+          234,
+          347,
+          246,
+          362
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 20,
+        "worst": "22/45",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          234,
+          347,
+          246,
+          362
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B40",
+        "box": [
+          264,
+          135,
+          284,
+          154
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "12/19",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          264,
+          135,
+          284,
+          154
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B41",
+        "box": [
+          351,
+          75,
+          366,
+          91
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 9,
+        "worst": "11/20",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          351,
+          75,
+          366,
+          91
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B42",
+        "box": [
+          247,
+          72,
+          266,
+          91
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 18,
+        "worst": "225/361",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          247,
+          72,
+          266,
+          91
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B43",
+        "box": [
+          344,
+          28,
+          355,
+          43
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "7/15",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          344,
+          28,
+          355,
+          43
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B44",
+        "box": [
+          379,
+          55,
+          389,
+          69
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 10,
+        "worst": "3/7",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          379,
+          55,
+          389,
+          69
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B45",
+        "box": [
+          151,
+          117,
+          170,
+          135
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 27,
+        "worst": "35/57",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          151,
+          117,
+          170,
+          135
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B46",
+        "box": [
+          6,
+          92,
+          23,
+          110
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "91/153",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          6,
+          92,
+          23,
+          110
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B47",
+        "box": [
+          319,
+          100,
+          334,
+          116
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "11/20",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          319,
+          100,
+          334,
+          116
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B48",
+        "box": [
+          75,
+          46,
+          91,
+          61
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "11/20",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          75,
+          46,
+          91,
+          61
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B49",
+        "box": [
+          140,
+          126,
+          154,
+          142
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 27,
+        "worst": "15/28",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          140,
+          126,
+          154,
+          142
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B50",
+        "box": [
+          46,
+          338,
+          80,
+          367
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 26,
+        "worst": "375/493",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          46,
+          338,
+          80,
+          367
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B51",
+        "box": [
+          6,
+          144,
+          39,
+          182
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 138,
+        "worst": "493/627",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          6,
+          144,
+          39,
+          182
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B52",
+        "box": [
+          67,
+          64,
+          77,
+          73
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "1/3",
+        "tested": 625,
+        "passed": 622,
+        "trimmed": [
+          67,
+          64,
+          77,
+          73
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B53",
+        "box": [
+          218,
+          133,
+          225,
+          140
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "9/49",
+        "tested": 625,
+        "passed": 546,
+        "trimmed": [
+          218,
+          133,
+          225,
+          140
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B54",
+        "box": [
+          31,
+          36,
+          51,
+          57
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "68/105",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          31,
+          36,
+          51,
+          57
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B55",
+        "box": [
+          143,
+          223,
+          163,
+          242
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "12/19",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          143,
+          223,
+          163,
+          242
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B56",
+        "box": [
+          108,
+          30,
+          117,
+          41
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 8,
+        "worst": "35/99",
+        "tested": 625,
+        "passed": 624,
+        "trimmed": [
+          108,
+          30,
+          117,
+          41
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B57",
+        "box": [
+          228,
+          272,
+          242,
+          286
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "25/49",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          228,
+          272,
+          242,
+          286
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B58",
+        "box": [
+          307,
+          371,
+          325,
+          388
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "91/153",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          307,
+          371,
+          325,
+          388
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B59",
+        "box": [
+          275,
+          173,
+          298,
+          191
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "133/207",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          275,
+          173,
+          298,
+          191
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B60",
+        "box": [
+          126,
+          74,
+          135,
+          82
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "5/18",
+        "tested": 625,
+        "passed": 609,
+        "trimmed": [
+          126,
+          74,
+          135,
+          82
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B61",
+        "box": [
+          1,
+          178,
+          37,
+          216
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 124,
+        "worst": "136/171",
+        "tested": 500,
+        "passed": 500,
+        "trimmed": [
+          1,
+          178,
+          37,
+          216
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B62",
+        "box": [
+          181,
+          215,
+          217,
+          247
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 112,
+        "worst": "7/9",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          181,
+          215,
+          217,
+          247
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B63",
+        "box": [
+          27,
+          282,
+          45,
+          303
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 42,
+        "worst": "17/27",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          27,
+          282,
+          45,
+          303
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B64",
+        "box": [
+          374,
+          358,
+          400,
+          391
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 57,
+        "worst": "29/39",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          374,
+          358,
+          400,
+          391
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B65",
+        "box": [
+          153,
+          380,
+          176,
+          400
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "76/115",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          153,
+          380,
+          176,
+          400
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B66",
+        "box": [
+          57,
+          279,
+          78,
+          296
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 17,
+        "worst": "13/21",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          57,
+          279,
+          77,
+          296
+        ],
+        "trim_iou": "20/21"
+      },
+      {
+        "id": "B67",
+        "box": [
+          225,
+          325,
+          251,
+          347
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "9/13",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          225,
+          325,
+          251,
+          347
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B68",
+        "box": [
+          49,
+          320,
+          75,
+          339
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 43,
+        "worst": "165/247",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          49,
+          320,
+          75,
+          338
+        ],
+        "trim_iou": "18/19"
+      },
+      {
+        "id": "B69",
+        "box": [
+          140,
+          104,
+          150,
+          112
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "3/10",
+        "tested": 625,
+        "passed": 614,
+        "trimmed": [
+          140,
+          104,
+          150,
+          112
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B70",
+        "box": [
+          268,
+          284,
+          295,
+          311
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 27,
+        "worst": "529/729",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          268,
+          284,
+          295,
+          311
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B71",
+        "box": [
+          117,
+          250,
+          149,
+          281
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "189/248",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          117,
+          250,
+          149,
+          281
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B72",
+        "box": [
+          246,
+          255,
+          277,
+          287
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 27,
+        "worst": "189/248",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          246,
+          255,
+          277,
+          287
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B73",
+        "box": [
+          246,
+          160,
+          268,
+          181
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "51/77",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          246,
+          160,
+          268,
+          181
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B74",
+        "box": [
+          176,
+          91,
+          186,
+          104
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "27/65",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          176,
+          91,
+          186,
+          104
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B75",
+        "box": [
+          77,
+          278,
+          98,
+          299
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 19,
+        "worst": "289/441",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          77,
+          278,
+          98,
+          299
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B76",
+        "box": [
+          149,
+          289,
+          164,
+          302
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "33/65",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          149,
+          289,
+          164,
+          302
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B77",
+        "box": [
+          117,
+          306,
+          140,
+          331
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 12,
+        "worst": "399/575",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          117,
+          306,
+          140,
+          331
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B78",
+        "box": [
+          306,
+          218,
+          331,
+          240
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "189/275",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          306,
+          218,
+          331,
+          240
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B79",
+        "box": [
+          387,
+          66,
+          400,
+          82
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 13,
+        "worst": "27/52",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          387,
+          66,
+          400,
+          82
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B80",
+        "box": [
+          311,
+          355,
+          323,
+          364
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 7,
+        "worst": "10/27",
+        "tested": 625,
+        "passed": 624,
+        "trimmed": [
+          311,
+          355,
+          323,
+          364
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B81",
+        "box": [
+          340,
+          232,
+          358,
+          248
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "7/12",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          340,
+          232,
+          358,
+          248
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B82",
+        "box": [
+          3,
+          32,
+          14,
+          39
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "3/11",
+        "tested": 625,
+        "passed": 599,
+        "trimmed": [
+          3,
+          32,
+          14,
+          39
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B83",
+        "box": [
+          254,
+          333,
+          277,
+          355
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "171/253",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          254,
+          333,
+          277,
+          355
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B84",
+        "box": [
+          359,
+          66,
+          369,
+          76
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 7,
+        "worst": "9/25",
+        "tested": 625,
+        "passed": 624,
+        "trimmed": [
+          359,
+          66,
+          369,
+          76
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B85",
+        "box": [
+          310,
+          272,
+          335,
+          298
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "231/325",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          310,
+          272,
+          335,
+          298
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B86",
+        "box": [
+          174,
+          41,
+          193,
+          61
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "12/19",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          174,
+          41,
+          193,
+          61
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B87",
+        "box": [
+          74,
+          316,
+          93,
+          337
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 32,
+        "worst": "85/133",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          74,
+          316,
+          93,
+          337
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B88",
+        "box": [
+          29,
+          228,
+          58,
+          259
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "675/899",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          29,
+          228,
+          58,
+          259
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B89",
+        "box": [
+          1,
+          250,
+          16,
+          277
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "253/405",
+        "tested": 500,
+        "passed": 500,
+        "trimmed": [
+          1,
+          250,
+          16,
+          277
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B90",
+        "box": [
+          221,
+          122,
+          226,
+          131
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "1/9",
+        "tested": 625,
+        "passed": 471,
+        "trimmed": [
+          221,
+          122,
+          226,
+          131
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B91",
+        "box": [
+          295,
+          141,
+          315,
+          163
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "36/55",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          295,
+          141,
+          315,
+          163
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B92",
+        "box": [
+          356,
+          13,
+          366,
+          20
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "9/35",
+        "tested": 625,
+        "passed": 597,
+        "trimmed": [
+          356,
+          13,
+          366,
+          20
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B93",
+        "box": [
+          146,
+          316,
+          193,
+          365
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "1935/2303",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          146,
+          316,
+          193,
+          365
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B94",
+        "box": [
+          227,
+          113,
+          238,
+          123
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "21/55",
+        "tested": 625,
+        "passed": 624,
+        "trimmed": [
+          227,
+          113,
+          238,
+          123
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B95",
+        "box": [
+          81,
+          260,
+          101,
+          278
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "28/45",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          81,
+          260,
+          101,
+          278
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B96",
+        "box": [
+          372,
+          288,
+          384,
+          306
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "14/27",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          372,
+          288,
+          384,
+          306
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B97",
+        "box": [
+          110,
+          196,
+          126,
+          209
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "27/52",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          110,
+          196,
+          126,
+          209
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B98",
+        "box": [
+          345,
+          89,
+          352,
+          98
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 3,
+        "worst": "5/21",
+        "tested": 625,
+        "passed": 582,
+        "trimmed": [
+          345,
+          89,
+          352,
+          98
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B99",
+        "box": [
+          91,
+          76,
+          106,
+          87
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "7/15",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          91,
+          76,
+          106,
+          87
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B100",
+        "box": [
+          186,
+          112,
+          194,
+          123
+        ],
+        "keep": false,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "7/22",
+        "tested": 625,
+        "passed": 616,
+        "trimmed": [
+          186,
+          112,
+          194,
+          123
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B101",
+        "box": [
+          215,
+          1,
+          229,
+          12
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "5/11",
+        "tested": 500,
+        "passed": 500,
+        "trimmed": [
+          215,
+          1,
+          229,
+          12
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B102",
+        "box": [
+          19,
+          47,
+          30,
+          63
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "21/44",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          19,
+          47,
+          30,
+          63
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B103",
+        "box": [
+          216,
+          374,
+          235,
+          389
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": true,
+        "shared_pixels": 68,
+        "worst": "11/19",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          216,
+          374,
+          235,
+          389
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B104",
+        "box": [
+          94,
+          356,
+          113,
+          374
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "35/57",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          94,
+          356,
+          113,
+          374
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B105",
+        "box": [
+          149,
+          45,
+          166,
+          61
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "39/68",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          149,
+          45,
+          166,
+          61
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B106",
+        "box": [
+          346,
+          372,
+          377,
+          400
+        ],
+        "keep": true,
+        "small": false,
+        "overlapping": true,
+        "shared_pixels": 57,
+        "worst": "162/217",
+        "tested": 375,
+        "passed": 375,
+        "trimmed": [
+          346,
+          372,
+          377,
+          400
+        ],
+        "trim_iou": "1"
+      },
+      {
+        "id": "B107",
+        "box": [
+          4,
+          282,
+          18,
+          304
+        ],
+        "keep": true,
+        "small": true,
+        "overlapping": false,
+        "shared_pixels": 0,
+        "worst": "45/77",
+        "tested": 625,
+        "passed": 625,
+        "trimmed": [
+          4,
+          282,
+          18,
+          304
+        ],
+        "trim_iou": "1"
+      }
+    ]
+  }
+}

@@ -7,5 +7,5 @@ CC0 1.0 Universal, https://creativecommons.org/publicdomain/zero/1.0/
 https://github.com/weecology/NeonTreeEvaluation/blob/96b29d566ca7ea9f604de3e1235c503ab101cb8a/LICENSE
 
 Plots BONA_012_2019 and NIWO_004_2018. Re-encoded the unmodified RGB pixels
-as PNG and removed spatial metadata. Retained all published rectangles,
+as PNG and removed spatial metadata. Retained published rectangles robust to two-pixel edge changes,
 shuffled the inventory and supplied rounded midpoints. No endorsement implied.

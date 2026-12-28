@@ -25,6 +25,14 @@ import random
 rng = random.Random(82107)
 for items in g.values():
     rng.shuffle(items)
+# A two-pixel error on each edge must preserve the original 2/5 IoU.
+# The worst case is simultaneous contraction on all four edges.
+def robust(box):
+    l,t,r,b=box
+    w,h=r-l,b-t
+    return 5*max(0,w-4)*max(0,h-4) >= 2*w*h
+g={k:[b for b in boxes if robust(b)] for k,boxes in g.items()}
+assert list(map(len,g.values()))==[82,89]
 seeds = {k: [[(l+r+1)//2, (t+b+1)//2] for l,t,r,b in boxes] for k,boxes in g.items()}
 (o/'gt.json').write_text(json.dumps(g)+'\n')
 (o/'seeds.json').write_text(json.dumps(seeds)+'\n')

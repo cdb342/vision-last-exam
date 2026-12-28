@@ -1,0 +1,17 @@
+{
+  "NOTICE": "dec02999b3f183ad835278692c2a5c0e6388602972787bef6abe0e2d969ecc42",
+  "authoring/README.md": "17154dd6fb98f79ec7d3b7895e174c471b43138f38bc142d08454eecf7aa0d8c",
+  "authoring/generate.py": "e049d4b5c24a2a9599432f1c66b07bc9b84ac422b4b757d717f4db84e067bf7f",
+  "environment/Dockerfile": "bcec3a13c6172d15e712e7a3b09dae688643191c2f3d1756a33fc87ca13f7799",
+  "environment/assets/A.png": "ea88313beb3f4f8b6901e3c195028c58ec28ec17ee4b0b28d4d98c4f0abd79c3",
+  "environment/assets/B.png": "9ba1cba64aa1b25cd346229c0ad6450d75f51608b4cdfce78adbd7962867a4a7",
+  "environment/assets/seeds.json": "343b0ee8a4da18373f139e80fdd16e73fb2c8eb8880842f5d10cb047254096ec",
+  "instruction.md": "db6b04e281a993e514d16b66a4c06b4a66b682049004048169a8f0ca8045d1d4",
+  "solution/derivation.md": "eec2e57e1c4701c9fc7ae038487fc4a1a4ff297b9a4ed4b8ebaba753867e9842",
+  "solution/solve.sh": "1f10426166f8923b921174cbe1826d420c07be5ffb4e4fcc86e30f4921a9e952",
+  "task.toml": "80297d2731ebab2906a47c79f80c5ac0ad66dc61916e47550e66d1cdc2769bbb",
+  "tests/evaluate.py": "7e693c7013b3d476758e215733c014a52b21e17d8a6f83f143c8681dd3c44ead",
+  "tests/gt.json": "1f8c0dbadb19b8ee7f772c973a2b6ed00dbecc98a4ef76624514b9be87e685f1",
+  "tests/judge.py": "8874f9d691c8e1e477d16f43258e998269a6422e48859da241df9c6ba9ee611f",
+  "tests/test.sh": "da0056434caec59db4001ec2c61982b78fb09fdc9c919619c7c5c1c140b864c0"
+}
