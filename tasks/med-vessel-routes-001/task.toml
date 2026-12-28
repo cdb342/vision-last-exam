@@ -1,0 +1,33 @@
+schema_version="1.4"
+artifacts=[{source="/workspace/answer.json",destination="answer.json"}]
+[task]
+name="vle/med-vessel-routes-001"
+version="1.0.0"
+description="Measure paired paths to intersections of retinal vessel trees"
+keywords=["vle","real","D02","med"]
+[metadata]
+benchmark="Vision's Last Exam (VLE)"
+domain="D02 Clinical Medicine"
+capability="II. Hyper-Capacity"
+modality="multi_image"
+source_platform="Zenodo Fundus-AVSeg-7C"
+source_id="23277451 test 077 016"
+source_license="CC-BY-4.0"
+face_policy="strict_zero_face"
+audio_removed=true
+image_count=4
+image_resolution="1024x1024"
+reward_rule="All 59 crossings require exact tree pairs and both lengths within max(18 pixels, 12%)."
+[agent]
+timeout_sec=7200
+[environment]
+build_timeout_sec=600
+cpus=4
+memory_mb=8192
+storage_mb=10240
+workdir="/workspace"
+network_mode="public"
+[verifier]
+timeout_sec=120
+environment_mode="shared"
+user="root"

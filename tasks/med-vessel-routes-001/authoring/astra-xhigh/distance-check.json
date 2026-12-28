@@ -1,0 +1,14 @@
+{
+  "A": {
+    "positions": 33,
+    "original": 33,
+    "max_second_export_difference_px": 3.2,
+    "max_trial_length_difference_px": 31.8
+  },
+  "B": {
+    "positions": 26,
+    "original": 28,
+    "max_second_export_difference_px": 0.0,
+    "max_trial_length_difference_px": 12.5
+  }
+}

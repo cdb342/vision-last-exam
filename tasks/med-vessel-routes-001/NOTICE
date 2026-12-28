@@ -1,0 +1,3 @@
+Sathit Intajag and Patama Bhurayanontachai, [Fundus-AVSeg-7C](https://zenodo.org/records/23277451), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The images contain isolated fundus fields. This is tracing of previously annotated structures. No diagnosis or clinical interpretation is requested. Changes include lossless RGB encoding without metadata, new anonymous maps and scoring restricted to consistent interiors.
+
+License https://creativecommons.org/licenses/by/4.0/ . The authors of this task introduced the indexed queries and route measurements.

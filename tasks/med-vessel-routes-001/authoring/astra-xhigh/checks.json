@@ -1,0 +1,18 @@
+{
+  "media_bytes": 1955887,
+  "checks": [
+    "malformed-0",
+    "malformed-1",
+    "malformed-2",
+    "malformed-3",
+    "malformed-4",
+    "malformed-5",
+    "malformed-6",
+    "malformed-7",
+    "reference",
+    "missing",
+    "extra",
+    "bool",
+    "236 ID/length mutations"
+  ]
+}
