@@ -1,0 +1,6 @@
+T-LESS, T. Hodan et al., WACV 2017, https://arxiv.org/abs/1701.05498
+https://bop.felk.cvut.cz/datasets/ · CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/datasets/bop-benchmark/tless/tree/5fd309a04476a842d93abfb584fba9ee7caecdf1
+BOP PrimeSense test scene 14, frame 483, object 22, scene_gt indices [3, 2].
+RGB, depth and CAD/evaluation meshes renamed only. Poses and vertices extracted.
+New instructions and binary MSSD-based grading, not a BOP leaderboard result.
