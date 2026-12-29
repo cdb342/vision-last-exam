@@ -148,27 +148,41 @@
     ]
   },
   "E.png": {
+    "book": "SSID-12923467_殷虛書契續編_卷3.pdf",
+    "url": "https://commons.wikimedia.org/wiki/File:SSID-12923467_殷虛書契續編_卷3.pdf",
+    "ref": "续 3.21.1",
+    "page": 43,
+    "pos": "右上",
     "render": [
       2012,
       3925
     ],
-    "book": "SSID-12923470_殷虛書契續編_卷6.pdf",
-    "url": "https://commons.wikimedia.org/wiki/File:SSID-12923470_殷虛書契續編_卷6.pdf",
-    "page": 9,
     "box": [
-      397,
-      2545,
-      640,
-      2936
+      841,
+      1609,
+      1443,
+      1986
     ],
-    "ref": "q6 p.9",
-    "pdf": "4963309b0a33f5ada63c4da9ec940cea75ca2ef8b806674f5bb34dc12633f461",
-    "proof": "9255ed5985b784da826ed87e20100f20ae1bdbad068dd5193f813e421b994b42",
-    "inputSHA256": "ce4ceabae99db66fc6fbabf9d5b87185cc4b2c011a779ee5df9571e97c81ba89",
-    "clockwise": 0,
+    "pdf": "774f6293c4a760b066873bfe73e9b8c3ca06c43f922dafd5c08a71936d873e00",
+    "proof": "dde8c84a5d258106baa5ed9438f6cd9ed2979cd5530d90ccec23a025985268f9",
+    "native": [
+      602,
+      377
+    ],
+    "mask": [],
+    "maskScale": [
+      1.2980645161290323,
+      1.2979497354497354
+    ],
+    "pix": [
+      602,
+      377
+    ],
+    "inputSHA256": "1ede9b2a0797c86750e12d9a2b713ca6aff54b115903553f2ad3b9126ce3983c",
+    "clockwise": 270,
     "size": [
-      243,
-      391
+      377,
+      602
     ]
   },
   "F.png": {

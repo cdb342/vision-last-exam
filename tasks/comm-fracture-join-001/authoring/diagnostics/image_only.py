@@ -1,4 +1,4 @@
-"""One-item exploratory controls. Run python3 -B controls.py from this folder."""
+"""One-item exploratory controls. Run python3 -B image_only.py from this folder."""
 from pathlib import Path
 import json
 import runpy
@@ -13,10 +13,6 @@ assets = task / "environment/assets"
 names = "ABCDEFGH"
 cv.setNumThreads(1)
 images = {n: cv.imread(str(assets / (n + ".png")), 0) for n in names + "X"}
-windows = [(114, 248, 50, 86), (112, 270, 50, 63), (116, 288, 47, 43),
-           (110, 245, 60, 90), (110, 256, 58, 78)]
-
-
 def body(image, threshold=140):
     binary = (cv.GaussianBlur(image, (5, 5), 0) < threshold).astype("uint8")
     closed = cv.morphologyEx(binary, cv.MORPH_CLOSE, np.ones((7, 7), "uint8"))
@@ -57,16 +53,16 @@ def automatic(n, size):
         e[max(y-size+1, 0):y+size, max(x-size+1, 0):x+size] = -1
 
 
-def match(src, rect, targets, manual, steps=range(7, 14)):
+def match(src, rect, targets, steps):
     x, y, w, h = rect
     sample = strokes(images[src])[y:y+h, x:x+w]
     left, _, span, _ = cv.boundingRect(body(images["X"]))
     center = left + (span - 1) / 2
-    offsets = {"anchor": center - 100, "zero": 0} if manual else {
+    offsets = {
         "auto": center - (x + (w-1)/2) if src == "X" else 0}
     scores = {}
     for pose, im, mask, start, width, top in targets:
-        if not manual and pose[0] == src:
+        if pose[0] == src:
             continue
         for s in steps:
             patch = cv.resize(sample, None, fx=s/10, fy=s/10)
@@ -95,32 +91,15 @@ def record(table, params, scores):
                       score=round(scores[best[0]], 6), runner_up=round(scores[best[1]], 6)))
 
 
-def templates():
-    targets = [p for n in names for p in rotations(n, body(images[n]))]
-    manual = []
-    for j, rect in enumerate(windows, 1):
-        a = match("E", rect, targets, True)
-        for lo, hi in [(7, 13), (8, 13), (9, 11), (10, 10)]:
-            for depth in ["all", "band"]:
-                for mode in ["anchor", "zero"]:
-                    for keep in [True, False]:
-                        scores = {k: max(v[s] for s in range(lo, hi+1))
-                                  for (d, m, k), v in a.items() if d == depth and m == mode
-                                  and (keep or k[0] != "E")}
-                        record(manual, [j, lo, hi, depth, mode, keep], scores)
-    auto, crops = automatic_runs(targets, range(7, 14))
-    return manual, auto, crops
-
-
 def automatic_runs(targets, steps):
     auto, crops = [], {}
     for size in (40, 56, 72):
         data = {}
         for src in "X" + names:
             crops[src+str(size)] = list(automatic(src, size))
-            data[src] = [match(src, rect, targets, False, steps) for rect in crops[src+str(size)]]
+            data[src] = [match(src, rect, targets, steps) for rect in crops[src+str(size)]]
         for depth in ["all", "band"]:
-            for group in ["X", "E", names]:
+            for group in ["X", names]:
                 values = {}
                 for n in group:
                     for a in data[n]:
@@ -167,18 +146,15 @@ def seams():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--wide"]:
-        targets = [p for n in names for p in rotations(n, body(images[n]))]
-        rows, _ = automatic_runs(targets, range(5, 16))
-        result = {"auto": rows}
-    else:
-        result = {"opencv": cv.__version__, "numpy": np.__version__, "seam": seams()}
-        result["manual"], result["auto"], result["crops"] = templates()
-    # Access the reference and grading code only after the predictions are fixed.
+    result = {"seam":seams()}
+    targets = [p for n in names for p in rotations(n, body(images[n]))]
+    result["auto"], crops = automatic_runs(targets, range(7,14))
+    result["wide"], _ = automatic_runs(targets, range(5,16))
     gt = json.loads((task / "tests/gt.json").read_text())
     grade = runpy.run_path(str(task / "tests/evaluate.py"))["grade"]
-    for group in ("manual", "auto", "seam") if "manual" in result else ("auto",):
+    for group in ("auto","wide","seam"):
         for row in result[group]:
             k = row["first"]
             row["reward"] = grade(dict(mate=k[0], turn=int(k[1:-1]), third=k[-1]), gt)["reward"]
-    print(json.dumps(result, ensure_ascii=False, indent=1))
+    result["crops"] = crops
+    print(json.dumps(result, indent=1))
