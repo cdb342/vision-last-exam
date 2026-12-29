@@ -1,0 +1,11 @@
+3 B stop held True mid / detent / stop (ms) 1138.0 899.0 1142.0
+4 B miss held True mid / detent / stop (ms) 1051.0 887.5 812.0
+Correct timing classes 96 minimum margin (ms) 51.296
+Failed cycles ['3', '4', '10', '13']
+3 1 frames 349 359 visible 1015 legal 296 changed 1008
+bbox x y w h 334 402 69 81 MAE range (held, empty) [(1.93, 1.93), (49.22, 49.22)]
+3 2 frames 349 359 visible 0 legal 0 changed 0
+4 1 frames 421 431 visible 862 legal 241 changed 594
+bbox x y w h 371 154 62 73 MAE range (held, empty) [(2.27, 2.27), (46.79, 46.79)]
+4 2 frames 421 431 visible 449 legal 48 changed 441
+bbox x y w h 214 353 45 96 MAE range (held, empty) [(1.87, 1.87), (80.54, 80.54)]
