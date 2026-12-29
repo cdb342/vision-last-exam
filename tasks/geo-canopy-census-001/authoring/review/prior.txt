@@ -1,0 +1,2 @@
+A max same-seed hits, percent, cap (82, 148, 45) perfect 2983
+B max same-seed hits, percent, cap (88, 119, 24) perfect 0

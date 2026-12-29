@@ -1,0 +1,9 @@
+midpoint-preserving 4px [targets, tests, passes] {'all': [171, 46656, 46468], 'small': [35, 9588, 9400], 'overlap': [98, 26871, 26818], 'both': [11, 2924, 2871]}
+color {'A': 82, 'B': 73} {'all': [141, 155], 'small': [19, 25], 'overlap': [92, 96], 'both': [8, 10]}
+valley {'A': 82, 'B': 75} {'all': [143, 157], 'small': [20, 26], 'overlap': [95, 97], 'both': [9, 11]}
+spacing {'A': 82, 'B': 71} {'all': [141, 153], 'small': [19, 25], 'overlap': [94, 96], 'both': [8, 10]}
+historical {'A': 82, 'B': 88} {'all': [160, 170], 'small': [25, 34], 'overlap': [95, 98], 'both': [8, 11]}
+square A (80, 37, 1)
+square B (87, 23, 1)
+B 99 82 55/144 5/12 95/144
+valid, reversed, 20 invalid and 171 replacements passed

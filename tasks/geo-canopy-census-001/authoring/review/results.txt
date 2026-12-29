@@ -1,0 +1,38 @@
+color A matching r=0,1,2 81 81 82
+color B matching r=0,1,2 60 69 73
+example [83, 64, 115, 100] [91, 76, 106, 87] 0.1432 0.1562
+None None 171 141 41 [ 4. 10.]
+True None 35 19 5 [ 5.  14.6]
+None True 98 92 31 [3.  7.3]
+True True 11 8 4 [4. 8.]
+False None 136 122 36 [4. 9.]
+valley A matching r=0,1,2 81 81 82
+valley B matching r=0,1,2 62 69 75
+example [81, 63, 117, 101] [91, 76, 106, 87] 0.1206 0.1316
+None None 171 143 51 [ 4. 10.]
+True None 35 20 5 [ 5. 14.]
+None True 98 95 36 [3. 8.]
+True True 11 9 3 [3. 8.]
+False None 136 123 46 [4. 9.]
+spacing A matching r=0,1,2 81 82 82
+spacing B matching r=0,1,2 60 64 71
+example [83, 66, 115, 98] [91, 76, 106, 87] 0.1611 0.1758
+None None 171 141 44 [4. 9.]
+True None 35 19 3 [ 5.  15.2]
+None True 98 94 34 [3. 7.]
+True True 11 8 3 [3. 8.]
+False None 136 122 41 [4. 9.]
+Astra A matching r=0,1,2 82 82 82
+Astra B matching r=0,1,2 78 84 88
+example [87, 73, 111, 91] [91, 76, 106, 87] 0.3819 0.4167
+None None 171 160 76 [3. 6.]
+True None 35 25 9 [4. 7.]
+None True 98 95 44 [3.  5.3]
+True True 11 8 3 [4. 7.]
+False None 136 135 67 [3. 5.]
+fixed A 0 (75, 35)
+fixed A 1 (78, 38)
+fixed A 2 (80, 37)
+fixed B 0 (75, 20)
+fixed B 1 (83, 21)
+fixed B 2 (87, 23)

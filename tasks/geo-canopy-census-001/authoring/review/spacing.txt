@@ -1,0 +1,10 @@
+astra-xhigh 0.9 [82, 89] True 126
+astra-xhigh 1 [82, 89] True 110
+astra-xhigh 1.1 [82, 89] True 90
+astra-xhigh 1.2 [82, 89] True 59
+history-v030 0.9 [82, 89] True 139
+history-v030 1 [82, 89] True 122
+history-v030 1.1 [82, 89] True 97
+history-v030 1.2 [82, 89] True 71
+A best nearest distance only (82, 131)
+B best nearest distance only (85, 78)

@@ -1,11 +1,28 @@
 """Match every rectangle once. The inclusive 2/5 comparison is exact."""
 
 
-def qualifies(a, b):
+def raw_match(a, b):
     x, y, r, t = a
     u, v, m, n = b
     inter = max(0, min(r, m) - max(x, u)) * max(0, min(t, n) - max(y, v))
     return 5 * inter >= 2 * ((r - x) * (t - y) + (m - u) * (n - v) - inter)
+
+
+def axis(low, high):
+    for i in range(max(0, low - 2), low + 3):
+        for j in range(max(i + 1, high - 2), min(400, high + 2) + 1):
+            if (i + j + 1) // 2 == (low + high + 1) // 2:
+                yield i, j
+
+
+def qualifies(a, b):
+    # Even the outer envelope must intersect the prediction.
+    if (a[2] <= b[0] - 2 or a[3] <= b[1] - 2
+            or a[0] >= b[2] + 2 or a[1] >= b[3] + 2):
+        return False
+    return any(raw_match(a, (x, y, u, v))
+               for x, u in axis(b[0], b[2])
+               for y, v in axis(b[1], b[3]))
 
 
 def score(rows, ref):

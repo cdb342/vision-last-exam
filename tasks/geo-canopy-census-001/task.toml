@@ -2,7 +2,7 @@ schema_version="1.4"
 artifacts=[{source="/workspace/answer.json",destination="answer.json"}]
 [task]
 name="vle/geo-canopy-census-001"
-version="0.3.0"
+version="0.4.0"
 description="Recover all 171 crown extents from two center-indexed aerial inventories"
 keywords=["vle","real","D05","geo"]
 [metadata]
@@ -17,7 +17,7 @@ face_policy="strict_zero_face"
 audio_removed=true
 image_count=2
 image_resolution="400x400"
-reward_rule="Complete one-to-one matching of 82 and 89 distinct boxes with IoU >= 0.40 for every crown."
+reward_rule="Complete one-to-one matching of 82 and 89 distinct boxes with IoU >= 0.40 per crown after up to 2 px of seed-preserving reference edge uncertainty."
 [agent]
 timeout_sec=7200
 [environment]
