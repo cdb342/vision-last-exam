@@ -8,7 +8,7 @@ keywords=["vle","real","D05","geo"]
 [metadata]
 benchmark="Vision's Last Exam (VLE)"
 domain="D05 Civil & Earth Sciences"
-capability="III. Super-Decoding"
+capability="II. Hyper-Capacity"
 modality="multi_image"
 source_platform="Zenodo ImageGrains 2.0"
 source_id="17866827 APF2 DS8 GU Simme Luetschine"
