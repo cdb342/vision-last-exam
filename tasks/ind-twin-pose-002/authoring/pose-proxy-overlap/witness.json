@@ -1,0 +1,20 @@
+{
+  "annotation_camera_point_mm": [
+    94.0,
+    -34.0,
+    866.0
+  ],
+  "mesh_triangles": 21210,
+  "paired_oppositely_oriented_edges": 31815,
+  "distances_and_windings": [
+    {
+      "distance_to_nearest_triangle_mm": 1.9191429902747201,
+      "oriented_solid_angle_winding": 1.0000000000000002
+    },
+    {
+      "distance_to_nearest_triangle_mm": 5.2380747686057285,
+      "oriented_solid_angle_winding": 1.0
+    }
+  ],
+  "meaning": "The rendered source-annotation meshes intersect. This does not establish physical interpenetration in the captured scene."
+}
