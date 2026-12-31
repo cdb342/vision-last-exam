@@ -95,6 +95,7 @@ jobs:
           python3 scripts/test_validate_tasks.py
           python3 scripts/test_ai_prescreen_pr.py
           python3 scripts/test_check_stats.py
+          python3 scripts/test_task_coverage.py
           python3 scripts/test_check_verifier_robustness.py
           python3 scripts/test_audit_asset_identity.py
           python3 scripts/test_audit_prompt_examples.py

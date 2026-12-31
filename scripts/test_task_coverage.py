@@ -1,0 +1,252 @@
+"""Regression tests for the optional task coverage audit. No media or network needed."""
+
+import csv
+import io
+import json
+import statistics
+import sys
+import tempfile
+import unittest
+from collections import Counter, defaultdict
+from contextlib import redirect_stderr, redirect_stdout
+from itertools import combinations
+from pathlib import Path
+from unittest.mock import patch
+
+import task_coverage as tc
+from check_stats import load_frozen_v01_registry
+
+
+def cli(*args, error=False):
+    out, err = io.StringIO(), io.StringIO()
+    with patch.object(sys, "argv", ["task_coverage.py", *args]), redirect_stdout(out), redirect_stderr(err):
+        if not error:
+            tc.main()
+            return out.getvalue()
+        try:
+            tc.main()
+        except SystemExit as exc:
+            if exc.code == 2 and not out.getvalue() and "error:" in err.getvalue():
+                return err.getvalue()
+        raise AssertionError(f"Expected argument error: {args}")
+
+
+class SnapshotTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = tc.snapshot()
+        tc.annotate(cls.rows, tc.profiles(tc.DATA / "profiles.csv"), complete=True)
+
+    def test_frozen_registry_preserved_by_id(self):
+        expected, _ = load_frozen_v01_registry()
+        actual = {x["task_id"]: x for x in tc.select(self.rows, "release")}
+        self.assertEqual(actual.keys(), expected.keys())
+        for k, row in actual.items():
+            self.assertEqual(row["head"], tc.MAIN)
+            self.assertEqual([row[f] for f in tc.OFFICIAL], [expected[k][f] for f in tc.OFFICIAL])
+
+    def test_scopes_and_staging_overlap(self):
+        scopes = {k: {r["task_id"] for r in tc.select(self.rows, k)} for k in tc.SCOPES}
+        self.assertEqual({k: len(ids) for k, ids in scopes.items()}, {
+            "release": 122, "stage": 131, "added": 38, "ready": 182, "draft": 20, "open": 202,
+            "new-task": 181, "v0.2-candidate": 5, "union": 342, "all": 362,
+        })
+        self.assertEqual(scopes["stage"] - scopes["release"], scopes["added"])
+        self.assertEqual(len(scopes["release"] & scopes["stage"]), 93)
+        self.assertEqual(scopes["union"], scopes["release"] | scopes["stage"] | scopes["ready"])
+        self.assertEqual(scopes["all"] - scopes["union"], scopes["draft"])
+        self.assertTrue(scopes["v0.2-candidate"] < scopes["new-task"])
+        self.assertEqual([self.rows[k]["pr"] for k in scopes["ready"] - scopes["new-task"]], [678])
+
+    def test_stage_uses_its_own_revision_and_duration(self):
+        stage = {r["task_id"]: r for r in tc.select(self.rows, "stage")}
+        self.assertEqual({x["head"] for x in stage.values()}, {tc.STAGE})
+        key = "geo-blast-distance-001"
+        self.assertEqual((self.rows[key]["seconds"], stage[key]["seconds"]), (64.5, 58.3))
+        secs = [x["seconds"] for x in tc.select(self.rows, "release") if x["seconds"]]
+        self.assertEqual((len(secs), statistics.median(secs), sum(s <= 60 for s in secs)), (107, 19.5, 99))
+
+    def test_counts_from_the_original_analysis(self):
+        release = tc.select(self.rows, "release")
+        self.assertEqual(Counter(x["primary"] for x in release), {
+            "transcribe": 32, "classify": 27, "measure": 26, "match": 14, "track": 8,
+            "locate": 7, "forecast": 5, "reconstruct": 3,
+        })
+        ready = tc.select(self.rows, "ready")
+        self.assertEqual(Counter(x["primary"] for x in ready), {
+            "transcribe": 13, "classify": 14, "measure": 27, "match": 50, "track": 24,
+            "locate": 22, "forecast": 1, "reconstruct": 22, "decide": 7, "identify_bounds": 2,
+        })
+        self.assertEqual(len({r["domain"] for r in ready if r["primary"] == "match"}), 11)
+        self.assertEqual(sum(max(Counter(x["capability"] for x in release if x["domain"] == domain).values())
+                             for domain in tc.DOMAINS.values()), 96)
+
+    def test_observed_cells_and_singletons(self):
+        for scope, expected in [("release", (41, 15)), ("stage", (54, 28)), ("all", (78, 22))]:
+            report = tc.coverage(tc.select(self.rows, scope), list(tc.OFFICIAL))
+            self.assertEqual((report["occupied"], report["singletons"]), expected)
+            self.assertEqual(report["possible"], 108)
+            self.assertEqual(report["empty"], 108 - expected[0])
+            self.assertEqual(sum(c["tasks"] for c in report["cells"]), report["known"])
+
+    def test_every_two_axis_table_against_distinct_ids(self):
+        for scope in tc.SCOPES:
+            group = tc.select(self.rows, scope)
+            for a, b in combinations(tc.AXES, 2):
+                if {a, b} == {"primary", "work"}:
+                    continue
+                with self.subTest(scope=scope, rows=a, columns=b):
+                    members = defaultdict(set)
+                    for row in group:
+                        for x in set(row[a].split("|")) - {"unknown"}:
+                            for y in set(row[b].split("|")) - {"unknown"}:
+                                members[x, y].add(row["task_id"])
+                    result = tc.coverage(group, [a, b])
+                    counts = {tuple(c["values"]): c["tasks"] for c in result["cells"]}
+                    self.assertEqual(counts, {cell: len(ids) for cell, ids in members.items()})
+                    self.assertEqual(result["known"], len(set().union(*members.values())))
+
+    def test_unknown_is_missing_evidence(self):
+        stats = tc.coverage(list(self.rows.values()), ["reference", "primary"])
+        self.assertEqual((stats["tasks"], stats["known"], len(stats["unknown_ids"])), (362, 272, 90))
+        self.assertTrue(all("unknown" not in cell["values"] for cell in stats["cells"]))
+
+    def test_snapshot_tables_reproduce(self):
+        self.assertEqual(cli("--report"), (tc.DATA / "RESULTS.md").read_text(encoding="utf-8"))
+
+    def test_primary_and_secondary_have_separate_counts(self):
+        row = self.rows["comm-fracture-join-001"]
+        self.assertEqual(tc.coverage([row], ["primary"])["occupied"], 1)
+        report = tc.coverage([row], ["work", "subject"])
+        self.assertEqual(report["tasks"], 1)
+        self.assertEqual(report["occupied"], 4)
+        self.assertTrue(all(cell["tasks"] == 1 for cell in report["cells"]))
+
+    def test_increment_is_relative_to_selected_axes(self):
+        args = ["--format", "json", "--add", "ind-edge-forensics-001"]
+        coarse = json.loads(cli(*args, "--axes", "domain,primary"))
+        fine = json.loads(cli(*args, "--axes", "subject,primary,observation"))
+        self.assertEqual(coarse["addition"]["new_cells"], [])
+        self.assertEqual(coarse["addition"]["prior_support"][0]["tasks"], 4)
+        self.assertEqual(fine["addition"]["new_cells"], [["manufacturing", "classify", "microscopy"]])
+        self.assertEqual(fine["addition"]["previously_singleton"], [["inspection", "classify", "microscopy"]])
+        self.assertEqual(fine["tasks"], 122)
+
+    def test_no_recounting_or_comparing_outside_filters(self):
+        cli("--scope", "all", "--add", "ind-edge-forensics-001", error=True)
+        cli("--where", "primary=match", "--add", "ind-edge-forensics-001", error=True)
+        cli("--scope", "stage", "--add", "geo-blast-distance-001", error=True)
+
+    def test_filter_intersection_and_empty_subset(self):
+        result = json.loads(cli("--format", "json", "--scope", "ready", "--where", "primary=match",
+                                "--where", "capability=II. Hyper-Capacity", "--axes", "modality"))
+        self.assertEqual(result["tasks"], 17)
+        result = json.loads(cli("--format", "json", "--where", "interaction=request"))
+        self.assertEqual((result["tasks"], result["occupied"], result["cells"]), (0, 0, []))
+
+    def test_invalid_dimensions(self):
+        for arg in ["", "capability,primary,domain,time", "domain,domain", "work,primary", "bogus", "work,"]:
+            with self.subTest(arg=arg):
+                cli("--axes", arg, error=True)
+        cli("--where", "interaction=maybe", error=True)
+        cli("--add", "", error=True)
+        cli("--report", "--scope", "draft", error=True)
+
+
+class LocalTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.task = self.root / "med-audit-001"
+        self.task.mkdir()
+        self.conf = self.task / "task.toml"
+        self.conf.write_text(
+            '[task]\nname = "vle/med-audit-001"\n[metadata]\ndomain = "D02 Clinical Medicine"\n'
+            'capability = "I. Micro-Perception"\nmodality = "multi_image"\n', encoding="utf-8")
+        self.path = self.root / "notes.csv"
+        self.row = dict.fromkeys(tc.PROFILE_FIELDS, "unknown")
+        self.row.update(task_id=self.task.name, summary_zh="", primary="identify_bounds", secondary="locate",
+                        observation="tomography", answer="set|exact")
+
+    def write(self, *rows):
+        with self.path.open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=tc.PROFILE_FIELDS)
+            writer.writeheader()
+            writer.writerows(rows)
+
+    def test_legacy_task_without_profile(self):
+        args = ["--tasks", str(self.root), "--format", "json"]
+        result = json.loads(cli(*args))
+        self.assertEqual((result["known"], result["occupied"]), (1, 1))
+        result = json.loads(cli(*args, "--axes", "primary"))
+        self.assertEqual(result["unknown_ids"], [self.task.name])
+        self.assertEqual(result["occupied"], 0)
+        self.assertEqual(list(self.task.iterdir()), [self.conf])
+
+    def test_new_task_and_no_inference_for_unannotated_axes(self):
+        self.write(self.row)
+        args = ["--add-dir", str(self.task), "--axes", "primary,answer", "--format", "json"]
+        self.assertFalse(json.loads(cli(*args))["addition"]["known"])
+        result = json.loads(cli(*args, "--add-profile", str(self.path)))
+        self.assertEqual(len(result["addition"]["new_cells"]), 2)
+        self.assertEqual(result["tasks"], 122)
+        self.assertIn("Increment unknown", cli("--axes", "primary", "--add-dir", str(self.task)))
+
+    def test_addition_needs_one_matching_row_when_profile_provided(self):
+        for rows in ([], [dict(self.row, task_id="med-other-001")],
+                     [self.row, dict(self.row, task_id="med-other-001")]):
+            with self.subTest(length=len(rows)):
+                self.write(*rows)
+                cli("--add-dir", str(self.task), "--add-profile", str(self.path), error=True)
+
+    def test_malformed_profiles(self):
+        for change in (dict(primary="typo"), dict(secondary="identify_bounds"), dict(answer="set|set"),
+                       dict(reference="unknown|measurement"), dict(subject=""), dict(interaction="fixed|request")):
+            with self.subTest(change=change):
+                self.write(dict(self.row, **change))
+                with self.assertRaises(ValueError):
+                    tc.profiles(self.path)
+        self.write(self.row, self.row)
+        with self.assertRaises(ValueError):
+            tc.profiles(self.path)
+        self.write(dict(self.row, task_id="med-different-001"))
+        cli("--tasks", str(self.root), "--profiles", str(self.path), error=True)
+
+    def test_reject_inconsistent_manifest(self):
+        original = self.conf.read_text(encoding="utf-8")
+        for old, new in [("med-audit", "med-other"), ("D02", "D03"), ("multi_image", "other"),
+                         ("multi_image", "silent_video"), ("Micro", "Major")]:
+            self.conf.write_text(original.replace(old, new), encoding="utf-8")
+            cli("--tasks", str(self.root), error=True)
+        for n in ("NaN", "inf", "0", "-1", True):
+            with self.assertRaises(ValueError):
+                tc.duration("case", "silent_video", n)
+
+    def test_roster_consistency(self):
+        source = (tc.DATA / "roster.csv").read_text(encoding="utf-8")
+        for bad in [source + source.splitlines()[1] + "\n", source.replace(",ready,", ",both,", 1),
+                    source.replace(",new-task|v0.2-candidate,", ",v0.2-candidate,", 1),
+                    source.replace(",ready,", ",orphan,", 1)]:
+            (self.root / "roster.csv").write_text(bad, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                tc.snapshot(self.root)
+        with self.assertRaises(ValueError):
+            tc.annotate(tc.snapshot(), {}, complete=True)
+
+    def test_html_payload_and_scope_projection(self):
+        summary = "</script><b>sample</b>"
+        self.write(dict(self.row, summary_zh=summary))
+        local = cli("--tasks", str(self.root), "--profiles", str(self.path), "--format", "html")
+        self.assertNotIn(summary, local)
+        self.assertNotIn("__DATA__", local)
+        page = cli("--scope", "all", "--format", "html")
+        data = json.loads(page.split('id="payload" type="application/json">')[1].split("</script>")[0])
+        self.assertEqual(len(data["rows"]), 362)
+        self.assertEqual(len(data["scopes"]["stage"]), 131)
+        self.assertEqual(len(data["scopes"]["release"]), 122)
+        cli("--format", "html", "--axes", "work", error=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

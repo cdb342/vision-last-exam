@@ -96,6 +96,8 @@ VLE organizes its **122 tasks** along **3 visual capabilities** and **12 real-wo
 | **Forensics** | `forensics-*` | **6** | 4.9% | 0 | 4 | 2 |
 | **Total** | **12 Domains** | **122** | **100.0%** | **77** | **30** | **15** |
 
+[Explore task coverage](docs/coverage/README.md) by work, observation and answer type. The optional audit separates the release from staged and proposed tasks.
+
 ## Repository Layout & Quick Start
 
 ```text

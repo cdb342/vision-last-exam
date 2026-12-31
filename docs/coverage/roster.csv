@@ -1,0 +1,363 @@
+task_id,origin,pr,head,labels,domain,capability,modality,seconds,stage_seconds
+art-av-desync-001,both,,,,D10 Arts & Media,I. Micro-Perception,audio_visual,24,24
+art-av-tapdance-sync-001,both,,,,D10 Arts & Media,I. Micro-Perception,audio_visual,8,8
+art-camera-revisit-001,both,,,,D10 Arts & Media,II. Hyper-Capacity,silent_video,12,12
+art-canadian-smocking-001,staged,,,,D10 Arts & Media,II. Hyper-Capacity,silent_video,257.92,
+art-damascus-forging-001,staged,,,,D10 Arts & Media,II. Hyper-Capacity,silent_video,231.33,
+art-kumihimo-marudai-001,staged,,,,D10 Arts & Media,II. Hyper-Capacity,silent_video,247.17,
+art-origami-crease-001,both,,,,D10 Arts & Media,II. Hyper-Capacity,multi_image,,
+art-origami-viewsync-001,staged,,,,D10 Arts & Media,III. Super-Decoding,silent_video,114.0,
+art-papercut-count-001,both,,,,D10 Arts & Media,II. Hyper-Capacity,silent_video,91.533,91.533
+art-papercut-pattern-001,both,,,,D10 Arts & Media,II. Hyper-Capacity,silent_video,73.974,73.974
+art-papercut-pattern-002,both,,,,D10 Arts & Media,II. Hyper-Capacity,silent_video,37.5,37.5
+art-pompeii-fresco-001,ready,623,d6d0b68123af389cacf3e20f6ee3fac4ae690cc1,new-task,D10 Arts & Media,II. Hyper-Capacity,multi_image,,
+art-reflected-movie-001,ready,83,d66ac56b2211c9bbf16babd21a384330c6a80eff,new-task,D10 Arts & Media,III. Super-Decoding,silent_video,36.931022,
+art-shibori-unfold-001,staged,,,,D10 Arts & Media,II. Hyper-Capacity,silent_video,211.17,
+art-soap-tomography-001,ready,724,096d15567f03816d4721cdb19e904c7aff61c18d,new-task,D10 Arts & Media,II. Hyper-Capacity,silent_video,253.0,
+art-string-figure-001,staged,,,,D10 Arts & Media,II. Hyper-Capacity,silent_video,320.0,
+art-tapestry-reassemble-001,ready,692,fb038e857505c74a51fb3167ba85085abd8dbb51,new-task,D10 Arts & Media,II. Hyper-Capacity,multi_image,,
+art-textile-register-001,ready,119,d69f712b9d075fbe6e1448cd9084f218cf2c4365,new-task,D10 Arts & Media,III. Super-Decoding,multi_image,,
+bio-apple-slices-001,ready,608,f4728f916ca15422ec867b351171d605fe4e7dae,new-task,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,multi_image,,
+bio-av-horse-gait-sync-001,both,,,,D03 Life Sciences & Agri-Food,I. Micro-Perception,audio_visual,8,8
+bio-avocado-probe-001,ready,607,beed47ae3a6b67d3e54a079742a3e94a885dd054,new-task,D03 Life Sciences & Agri-Food,III. Super-Decoding,multi_image,,
+bio-bacteria-lineage-tracking-001,ready,558,5352e45ad8a4e91576fad405b50f6a4ddaf988ef,new-task,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,silent_video,5.6,
+bio-bioscan-cryptic-001,both,,,,D03 Life Sciences & Agri-Food,I. Micro-Perception,multi_image,,
+bio-bird-source-001,released,,,,D03 Life Sciences & Agri-Food,I. Micro-Perception,audio_visual,30.067,
+bio-breakfast-plates-001,draft,712,58814acc8e6bec0cc5aec857436a14c70ce4b7a3,,D03 Life Sciences & Agri-Food,III. Super-Decoding,audio_visual,52.0,
+bio-canine-attack-anticipation-001,both,,,,D03 Life Sciences & Agri-Food,I. Micro-Perception,silent_video,46.36,46.36
+bio-cell-tracking-001,both,,,,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,silent_video,11.5,11.5
+bio-chick-embryo-sex-001,ready,678,84f2fb14284e7c74f10da26e126240c913dfa74c,,D03 Life Sciences & Agri-Food,III. Super-Decoding,multi_image,,
+bio-clem-organelles-001,ready,663,c67fa1402ad988ee9e9a82a6df82ee099c16e635,new-task,D03 Life Sciences & Agri-Food,III. Super-Decoding,multi_image,,
+bio-confocal-unmix-001,ready,388,2ecd5a00e5ce0c5ff3f369f48a7d1d3cb0d4f604,new-task,D03 Life Sciences & Agri-Food,III. Super-Decoding,multi_image,,
+bio-cortex-partition-001,ready,529,ffaac48172210549c4d2050c078da931ea189e76,new-task,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,multi_image,,
+bio-cranial-refit-001,ready,781,4a31826f02247de76993ec69a1a84694d3ffa8a4,new-task,D03 Life Sciences & Agri-Food,III. Super-Decoding,multi_image,,
+bio-gull-interception-001,ready,452,3ea426c3137f2dced59879fa358f85580219f4f1,new-task,D03 Life Sciences & Agri-Food,I. Micro-Perception,silent_video,16.5,
+bio-mitosis-lineage-001,ready,16,48fcfdd08f2c15150e9f1511078a88e3146cf574,new-task,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,multi_image,,
+bio-mitotic-figure-001,ready,764,741426cdfbe86c1fa8e25d7ba2979d4bc04d5a56,new-task,D03 Life Sciences & Agri-Food,I. Micro-Perception,multi_image,,
+bio-multichannel-mosaic-001,ready,527,40df218b55d32f94f140e3f757d735554fe90a2f,new-task,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,multi_image,,
+bio-neurite-continuity-001,ready,300,89ceec3fc12adc630c8ab642ddea355487da54fa,new-task,D03 Life Sciences & Agri-Food,III. Super-Decoding,multi_image,,
+bio-neurite-tracing-001,ready,751,0843a8357ee7c981a3d1c888221f8ed6ad665dba,new-task,D03 Life Sciences & Agri-Food,I. Micro-Perception,multi_image,,
+bio-palyno-taxonomy-001,ready,559,06d4d8da6b553448705e0d891273755e5698ed04,new-task,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,multi_image,,
+bio-petiole-contrast-001,ready,794,c3824369b02f557efc80c038a38579ed15a038a5,new-task,D03 Life Sciences & Agri-Food,I. Micro-Perception,multi_image,,
+bio-qpi-celldeath-kinematics-001,ready,504,7742866fd00678b7600edc81b6e386e4a31d8779,new-task,D03 Life Sciences & Agri-Food,III. Super-Decoding,silent_video,12.5,
+bio-rhesus-microexpr-001,both,,,,D03 Life Sciences & Agri-Food,I. Micro-Perception,silent_video,42.12,42.12
+bio-section-proofread-001,staged,,,,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,multi_image,,
+bio-serial-neurite-correspondence-001,ready,4,b5c8c43f3a5a0f2c0d3356b81af1c74a78244841,new-task,D03 Life Sciences & Agri-Food,III. Super-Decoding,multi_image,,
+bio-shoal-align-001,both,,,,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,silent_video,38,38
+bio-split-growth-001,ready,771,3d8149e52171c199400a7f7e1cf0b155ff0f356d,new-task,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,multi_image,,
+bio-stereo-pivot-001,ready,686,c43a44ccfc5d9104645ba067b6454664e07fcc70,new-task,D03 Life Sciences & Agri-Food,III. Super-Decoding,silent_video,2.4,
+bio-swine-pen-track-001,ready,742,498b0c7421a64061d66e05bb40f6eebdad19bee8,new-task,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,silent_video,91,
+bio-timber-wood-anatomy-001,ready,200,37517b41e78456335fb5cf12db5b0f2847206c16,new-task,D03 Life Sciences & Agri-Food,I. Micro-Perception,multi_image,,
+bio-waggle-runs-001,staged,,,,D03 Life Sciences & Agri-Food,I. Micro-Perception,silent_video,70,
+bio-walnut-fit-001,ready,413,22c1a14edcac88a6a374b68a72c524b71da736bb,new-task,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,multi_image,,
+bio-watermelon-ripeness-001,both,,,,D03 Life Sciences & Agri-Food,III. Super-Decoding,audio_visual,8,8
+bio-wing-asymmetry-001,ready,492,757285233aa481b9b533eb343796542f26a6a19f,new-task,D03 Life Sciences & Agri-Food,II. Hyper-Capacity,multi_image,,
+comm-airwrite-kanji-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,35.636,35.636
+comm-arabic-concordance-001,ready,106,1faf4174b03af32aa07b04f74be6ba7308107f20,new-task,D11 Human Communication,II. Hyper-Capacity,multi_image,,
+comm-cw-keyer-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,18.02,18.02
+comm-dispatch-001,staged,,,,D11 Human Communication,III. Super-Decoding,silent_video,70.0,
+comm-fracture-join-001,ready,284,2e8f8170db1dc23c63a52e62a4942160c0070135,new-task,D11 Human Communication,III. Super-Decoding,multi_image,,
+comm-genji-breaks-001,draft,429,96728e0bcbe83e3365b827e13892306b7ab8de0e,,D11 Human Communication,II. Hyper-Capacity,multi_image,,
+comm-gigu-transition-001,ready,773,d2b1a086dc883508d65a5b072a2dcb3486180a64,new-task,D11 Human Communication,II. Hyper-Capacity,multi_image,,
+comm-greek-endings-001,ready,791,0fa99ec643abf1f7492326f9e663046f889cc524,new-task,D11 Human Communication,II. Hyper-Capacity,multi_image,,
+comm-gregg-infix-001,staged,,,,D11 Human Communication,II. Hyper-Capacity,multi_image,,
+comm-inscription-register-001,staged,,,,D11 Human Communication,III. Super-Decoding,multi_image,,
+comm-kana-collation-001,staged,,,,D11 Human Communication,III. Super-Decoding,multi_image,,
+comm-knob-drawing-001,ready,126,d5442faf7819d19744ffb489e2f0ee508a473092,new-task,D11 Human Communication,III. Super-Decoding,silent_video,83.6,
+comm-kuzushiji-transcription-001,staged,,,,D11 Human Communication,I. Micro-Perception,multi_image,,
+comm-lex-keys-001,ready,792,383ba9403584d7dec538009340b0693669bbcd5b,new-task,D11 Human Communication,I. Micro-Perception,multi_image,,
+comm-lipread-address-en-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,15.148,15.148
+comm-lipread-address-fr-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,10.8,10.8
+comm-lipread-debate-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,10.89,10.89
+comm-lipread-jp-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,10.18,10.18
+comm-lipread-news-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,18.04,18.04
+comm-lipread-ted-en-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,12.3,12.3
+comm-lipread-vertical-zh-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,20.8,20.8
+comm-lyon-assessments-001,ready,275,620b730492b5f505d3ecc43642f0220b8174cddb,new-task|v0.2-candidate,D11 Human Communication,III. Super-Decoding,multi_image,,
+comm-microexpr-au-001,ready,655,00f0b7c527f0b078ab1b25b8c7448c21b61ea831,new-task,D11 Human Communication,I. Micro-Perception,silent_video,2.266667,
+comm-morse-paddle-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,17.75,17.75
+comm-palimpsest-undertext-001,ready,271,635955238567fdb63ee496246f2f951be3918662,new-task,D11 Human Communication,I. Micro-Perception,multi_image,,
+comm-paper-impressions-001,both,,,,D11 Human Communication,I. Micro-Perception,silent_video,100.98,100.98
+comm-papyrus-numeral-audit-001,ready,576,6ff9d51c58c1010f83c6238981ba8bdf4bde0798,new-task,D11 Human Communication,II. Hyper-Capacity,multi_image,,
+comm-penbarrel-audio-001,both,,,,D11 Human Communication,III. Super-Decoding,audio_visual,31.198,31.198
+comm-penbarrel-audio-002,both,,,,D11 Human Communication,III. Super-Decoding,audio_visual,29.029,29.029
+comm-pentail-write-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,26.7,26.7
+comm-phone-back-001,released,,,,D11 Human Communication,III. Super-Decoding,silent_video,19.153,
+comm-phone-back-002,released,,,,D11 Human Communication,III. Super-Decoding,silent_video,26.06,
+comm-qwerty-blind-001,both,,,,D11 Human Communication,III. Super-Decoding,silent_video,11.7,11.7
+comm-rotary-exchange-001,ready,657,2ce3fe044fac3cd06d516399d888982c6a18735f,new-task,D11 Human Communication,III. Super-Decoding,audio_visual,12.0,
+comm-scribal-context-001,ready,115,ce021d3db5f01675f72c45615965a84111a19eb0,new-task,D11 Human Communication,I. Micro-Perception,multi_image,,
+comm-serto-dots-001,ready,777,90ae7b1b24f41e791349b21b12ba11e1bf76133d,new-task,D11 Human Communication,I. Micro-Perception,multi_image,,
+comm-signlang-news-001,released,,,,D11 Human Communication,III. Super-Decoding,silent_video,16.4,
+forensics-av-forgery-001,both,,,,D12 Forensics & Authentication,I. Micro-Perception,audio_visual,22.44,22.44
+forensics-ballistics-match-001,both,,,,D12 Forensics & Authentication,I. Micro-Perception,multi_image,,
+forensics-chat-mosaic-multi-001,draft,364,137cac160d08d78615c0b710a7f7e5d9b4f17a72,,D12 Forensics & Authentication,III. Super-Decoding,multi_image,,
+forensics-coin-ping-001,both,,,,D12 Forensics & Authentication,III. Super-Decoding,audio_visual,19.5,19.5
+forensics-die-chain-001,ready,769,ffb37aeae6c912392788db5ac165821b105af0af,new-task,D12 Forensics & Authentication,III. Super-Decoding,multi_image,,
+forensics-disguised-writer-001,ready,622,9e57c27bd79422fe347114edadcc7ff2d4fef6de,new-task,D12 Forensics & Authentication,I. Micro-Perception,multi_image,,
+forensics-foley-mismatch-001,released,,,,D12 Forensics & Authentication,I. Micro-Perception,audio_visual,38.033,
+forensics-forensic-splicing-001,released,,,,D12 Forensics & Authentication,I. Micro-Perception,multi_image,,
+forensics-fracture-pose-001,staged,,,,D12 Forensics & Authentication,III. Super-Decoding,multi_image,,
+forensics-fracture-span-001,ready,708,3e297cb2ce6038bfbd7b30d77f3f9c00b2e16195,new-task,D12 Forensics & Authentication,II. Hyper-Capacity,multi_image,,
+forensics-grip-heat-001,ready,417,a49f9031b9a7cbfb68497ea26ea6e29e93132b9d,new-task,D12 Forensics & Authentication,III. Super-Decoding,multi_image,,
+forensics-ink-crossing-001,ready,206,66a04a86d502bebf0e07581c6a0fa0ae1d86fd0a,new-task|v0.2-candidate,D12 Forensics & Authentication,III. Super-Decoding,multi_image,,
+forensics-keystroke-acoustic-001,both,,,,D12 Forensics & Authentication,III. Super-Decoding,audio_visual,14.167,14.167
+forensics-manuscript-forgery-001,ready,193,49cc4e3168daee82f3b00955bb9648ea497f982c,new-task,D12 Forensics & Authentication,I. Micro-Perception,multi_image,,
+forensics-overlapped-latent-001,staged,,,,D12 Forensics & Authentication,I. Micro-Perception,multi_image,,
+forensics-paleography-scribes-001,ready,470,a5fe8752b67945f635124e985ed58ee23c5615d3,new-task,D12 Forensics & Authentication,II. Hyper-Capacity,multi_image,,
+forensics-photometric-toolmark-001,staged,,,,D12 Forensics & Authentication,III. Super-Decoding,silent_video,112,
+forensics-prnu-sensor-001,ready,520,171ae1157a836ecc07f5b0a0754523b019e853b3,new-task,D12 Forensics & Authentication,III. Super-Decoding,multi_image,,
+forensics-proof-stack-001,ready,627,41b243a311f531dec8a5d4ff9fe18a5262bd3f38,new-task,D12 Forensics & Authentication,I. Micro-Perception,multi_image,,
+forensics-rally-recovery-001,ready,483,86c81c0de70cc43a6189339a8d1fa8627afbbf24,new-task,D12 Forensics & Authentication,III. Super-Decoding,audio_visual,30.24,
+forensics-shredded-records-001,ready,98,ceebad5cc7123322a40b4e5e842675646f976ce2,new-task,D12 Forensics & Authentication,III. Super-Decoding,multi_image,,
+forensics-till-overprint-001,ready,511,cf1fc67475da253a1f1915a4fcacef1b00f93237,new-task,D12 Forensics & Authentication,III. Super-Decoding,multi_image,,
+forensics-torn-note-001,ready,521,6610570dd5cf97ab4d3ab6cd67fc06cee4e12ece,new-task,D12 Forensics & Authentication,III. Super-Decoding,multi_image,,
+forensics-verso-grid-001,staged,,,,D12 Forensics & Authentication,I. Micro-Perception,multi_image,,
+game-15puzzle-blind-001,both,,,,D08 Games & Magic,II. Hyper-Capacity,silent_video,4.733,4.567
+game-15puzzle-rapid-001,both,,,,D08 Games & Magic,II. Hyper-Capacity,silent_video,4.254,4.254
+game-brick-clearance-001,draft,714,a43929d114e0bf326a099ec1943fd974c8baa02c,,D08 Games & Magic,III. Super-Decoding,audio_visual,124.0,
+game-card-position-001,both,,,,D08 Games & Magic,II. Hyper-Capacity,silent_video,31.766,31.766
+game-card-position-002,both,,,,D08 Games & Magic,II. Hyper-Capacity,silent_video,37.538,37.538
+game-card-shuffle-001,both,,,,D08 Games & Magic,II. Hyper-Capacity,silent_video,39,39
+game-card-trajectories-001,ready,482,c2e1fe015d586d7b1fb047605b748363eadf945b,new-task,D08 Games & Magic,II. Hyper-Capacity,silent_video,19.0,
+game-chess-key-audit-001,draft,430,64649292ef80e81c8119af207001027e13897eb5,,D08 Games & Magic,II. Hyper-Capacity,multi_image,,
+game-chess-oblique-chronology-001,staged,,,,D08 Games & Magic,II. Hyper-Capacity,multi_image,,
+game-dice-cup-001,released,,,,D08 Games & Magic,III. Super-Decoding,audio_visual,11.411,
+game-dice-cup-002,released,,,,D08 Games & Magic,III. Super-Decoding,audio_visual,12.78,
+game-dice-cup-003,released,,,,D08 Games & Magic,III. Super-Decoding,audio_visual,7.474,
+game-dice-cup-004,released,,,,D08 Games & Magic,III. Super-Decoding,audio_visual,6.94,
+game-dice-first-landing-001,draft,719,8a77a5a0d2b0daf464aa0fb5b96d43635eddf084,,D08 Games & Magic,III. Super-Decoding,audio_visual,9.6,
+game-four-drops-001,draft,717,1369725e81f45984810ffdd74ef29720665f19eb,,D08 Games & Magic,II. Hyper-Capacity,silent_video,75.166667,
+game-hitbox-combo-001,both,,,,D08 Games & Magic,III. Super-Decoding,silent_video,28.8,28.8
+game-jigsaw-reconstruct-001,both,,,,D08 Games & Magic,II. Hyper-Capacity,silent_video,8.383,8.383
+game-ko-audit-001,ready,624,8676b1b807871ef0b54a061de5d32e04ac172ffa,new-task,D08 Games & Magic,II. Hyper-Capacity,multi_image,,
+game-loop-linking-001,ready,765,98a4d6426088f8967eec8488f6a52b974577d626,new-task,D08 Games & Magic,II. Hyper-Capacity,multi_image,,
+game-magic-sleight-001,ready,213,488661b5782848f93076bf9e4e05ebd23816e083,new-task,D08 Games & Magic,I. Micro-Perception,silent_video,17.28,
+game-mahjong-shuffle-001,both,,,,D08 Games & Magic,II. Hyper-Capacity,silent_video,123,123
+game-marble-collision-001,released,,,,D08 Games & Magic,II. Hyper-Capacity,silent_video,28,
+game-midnight-001,ready,618,0f8380ceef113658f58e44fe107ae93f20b0e36b,new-task,D08 Games & Magic,III. Super-Decoding,multi_image,,
+game-mouse-trace-001,ready,691,827a3c6b46baed414eeb18153d53e0a27e5add22,new-task,D08 Games & Magic,III. Super-Decoding,silent_video,40.0,
+game-polyhedra-tumble-001,staged,,,,D08 Games & Magic,II. Hyper-Capacity,silent_video,18.0,
+game-rhythm-judge-av-001,ready,631,1a43340f50942b6bd9c7fa551cccca4f57676e75,new-task,D08 Games & Magic,I. Micro-Perception,audio_visual,20.0,
+game-rubik-blind-001,both,,,,D08 Games & Magic,II. Hyper-Capacity,silent_video,23.9,23.9
+game-temporal-relay-001,ready,391,c6aa0b6d98ba102c4c08d624b0c405f59c08a8ee,new-task,D08 Games & Magic,II. Hyper-Capacity,silent_video,21.333333,
+game-turn-attribution-001,ready,571,8b6ba04d72beba811bc798e49cbef6b429641bab,new-task,D08 Games & Magic,II. Hyper-Capacity,silent_video,672.0,
+game-whist-collation-001,ready,564,ba2af6d61e40cdb5b4e12d7125e01d543091b49e,new-task,D08 Games & Magic,II. Hyper-Capacity,multi_image,,
+geo-attenuation-stack-001,ready,517,1b2a52e3ef3febcd35b5f14846cb0e068dacd784,new-task,D05 Civil & Earth Sciences,II. Hyper-Capacity,multi_image,,
+geo-basin-spill-001,ready,757,43580d4e69a4f6288b0b8596e9505e938cbb1393,new-task,D05 Civil & Earth Sciences,II. Hyper-Capacity,multi_image,,
+geo-blast-distance-001,both,,,,D05 Civil & Earth Sciences,III. Super-Decoding,audio_visual,64.5,58.3
+geo-coral-benthic-001,ready,486,fd89271b19747feb4a650d240fc64f674b0be64e,new-task,D05 Civil & Earth Sciences,I. Micro-Perception,multi_image,,
+geo-coral-labyrinth-001,ready,697,255f1676b0af4dce5cde7c4d2844729d720cd7bd,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,silent_video,61.67,
+geo-disaster-damage-001,both,,,,D05 Civil & Earth Sciences,I. Micro-Perception,multi_image,,
+geo-fault-restoration-001,ready,749,4f6fc96dd9afb7a51aa958a65d05e2eb20885250,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-floorplan-tour-001,both,,,,D05 Civil & Earth Sciences,II. Hyper-Capacity,silent_video,280,280
+geo-forest-datetime-001,ready,70,1717ff983da8727bb4813fdb5b20564e28fefb0f,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-forest-ownership-001,ready,530,d0ad05c1c0a6299a654ba4a08e8dd1bf953eecf3,new-task,D05 Civil & Earth Sciences,II. Hyper-Capacity,multi_image,,
+geo-geoloc-dslr-001,both,,,,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-geolocation-001,released,,,,D05 Civil & Earth Sciences,III. Super-Decoding,silent_video,13.6,
+geo-gravel-shapes-001,ready,139,b571890b1b5778f5e5a9468d5107ea81633c2c9e,new-task,D05 Civil & Earth Sciences,II. Hyper-Capacity,multi_image,,
+geo-hydraulic-jump-001,both,,,,D05 Civil & Earth Sciences,III. Super-Decoding,silent_video,32.2,32.2
+geo-hydro-acoustics-av-001,ready,752,06f8e3aea7e46d0908d2819ff68b69f7a5648ccd,new-task,D05 Civil & Earth Sciences,I. Micro-Perception,audio_visual,6.2,
+geo-kiriezu-align-001,ready,753,b042198a2a50ed6c63ddf732704462529bb6044a,new-task,D05 Civil & Earth Sciences,II. Hyper-Capacity,multi_image,,
+geo-lidar-canopy-ortho-001,ready,701,97370e6123bbddee87b6b84b08a41f166efd17d5,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-magnetite-triage-001,ready,793,12d10642d870f9c746010f92a6dde8617fc25946,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-multicam-layout-001,both,,,,D05 Civil & Earth Sciences,II. Hyper-Capacity,multi_image,,
+geo-new-crater-001,ready,422,425ac6cb32176fda9246de553fa36fcc55f9787e,new-task,D05 Civil & Earth Sciences,II. Hyper-Capacity,multi_image,,
+geo-nexrad-dealiasing-mesocyclone-001,draft,743,7e46ba119c0cf0b51aa80c7934d9b7903e5c3acb,,D05 Civil & Earth Sciences,III. Super-Decoding,silent_video,2.0,
+geo-old-shoreline-001,ready,756,95375895129680b3abb724b6922e566bd379b3c1,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-petrography-001,ready,144,c04f550d717df0244da0591e18d1b505e78753d0,new-task,D05 Civil & Earth Sciences,I. Micro-Perception,multi_image,,
+geo-petrography-xpl-001,both,,,,D05 Civil & Earth Sciences,I. Micro-Perception,multi_image,,
+geo-radar-sectors-001,ready,630,900105a186960e104034b1fe83a81ebe2e74b3d6,new-task,D05 Civil & Earth Sciences,II. Hyper-Capacity,multi_image,,
+geo-radar-tangent-001,ready,604,6fa5b3677536fd059e9bf7a4413fb5d18a420512,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-river-isolation-001,ready,394,8bf2068fa7bab5c74e61150184f2c6e8597c415c,new-task,D05 Civil & Earth Sciences,II. Hyper-Capacity,multi_image,,
+geo-runoff-gauge-001,ready,702,cda571404236c876440aee4c165ffa559a7811bf,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-sar-optical-001,staged,,,,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-seismic-array-001,ready,389,ef0e3b3bd51b30d3b9bfff27bfa894c5b8d25828,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-seismic-fence-001,ready,732,15bf05daf1d417014d99d4a502260f198cfda27a,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-shadow-calendar-001,ready,579,9b1935fd0f5650de9833a59ae1a564c648d1a096,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-shaketable-drift-001,both,,,,D05 Civil & Earth Sciences,III. Super-Decoding,silent_video,33.6,33.6
+geo-sky-pointing-001,ready,339,85c6bf6af276f3a2fbfbfdb87cb55dc43b11557b,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-slope-change-001,ready,767,461df39ce7e5c38be380f7cd54d3ff23c3ebaa2f,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-survey-standpoint-001,ready,585,c50257e73ff889b24ac3a826abbe6984fd514d64,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-talus-lookback-001,ready,590,7aedf5ab43c2a5837ead64f2bbf3de745f9070dc,new-task,D05 Civil & Earth Sciences,II. Hyper-Capacity,multi_image,,
+geo-terrain-multisensor-001,ready,443,e436553ae9db55b8c133ce720c20ba76866cd995,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,multi_image,,
+geo-tidal-gap-001,ready,685,db392bb92d88b665aab68cf2d9e78bbe1e4c328e,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,silent_video,32.0,
+geo-tile-hollow-001,released,,,,D05 Civil & Earth Sciences,III. Super-Decoding,audio_visual,23.033,
+geo-volcanic-contour-001,ready,696,1ead0d135274a4b8ca156f2f10e58834e65ef386,new-task,D05 Civil & Earth Sciences,III. Super-Decoding,silent_video,90.0,
+ind-adding-machine-001,draft,721,400989e7006a3c0fe36578a8abfeaba81ccdf065,,D04 Industrial Engineering,I. Micro-Perception,audio_visual,13.013,
+ind-av-lathe-sync-001,both,,,,D04 Industrial Engineering,I. Micro-Perception,audio_visual,8,8
+ind-barcode-subpixel-001,ready,338,c9865fe38395067ba3d2b0c585d353ee6a1107dd,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+ind-bead-imprint-001,ready,412,2a8c88def871c27bdd7be33687d4527a08891580,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+ind-bearing-slit-001,ready,411,407f8d2e5803aaf40adbd9e6b895f8da2b2948ad,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+ind-box-hinge-001,ready,478,18b37a25cb5920456c897fb755182f880f6c1c97,new-task,D04 Industrial Engineering,III. Super-Decoding,silent_video,184.033333,
+ind-braid-audit-001,ready,568,a5d05ad95cae8b05e675a8ce7df637a172c1b412,new-task,D04 Industrial Engineering,II. Hyper-Capacity,multi_image,,
+ind-bundle-audit-001,draft,713,a45db18a2a0ad566af6b8dab05ed4bd8fd9c191c,,D04 Industrial Engineering,II. Hyper-Capacity,audio_visual,90.0,
+ind-capper-lineage-001,ready,651,5866ca3bb6438d3a83bf9d4be465913b0c5d8881,new-task,D04 Industrial Engineering,III. Super-Decoding,silent_video,20.48,
+ind-composite-tap-001,released,,,,D04 Industrial Engineering,III. Super-Decoding,audio_visual,21.533,
+ind-coupling-core-001,ready,518,619a6096c815b03cf30400e3953f78bf954dff1b,new-task,D04 Industrial Engineering,II. Hyper-Capacity,multi_image,,
+ind-cup-packing-001,draft,716,f9fc7c2ecf662515ab0e28e0515743f972d7deba,,D04 Industrial Engineering,II. Hyper-Capacity,silent_video,13.0,
+ind-cycloid-linkage-001,ready,698,18bb6711504cb9c46a3bae900862af009fa6a169,new-task,D04 Industrial Engineering,III. Super-Decoding,silent_video,90.0,
+ind-driver-return-001,draft,715,55f699c989769f4feb68b11c76aedca0f60a805d,,D04 Industrial Engineering,III. Super-Decoding,audio_visual,112.3,
+ind-ebsd-graintrack-001,ready,738,a95c93cf84a7dd5f9ff98a053ad1b2c0430b6e04,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+ind-edge-forensics-001,ready,761,1f8cec0b97651f31fcc82afcf99568492fa46479,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+ind-fern-comb-001,ready,666,ae36f1be2f5adfbd61c63e953cf05cb9c6556ac9,new-task,D04 Industrial Engineering,III. Super-Decoding,audio_visual,12,
+ind-fibre-gap-001,ready,707,7680129fbcb845bee4ab178a41dd30e73996ee5e,new-task,D04 Industrial Engineering,II. Hyper-Capacity,multi_image,,
+ind-field-assembly-audit-004,ready,291,c6b7f4b467c59e9bcea92e0611b7f1c8f844951e,new-task,D04 Industrial Engineering,II. Hyper-Capacity,silent_video,62,
+ind-fingertip-log-001,ready,682,e2dec859f2d6fbcfa88192c7cdfb9deb5adeca39,new-task,D04 Industrial Engineering,III. Super-Decoding,silent_video,6.1,
+ind-flank-cards-001,ready,512,85ba824f3eb8914cfbb85c529cae925b0bcbe84e,new-task,D04 Industrial Engineering,I. Micro-Perception,multi_image,,
+ind-flute-index-001,ready,416,03aa51cb126fcdd51316d4a7b1507a92e209df81,new-task,D04 Industrial Engineering,I. Micro-Perception,multi_image,,
+ind-grain-coincidence-001,ready,575,7ef74c9e9040c601667f28eb453b0714573b54cb,new-task,D04 Industrial Engineering,II. Hyper-Capacity,multi_image,,
+ind-grasp-ledger-001,ready,531,35d6a2210dfd61ffb053683b3b735dead17cf323,new-task|v0.2-candidate,D04 Industrial Engineering,III. Super-Decoding,audio_visual,247.0,
+ind-hidden-debond-001,ready,609,6a5faa8b7c59c9a5de96f46ea08f2c11095c1043,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+ind-humanoid-handeye-001,ready,587,a409cfa3315b964976d33232a4f25a79a7967766,new-task,D04 Industrial Engineering,II. Hyper-Capacity,silent_video,4,
+ind-machine-fault-av-001,both,,,,D04 Industrial Engineering,III. Super-Decoding,audio_visual,63.2,63.2
+ind-mig-welding-001,both,,,,D04 Industrial Engineering,III. Super-Decoding,audio_visual,24.307,24.307
+ind-mvtec-defect-001,released,,,,D04 Industrial Engineering,I. Micro-Perception,multi_image,,
+ind-pcb-defect-001,both,,,,D04 Industrial Engineering,I. Micro-Perception,multi_image,,
+ind-peel-work-001,ready,606,e7a621ef79439e5eebf1fd1a2f72348a5ff534bd,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+ind-photometric-normals-001,ready,18,4d2b7913f3e0134d23be790bae3c77284044022b,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+ind-pouch-transfer-001,ready,560,e6f0a2b86a2667ceba5ab1bd553016c67266b1b2,new-task,D04 Industrial Engineering,I. Micro-Perception,audio_visual,23,
+ind-pulley-phase-001,released,,,,D04 Industrial Engineering,III. Super-Decoding,audio_visual,13.2,
+ind-reciprocal-bearing-001,ready,532,ba5ff0578378f621fbfe12df0d3cb19257d1f267,new-task,D04 Industrial Engineering,III. Super-Decoding,silent_video,36,
+ind-rework-frontier-004,ready,346,17241aa84b89b3cdc6e5f2d4cebfdd45c80628fc,new-task,D04 Industrial Engineering,II. Hyper-Capacity,silent_video,11,
+ind-schematic-wirenet-001,ready,450,a34abe427bfe01f586b4fe5cb2d38b52812b2578,new-task,D04 Industrial Engineering,II. Hyper-Capacity,multi_image,,
+ind-sensor-weave-001,ready,628,561f5fe0ab6d87a89432a4f5a73864f0e6887500,new-task,D04 Industrial Engineering,II. Hyper-Capacity,multi_image,,
+ind-silicon-die-fanout-001,ready,763,25b99c93628e2d51ceaf7fc86e7c3890ef3474af,new-task,D04 Industrial Engineering,II. Hyper-Capacity,multi_image,,
+ind-solder-reflow-001,both,,,,D04 Industrial Engineering,I. Micro-Perception,silent_video,25,25
+ind-stave-automaton-001,ready,672,c9dc133ebfc5289a0a832bd009cdb70b2cf5db72,new-task,D04 Industrial Engineering,III. Super-Decoding,silent_video,36,
+ind-steel-microstructure-001,staged,,,,D04 Industrial Engineering,I. Micro-Perception,multi_image,,
+ind-tactile-wrench-001,ready,676,c9bf5cabc438cf6a07c62eddb2a066ef962dd12c,new-task,D04 Industrial Engineering,III. Super-Decoding,silent_video,21,
+ind-tapestry-order-001,ready,562,fcc8bde2002cdd8eda6e27a2b246941a9c21a75d,new-task,D04 Industrial Engineering,II. Hyper-Capacity,silent_video,134,
+ind-textureless-bin-001,ready,223,173ccb6e8b9746bc45d53d83a20e14c9366c6484,new-task,D04 Industrial Engineering,II. Hyper-Capacity,multi_image,,
+ind-ti64-fatigue-fractography-001,ready,755,a54c87f2b17de211c8648d4cb1ba461e440fc7d9,new-task,D04 Industrial Engineering,I. Micro-Perception,multi_image,,
+ind-timber-receipt-001,ready,681,77b905d84f382d481fc639d0b21ff21949aacae8,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+ind-twin-pose-002,ready,344,76e4d167e06837089a0cb9dce30480bd558f4cfc,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+ind-void-lattice-001,ready,460,fc30381b27c95377aa4f7283f40b90deec2425de,new-task,D04 Industrial Engineering,II. Hyper-Capacity,multi_image,,
+ind-wrist-odometry-001,ready,569,a81e761af4bf38ed12c5bef4a206993a1c707aeb,new-task,D04 Industrial Engineering,III. Super-Decoding,silent_video,3080.8,
+ind-xray-tomography-001,ready,20,901f3fe87558f3885ddfc70d9cdbabb684cbc952,new-task,D04 Industrial Engineering,III. Super-Decoding,multi_image,,
+med-abdominal-volratio-001,ready,734,a89b88916ec77c8ec3f7c20f59dc2d1bcbac5625,new-task,D02 Clinical Medicine,III. Super-Decoding,multi_image,,
+med-brain-mri-tumor-001,released,,,,D02 Clinical Medicine,I. Micro-Perception,multi_image,,
+med-brightfield-sperm-motility-001,ready,770,59cc2c2df209a9494f9f0d07fb0696b44cb28bb0,new-task,D02 Clinical Medicine,III. Super-Decoding,silent_video,36,
+med-cardiac-mri-001,both,,,,D02 Clinical Medicine,I. Micro-Perception,silent_video,35,35
+med-chest-xray-001,both,,,,D02 Clinical Medicine,I. Micro-Perception,multi_image,,
+med-coronary-stereo-001,ready,741,5a1f3a5825d29debcc43e792afe6eeac3fce27de,new-task,D02 Clinical Medicine,III. Super-Decoding,silent_video,1.2,
+med-ct-nodule-001,ready,750,122abb493e13c16952fa8c9298e543c7c103a5af,new-task,D02 Clinical Medicine,I. Micro-Perception,multi_image,,
+med-ctpa-localize-001,released,,,,D02 Clinical Medicine,I. Micro-Perception,silent_video,9.567,
+med-dermoscopy-lesion-001,both,,,,D02 Clinical Medicine,I. Micro-Perception,multi_image,,
+med-ecg-auscultation-001,both,,,,D02 Clinical Medicine,I. Micro-Perception,audio_visual,44,44
+med-ecg-damaged-001,ready,481,e05218ac2c1838233091ffb410a37f9b2f9f5d56,new-task,D02 Clinical Medicine,I. Micro-Perception,multi_image,,
+med-fibroid-motion-001,ready,754,b31b5f57169b5843040a7f769898d838f452694e,new-task,D02 Clinical Medicine,II. Hyper-Capacity,silent_video,3.0,
+med-fundus-dr-001,both,,,,D02 Clinical Medicine,I. Micro-Perception,multi_image,,
+med-macular-followup-001,ready,747,1a38674959ea5564383639de44189f3630cd73b6,new-task,D02 Clinical Medicine,III. Super-Decoding,multi_image,,
+med-mri-3d-reslice-001,ready,442,a38adf543a5c316a038c6b47e66a411ea5189d16,new-task,D02 Clinical Medicine,III. Super-Decoding,silent_video,8.0,
+med-mri-oblique-001,ready,474,4fa1d03332fed47de1c374a33f09c985329402e8,new-task,D02 Clinical Medicine,III. Super-Decoding,multi_image,,
+med-oct-volume-001,staged,,,,D02 Clinical Medicine,I. Micro-Perception,multi_image,,
+med-pelvis-ct-mri-ortho-001,ready,700,74b15a100ec3d969ef9c4f48810c4d2319b8e8cc,new-task,D02 Clinical Medicine,II. Hyper-Capacity,multi_image,,
+med-respiration-rate-001,released,,,,D02 Clinical Medicine,I. Micro-Perception,silent_video,60,
+med-rib-fracture-3d-001,ready,762,95049615fbe5106bd61b9d8661068d1eeec6639c,new-task,D02 Clinical Medicine,I. Micro-Perception,silent_video,12.0,
+med-rppg-recovery-001,both,,,,D02 Clinical Medicine,I. Micro-Perception,silent_video,54,54
+med-rppg-seated-001,both,,,,D02 Clinical Medicine,I. Micro-Perception,silent_video,30,30
+med-surgical-dvrk-001,staged,,,,D02 Clinical Medicine,III. Super-Decoding,silent_video,4.83,
+med-thorax-plane-bundle-001,ready,648,68513cbc648d506db9e1dcdc1412ecdd75b2e32a,new-task,D02 Clinical Medicine,III. Super-Decoding,multi_image,,
+med-ultrasound-lesion-001,both,,,,D02 Clinical Medicine,I. Micro-Perception,silent_video,23.2,23.2
+music-calculator-silent-001,ready,591,d7602f2a55b9018be1285f0208865fd02d009ea0,new-task,D09 Music & Acoustics,III. Super-Decoding,silent_video,54.5,
+music-cymbal-register-001,ready,31,6d159666b86a5d39935d3f27bd3614750cb4dee7,new-task,D09 Music & Acoustics,II. Hyper-Capacity,audio_visual,8.0,
+music-erhu-silent-001,both,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,22,22
+music-guitar-rollingshutter-001,both,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,12.57,12.57
+music-guitar-tab-001,both,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,8.609,8.609
+music-guitar-tab-002,both,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,17.451,17.451
+music-pen-click-song-001,both,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,16.733,16.733
+music-penbeat-silent-001,both,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,9,9
+music-piano-silent-001,both,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,6.01,6.01
+music-piano-silent-002,both,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,9.877,9.877
+music-piano-silent-003,both,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,18.6,18.6
+music-polyphonic-av-001,both,,,,D09 Music & Acoustics,III. Super-Decoding,audio_visual,53.05,53.05
+music-quartet-bowing-001,ready,728,83be2e27eb64e3bc530d8500fa7076cd584bbaaf,new-task,D09 Music & Acoustics,III. Super-Decoding,audio_visual,3.0,
+music-quartet-census-001,draft,428,03d745ec5d55a49e9d88fd53140b6648595ef4cb,,D09 Music & Acoustics,II. Hyper-Capacity,multi_image,,
+music-ripple-song-001,released,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,28.172,
+music-ripple-song-002,released,,,,D09 Music & Acoustics,III. Super-Decoding,silent_video,10,
+music-spatial-doa-001,staged,,,,D09 Music & Acoustics,III. Super-Decoding,audio_visual,30.03,
+music-symphony-orchestra-av-001,ready,740,8c1c44aedbc11aef952c112321b9dc2314444dc0,new-task,D09 Music & Acoustics,I. Micro-Perception,audio_visual,1.87,
+phys-balloon-count-001,released,,,,D01 Physical Sciences,III. Super-Decoding,audio_visual,15.349,
+phys-balloon-count-002,released,,,,D01 Physical Sciences,III. Super-Decoding,audio_visual,11.845,
+phys-balloon-count-003,released,,,,D01 Physical Sciences,III. Super-Decoding,audio_visual,14.081,
+phys-bedload-crossings-001,ready,688,cb54bb4bac0ad65352d44eed0d9696ce504bbca8,new-task,D01 Physical Sciences,III. Super-Decoding,silent_video,17.05,
+phys-bedload-tracking-001,ready,679,20cc8c974ad996bde8a5f2da3389bbaf9ba887b3,new-task,D01 Physical Sciences,II. Hyper-Capacity,silent_video,4.84,
+phys-bubble-onset-001,staged,,,,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-chandra-xray-spectroscopy-001,draft,744,13e58a2832210c92b3080c92d95adc93f65b24d5,,D01 Physical Sciences,III. Super-Decoding,silent_video,4.0,
+phys-chladni-video-001,both,,,,D01 Physical Sciences,III. Super-Decoding,silent_video,24,24
+phys-coronal-arcade-001,ready,694,17c33f59261479165470eab96b6b5bb1c5a23187,new-task,D01 Physical Sciences,III. Super-Decoding,silent_video,50.0,
+phys-cup-slosh-001,ready,409,20569f96d773e19d4cefaf540dcf53ad87dcc747,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-eclipse-anchor-001,ready,709,2e8fd2750b4c8a1322881597291cc049ce8e86bc,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-ego-manip-001,staged,,,,D01 Physical Sciences,III. Super-Decoding,silent_video,5.0,
+phys-exoplanet-transit-001,ready,208,7c9e1744c051c4c20b4f3235779965ca0292f106,new-task|v0.2-candidate,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-fiber-redshift-001,ready,337,9864278bbb39bc75780816849ee94be3611bb986,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-fireball-network-001,ready,683,8d00282d2b4016e4e50dabb186ab8a8bd01c9e84,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-fizeau-wavefront-001,staged,,,,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-fluid-flow-001,both,,,,D01 Physical Sciences,III. Super-Decoding,silent_video,39.6,39.6
+phys-focus-distance-001,released,,,,D01 Physical Sciences,III. Super-Decoding,silent_video,15.136,
+phys-granular-strata-001,ready,577,f0d3bb0b8579666e617539aa46f0ded8b5dfb8fa,new-task,D01 Physical Sciences,III. Super-Decoding,silent_video,101.67,
+phys-hidden-prop-av-001,both,,,,D01 Physical Sciences,III. Super-Decoding,audio_visual,22.4,22.4
+phys-hologram-refocus-001,ready,21,a2ba61f8fd89954532a9c919c6fddc9d49c9a0b5,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-honeycomb-pressure-001,both,,,,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-jwst-hst-dust-001,ready,699,e8793976037e4daf06235a58b7cf5f47b6896cfc,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-kikuchi-overlap-001,ready,340,4ff9c2777070616335fe9aecf032467b6233b4bd,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-knot-topology-001,staged,,,,D01 Physical Sciences,II. Hyper-Capacity,silent_video,313.39,
+phys-lens-counterimages-001,draft,565,2b03b6efaad2ec1c0da90b96d298ba599064abda,,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-lens-localization-003,ready,748,6ca5db8604a4d8813e0ddd9256e89f686c8b22e3,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-mirror-chamber-001,ready,711,c3919efc841099064e1cdc1ab46548c45e369350,new-task,D01 Physical Sciences,II. Hyper-Capacity,silent_video,15,
+phys-mitre-alignment-001,draft,650,9cce6aa699e2ef4e3477c9d6cbb2ec2d04b82b82,,D01 Physical Sciences,III. Super-Decoding,silent_video,2.0,
+phys-photoelastic-stress-001,both,,,,D01 Physical Sciences,III. Super-Decoding,silent_video,13.7,13.7
+phys-pool-boiling-power-001,ready,759,5c2481c708e7f4f3a578a9e7fe3c2528a26811d1,new-task,D01 Physical Sciences,III. Super-Decoding,silent_video,70,
+phys-pore-biplane-001,ready,684,22194942896c4999a2a61444419782057c5e0a3f,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-pour-increments-001,ready,610,35dcb7e3c3064cc9ef67437730b465b053d38966,new-task|v0.2-candidate,D01 Physical Sciences,III. Super-Decoding,audio_visual,45.866667,
+phys-pour-volume-001,both,,,,D01 Physical Sciences,III. Super-Decoding,silent_video,82.5,82.5
+phys-pour-volume-002,released,,,,D01 Physical Sciences,III. Super-Decoding,silent_video,11.512,
+phys-rock-view-001,ready,632,81af5940065ea06594c62687081c24da84565438,new-task,D01 Physical Sciences,II. Hyper-Capacity,silent_video,46,
+phys-saturn-ringshadow-001,ready,760,d33c6febcf2d3491d15519fd47759f6cdf5e0427,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-silk-circle-001,staged,,,,D01 Physical Sciences,II. Hyper-Capacity,multi_image,,
+phys-solar-magnetocorona-001,ready,674,ba60164244155c13409dfa544471f703219991aa,new-task,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-speckle-constellation-001,staged,,,,D01 Physical Sciences,III. Super-Decoding,silent_video,9.0,
+phys-spin-arc-001,ready,687,bfde77ec25bf3a54308f7a48955569f93c0e286b,new-task,D01 Physical Sciences,III. Super-Decoding,silent_video,7.5,
+phys-sungrazer-comets-001,staged,,,,D01 Physical Sciences,I. Micro-Perception,silent_video,32.6,
+phys-tempnoise-read-001,both,,,,D01 Physical Sciences,I. Micro-Perception,silent_video,6,6
+phys-visor-transit-001,ready,561,b480cb96f1aa4047127ff240b011ee1efb21bb62,new-task,D01 Physical Sciences,III. Super-Decoding,silent_video,16,
+phys-wall-occupancy-001,staged,,,,D01 Physical Sciences,III. Super-Decoding,silent_video,29.2,
+phys-wave-height-001,staged,,,,D01 Physical Sciences,III. Super-Decoding,multi_image,,
+phys-windtunnel-wake-001,both,,,,D01 Physical Sciences,III. Super-Decoding,silent_video,24,24
+phys-yarn-arc-001,staged,,,,D01 Physical Sciences,II. Hyper-Capacity,silent_video,12.1,
+sport-airhockey-blackout-001,staged,,,,D07 Competitive Sports,II. Hyper-Capacity,silent_video,5.76,
+sport-badminton-tension-001,both,,,,D07 Competitive Sports,III. Super-Decoding,audio_visual,10.733,10.733
+sport-basketball-reid-001,ready,8,2bbcd521c9db04d6985b2ff3cd3cf74c4ec1e085,new-task,D07 Competitive Sports,II. Hyper-Capacity,multi_image,,
+sport-basketball-shot-001,draft,365,4f0cf1b49e744353ccdd3806798f71163f7080cd,,D07 Competitive Sports,III. Super-Decoding,silent_video,11.094,
+sport-carom-cushions-001,ready,727,edfeaeeb6292daf8ce066ec3e1212035c26fc66b,new-task,D07 Competitive Sports,III. Super-Decoding,silent_video,21.75,
+sport-cueball-leave-001,released,,,,D07 Competitive Sports,III. Super-Decoding,silent_video,16.7,
+sport-dance-uniform-mot-001,ready,179,4459391487d90ad1e2f66fb6b6dcf0bc0e6db20d,new-task,D07 Competitive Sports,II. Hyper-Capacity,silent_video,8.4,
+sport-gate-sheet-001,ready,758,37befca8eac7630f6981b8aa5b934d54f3196cca,new-task,D07 Competitive Sports,II. Hyper-Capacity,silent_video,44.616667,
+sport-gaze-sync-001,ready,259,b3346cd7c531ff8e5a532a52590c5934aecec855,new-task,D07 Competitive Sports,III. Super-Decoding,silent_video,779.9792,
+sport-pool-clacks-001,draft,720,93a2e7334acfd94d6c9f06bc72f8c509171bf85f,,D07 Competitive Sports,III. Super-Decoding,audio_visual,6.006,
+sport-snooker-multicushion-001,both,,,,D07 Competitive Sports,III. Super-Decoding,silent_video,16,16
+sport-tennis-serve-001,both,,,,D07 Competitive Sports,III. Super-Decoding,audio_visual,17.63,17.63
+sport-tt-spin-001,both,,,,D07 Competitive Sports,I. Micro-Perception,silent_video,19.2,19.2
+sport-volley-reprojection-001,ready,723,1539471fe5ba858d38a099ecee8f66aa4994b922,new-task,D07 Competitive Sports,III. Super-Decoding,silent_video,7.066667,
+trans-aircraft-strips-001,staged,,,,D06 Transportation & Aerospace,II. Hyper-Capacity,multi_image,,
+trans-contrail-adsb-attribution-001,ready,169,df4e529f41bf38075127e4068a2a09ea62c0780c,new-task,D06 Transportation & Aerospace,II. Hyper-Capacity,silent_video,24.0,
+trans-f1-speed-001,both,,,,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,30,30
+trans-fpv-heading-001,both,,,,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,28,28
+trans-mars-opposed-views-001,ready,588,96ce76f4491d3427bb5ae6a3f7323d3fc1cac013,new-task,D06 Transportation & Aerospace,II. Hyper-Capacity,multi_image,,
+trans-odometry-track-001,draft,366,0d1738d0fc44e94e25e623eb9b372f78d34e21ee,,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,183,
+trans-parking-gantry-001,ready,722,76b9d5ea41e84624a17416ed255c15925b5502a8,new-task,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,9.6,
+trans-radar-dashcam-001,ready,726,598d718c4b5063c37f7db93f997ee45eda277ab9,new-task,D06 Transportation & Aerospace,III. Super-Decoding,multi_image,,
+trans-rail-speed-001,both,,,,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,35.035,35.035
+trans-rally-speed-001,released,,,,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,24.52,
+trans-rally-speed-002,released,,,,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,13,
+trans-rover-slip-001,both,,,,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,60,60
+trans-shift-timing-001,staged,,,,D06 Transportation & Aerospace,III. Super-Decoding,audio_visual,51.384667,
+trans-sky-track-001,ready,693,b68c4364f50feac338b4ab008cc3aa0042b296dc,new-task,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,22,
+trans-superzoom-text-001,both,,,,D06 Transportation & Aerospace,I. Micro-Perception,silent_video,9.03,9.03
+trans-superzoom-text-002,both,,,,D06 Transportation & Aerospace,I. Micro-Perception,silent_video,8.876,8.876
+trans-superzoom-text-003,both,,,,D06 Transportation & Aerospace,I. Micro-Perception,silent_video,15.716,15.716
+trans-tanker-sightlines-001,draft,718,6b9200159618c392a5bb2ee233d3af4731025548,,D06 Transportation & Aerospace,II. Hyper-Capacity,audio_visual,58.0,
+trans-thermal-traffic-kinematics-001,ready,177,648ab1d09c4325342d838e15e515e0d1ea6d4040,new-task,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,6.0,
+trans-uav-gravity-accel-001,both,,,,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,45,45
+trans-uzh-fpv-kinematics-001,staged,,,,D06 Transportation & Aerospace,III. Super-Decoding,silent_video,14,

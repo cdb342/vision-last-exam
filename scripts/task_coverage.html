@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLE task coverage</title>
+<style>
+* {box-sizing:border-box}
+body {margin:auto;padding:24px;max-width:1180px;background:#f4f6f4;color:#193437;font:15px/1.55 system-ui,sans-serif}
+h1,h2,p {margin:6px 0} h1 {font-size:30px} h2 {font-size:18px} small,footer {color:#496267}
+section,article {border:1px solid #dae1dd;border-radius:12px;background:white;padding:18px;margin:14px 0}
+header,nav,.line {display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+nav {justify-content:flex-start} input,button,select {border:1px solid #a8bdba;background:white;color:inherit;border-radius:5px;padding:6px;max-width:100%;font:inherit}
+select,button {cursor:pointer} select#scope {background:#075d51;color:white}
+a {color:#006154} button:hover,button.selected {outline:2px solid #c06a23} #stats {font-weight:600}
+.scroll {overflow:auto;max-height:64vh;margin-top:12px}
+table {border-collapse:separate;border-spacing:3px;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th {text-align:left;font-size:13px;font-weight:550;padding:5px;position:sticky;background:white;top:0;z-index:1}
+#grid th:first-child {left:0;min-width:145px;max-width:210px} #grid thead th:first-child {z-index:2}
+#grid thead th:not(:first-child) {text-align:center;min-width:76px}
+#grid td button {width:100%;border:none;padding:5px;min-width:44px}
+#list td {vertical-align:top;border-top:1px solid #dde4df;padding:8px;overflow-wrap:anywhere}
+#list td:first-child {width:36%} #list td small {display:block} .chips {display:flex;flex-wrap:wrap;gap:5px}
+.chips span {background:#edf5f2;padding:3px 7px;border-radius:5px;font-size:13px}
+details summary {cursor:pointer} footer {font-size:13px}
+@media(max-width:620px){body{padding:12px}section,article{padding:12px}#list tr{display:block}#list td,#list td:first-child{display:block;width:100%;border:none;padding:4px 0}#list tr{border-top:1px solid #ddd;padding:6px}#list thead{display:none}}
+</style>
+<header><h1>VLE task coverage</h1><label>Scope <select id="scope"></select></label></header>
+<p id="stamp"></p>
+<small>Only the release represents published tasks. Additional tags are provisional. A blank cell can reflect sampling, missing annotations or an inapplicable combination.</small>
+<section>
+<nav>
+<label>Rows <select id="first"></select></label>
+<label>Columns <select id="second"></select></label>
+<label>Filter <select id="field"></select></label>
+<select id="value" aria-label="Filter value"></select>
+<button id="reset">Reset</button>
+</nav>
+<p id="stats"></p>
+<small>Click a count to inspect its tasks. Tags can overlap. Each task contributes at most once per cell. Unresolved axis values are excluded from the grid.</small>
+<div class="scroll"><table id="grid"></table></div>
+</section>
+<article>
+<div class="line"><h2 id="hits"></h2><input type="search" id="search" placeholder="Task ID, PR or Chinese title" aria-label="Search task list"><button id="clear">Clear cell</button></div>
+<div class="scroll"><table id="list"><thead><tr><th>Task and source</th><th>Official metadata</th><th>Analyst profile</th></tr></thead><tbody id="items"></tbody></table></div>
+</article>
+<details><summary>Tag definitions</summary><div id="terms"></div></details>
+<footer>Work includes secondary operations. Primary uses one operation per task. The unit of analysis is a task ID. Counts do not estimate real-world prevalence or difficulty.</footer>
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const data = JSON.parse(document.getElementById("payload").textContent);
+const get = id => document.getElementById(id);
+function put(parent, tag, text) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    parent.append(node);
+    return node;
+}
+function options(id, labels) {
+    get(id).replaceChildren();
+    for (const key of labels) get(id).add(new Option(key || "All", key));
+}
+options("scope", Object.keys(data.scopes));
+get("scope").value = data.scope;
+const fields = Object.keys(data.axes);
+for (const id of ["first", "field"]) options(id, fields);
+get("stamp").textContent = [data.as_of || "Local manifests", ...data.filters].join(" · ");
+for (const [field, terms] of Object.entries(data.vocabulary)) {
+    put(get("terms"), "h2", field);
+    for (const [name, description] of Object.entries(terms)) put(get("terms"), "p", name + " — " + description);
+}
+let selected, rows;
+const has = (row, key, value) => row[key].split("|").includes(value);
+function inspect() {
+    const q = get("search").value.trim().toLowerCase().replace(/^#/, "");
+    const matched = rows.filter(r => (!selected || selected.every(([k,v]) => has(r,k,v))) &&
+        (!q || (r.task_id + " " + r.summary_zh).toLowerCase().includes(q) || (r.pr && String(r.pr) === q)));
+    get("hits").textContent = matched.length + " tasks" + (selected ? " · " + selected.map(pair => pair[1]).join(" × ") : "");
+    const list = get("items");
+    list.replaceChildren();
+    for (const r of matched) {
+        const tr = put(list, "tr"), cell = put(tr, "td");
+        const stage = get("scope").value === "stage";
+        const sha = stage ? data.stage : r.head;
+        const link = put(cell, sha ? "a" : "span", r.task_id);
+        if (sha) link.href = data.project + "/blob/" + sha + "/tasks/" + r.task_id + "/instruction.md";
+        if (r.pr) put(cell, "a", " #" + r.pr).href = data.project + "/pull/" + r.pr;
+        put(cell, "small", r.summary_zh);
+        const t = stage && r.origin === "both" ? r.stage_seconds : r.seconds;
+        put(cell, "small", [r.origin, sha?.slice(0,8), t ? t + " s" : ""].filter(Boolean).join(" · "));
+        put(tr, "td", [r.domain, r.capability, r.modality].join(" · "));
+        const details = put(put(tr, "td"), "details");
+        put(details, "summary", r.work.split("|").join(" + "));
+        const tags = put(details, "div");
+        tags.className = "chips";
+        for (const axis of Object.keys(data.vocabulary)) {
+            if (axis !== "work") put(tags, "span", axis + " — " + r[axis].split("|").join(", "));
+        }
+    }
+    list.closest(".scroll").scrollTop = 0;
+}
+function clearCell() {
+    selected = null;
+    get("grid").querySelector(".selected")?.classList.remove("selected");
+}
+function render() {
+    clearCell();
+    const x = get("first").value, y = get("second").value;
+    const scope = new Set(data.scopes[get("scope").value]);
+    const value = get("value").value;
+    rows = data.rows.filter(r => scope.has(r.task_id) && (!value || has(r, get("field").value, value)));
+    const counts = new Map();
+    let unknown = 0;
+    for (const r of rows) {
+        if (r[x] === "unknown" || r[y] === "unknown") { unknown++; continue; }
+        for (const a of r[x].split("|")) for (const b of r[y].split("|")) {
+            const key = a + "|" + b;
+            counts.set(key, (counts.get(key) || 0) + 1);
+        }
+    }
+    const total = data.axes[x].length * data.axes[y].length;
+    get("stats").textContent = rows.length + " tasks · " + unknown + " unresolved · " + counts.size +
+        " / " + total + " observed · " + [...counts.values()].filter(n => n === 1).length + " singletons";
+    const grid = get("grid");
+    grid.replaceChildren();
+    const header = put(put(grid, "thead"), "tr");
+    for (const title of [x + " × " + y, ...data.axes[y]]) put(header, "th", title);
+    const body = put(grid, "tbody"), max = Math.max(1, ...counts.values());
+    for (const a of data.axes[x]) {
+        const tr = put(body, "tr");
+        put(tr, "th", a).scope = "row";
+        for (const b of data.axes[y]) {
+            const n = counts.get(a + "|" + b) || 0;
+            const button = put(put(tr, "td"), "button", n);
+            button.setAttribute("aria-label", a + ", " + b + ", " + n + " tasks");
+            const shade = Math.sqrt(n/max);
+            button.style.background = n ? "rgba(3,93,78," + (0.09 + 0.91*shade) + ")" : "#f1f4f3";
+            button.style.color = shade >= 0.63 ? "white" : "#163331";
+            button.onclick = () => {
+                clearCell();
+                selected = [[x,a],[y,b]];
+                button.classList.add("selected");
+                get("search").value = "";
+                inspect();
+            };
+        }
+    }
+    inspect();
+}
+function setColumns() {
+    const first = get("first").value, last = get("second").value;
+    const choices = fields.filter(k => k !== first && !([first,k].includes("work") && [first,k].includes("primary")));
+    options("second", choices);
+    if (choices.includes(last)) get("second").value = last;
+}
+function setFilter() { options("value", ["", ...data.axes[get("field").value], "unknown"]); }
+function reset() {
+    get("first").value = get("field").value = "domain";
+    get("search").value = "";
+    setColumns();
+    get("second").value = "capability";
+    setFilter();
+    render();
+}
+get("first").onchange = () => { setColumns(); render(); };
+get("field").onchange = () => { setFilter(); render(); };
+get("scope").onchange = get("second").onchange = get("value").onchange = render;
+get("search").oninput = inspect;
+get("reset").onclick = reset;
+get("clear").onclick = () => { clearCell(); get("search").value = ""; inspect(); };
+reset();
+</script>
+</html>
