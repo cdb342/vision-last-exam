@@ -1,3 +1,5 @@
+> Historical V1 evidence only. The replay instructions below apply to the [original checkout](https://github.com/cdb342/vision-last-exam/tree/f48e887daab91f8e6400fd2363e8247560eea8fe/tasks/comm-arabic-concordance-001). The [current trials](../trials/) use the combined register and index.
+
 # GPT-6.3 Astra xhigh on the two-page concordance
 
 **Two of three offline trials passed.** The original files in this folder are trial 1, retained at their original paths. Folders 2 and 3 contain the two follow-ups. All three used revision `19d974b76d1614f8296195f050aaf7e4084a1bdb`. The images, prompt, ground truth, grader and two-error allowance are unchanged. The earlier High trials are separate.

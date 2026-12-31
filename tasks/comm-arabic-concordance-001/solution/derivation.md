@@ -1,34 +1,11 @@
-# 阿拉伯语手抄本双页索引
+# Recovering the register and index
 
-底本为 BULAC 藏本 MS.ARA.1943，1786 年，A 和 B 对应 IIIF 图 311387 和 311388。选取 RASAM 2 转写的 MainZone 两个正文块，每页 35 行。核对每条基线的左端纵坐标都严格递增，全部行多边形都包含在节选框内。按题面归一化每条查询和每行文字，逐行匹配连续字母，每页每个命中行号只计一次。下表给出可反查的 PAGE-XML 标识。对每个未命中的行另检查任意子串和查询的最短编辑距离至少为二，筛去只差一个字母的争议例。两个相差一行的索引各含一次遗漏和一次误报，所以将一个命中移到相邻行就用完两个允许错误。转写来自一次学术发布，未假定所有异体均无释读差异。
+Number the photographs before moving any of them. Split the contact sheet every 96 pixels horizontally and 160 vertically. The dark strokes on one face of a piece leave a much lighter mirror image on the other. To compare a pair, suppress regions with strong strokes on the receiving side, then correlate the remaining pale marks with the other side's reflected dark strokes. Test both possible relative rotations. Rank pairs using agreement in both directions plus paper tone. On this input the disjoint pairs selected this way give 256 pieces.
 
-|序号|归一化查询|图|匹配行|原始 ID|
-|---|---|---|---|---|
-|1|التناقض|A|18, 27|l_b-A03D18, l_b-A03D27|
-|2|بنعطيهالوانشريسي|A|1, 25|l_b-A03D1, l_b-A03D25|
-|3|الفقهاء|A|16|l_b-A03D16|
-|4|عدولالصداق|A|35|l_b-A03D35|
-|5|احتمال|A|31|l_b-A03D31|
-|6|لايتطرقاليها|A|30|l_b-A03D30|
-|7|رحمهالله|A|10, 26|l_b-A03D10, l_b-A03D26|
-|8|الطلاق|A|19|l_b-A03D19|
-|9|وفقنياللهواياه|A|27|l_b-A03D27|
-|10|التوفيق|A|24|l_b-A03D24|
-|11|شهادهالنساء|A|35|l_b-A03D35|
-|12|عليالبلوغ|A|6, 21|l_b-A03D6, l_b-A03D21|
-|13|البلوغفي|A|12, 23|l_b-A03D12, l_b-A03D23|
-|14|اليالحرهلايجوز|A|28|l_b-A03D28|
-|1|التناقض|B|3|l_b-A03D3|
-|2|بنعطيهالوانشريسي|B|8|l_b-A03D8|
-|3|الفقهاء|B|16|l_b-A03D16|
-|4|عدولالصداق|B|1|l_b-A03D1|
-|5|احتمال|B|2, 6|l_b-A03D2, l_b-A03D6|
-|6|لايتطرقاليها|B|2|l_b-A03D2|
-|7|رحمهالله|B|6, 8|l_b-A03D6, l_b-A03D8|
-|8|الطلاق|B|22|l_b-A03D22|
-|9|وفقنياللهواياه|B|3|l_b-A03D3|
-|10|التوفيق|B|8|l_b-A03D8|
-|11|شهادهالنساء|B|4|l_b-A03D4|
-|12|عليالبلوغ|B|1|l_b-A03D1|
-|13|البلوغفي|B|1|l_b-A03D1|
-|14|اليالحرهلايجوز|B|4|l_b-A03D4|
+For each pair consider either face forward and either half-turn. Orient the back for comparison by horizontal reflection. Score a proposed join using continuity of ink and paper across the seam on both faces. Grow groups of compatible joins, reject overlapping locations and refine the global layout by moving blocks and reconsidering poses. The known first photograph fixes the top left and front. Return the two original photograph IDs for each piece, with the front first. Independently reverse the order of columns on the back for reading. The register itself stays in front coordinates.
+
+Read the 35 lines of each page separately. Fold the stated letters in both the query and the text, discard nonletters and the elongation stroke, then look for contiguous occurrences within the line. A word inside a longer spelling counts. Repetitions on one line count only once. For example, entry 8 occurs on front line 19 and back line 22. The repeated طالق on back line 21 lacks the target spelling الطلاق. For entry 28, بينها in front line 15 does not contain بينهما. Entry 20 on the back includes lines 4, 6 and 32 after folding ة to ه.
+
+The register is exact. The index admits two missing or extra associations in total, allowing one misplaced reference or two isolated omissions or additions across both faces. This carries forward the original transcription allowance. It is a grading policy, not an estimated reader error rate.
+
+The reference is the simulated placement and a mechanical line lookup in the RASAM 2 MainZone transcription. The first 14 entries preserve all 35 original associations. The full set has 104 associations. An image-only reconstruction of the placement and a second normalization and substring implementation provide separate checks. See authoring/README.md for reproduction, source checks and the limits of the evidence.

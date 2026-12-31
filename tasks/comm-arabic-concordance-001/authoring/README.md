@@ -1,15 +1,41 @@
 # Paired manuscript concordance
 
-Aḥmad ibn Yaḥyá al-Wansharīsī, al-Miʿyār al-Muʿrib, 1786 copy, BULAC MS.ARA.1943. [BiNA catalog](https://bina.bulac.fr/s/bina/ark:/73193/b5x6qh) lists both public domain status and the [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/). [IIIF manifest](https://bina.bulac.fr/iiif/2/150393/manifest) independently records the mark for this item. The supplied excerpts are grayscale crops of scans of the book, re-encoded as JPEG. No letters were inserted or painted out.
+## Evidence overview
+
+[Current and earlier trials](trials/README.md) · [Line excerpts](trials/lines.jpg) · [Original task files](https://github.com/cdb342/vision-last-exam/tree/f48e887daab91f8e6400fd2363e8247560eea8fe/tasks/comm-arabic-concordance-001)
+
+## Sources and simulation
+
+Aḥmad ibn Yaḥyá al-Wansharīsī, al-Miʿyār al-Muʿrib, 1786 copy, BULAC MS.ARA.1943. [BiNA catalog](https://bina.bulac.fr/s/bina/ark:/73193/b5x6qh) lists both public domain status and the [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/). [IIIF manifest](https://bina.bulac.fr/iiif/2/150393/manifest) independently records the mark for this item. The virtual sheet uses grayscale page crops. Only the composite JPEG is supplied to the solver. No letters were inserted or painted out.
 
 GIS MOMM, DISTAM, Calfa and BULAC. [RASAM 2](https://github.com/calfa-co/rasam-dataset/tree/c670eb6e6b3292899873d8b98c6575b8defce96f) · [image mapping](https://github.com/calfa-co/rasam-dataset/blob/c670eb6e6b3292899873d8b98c6575b8defce96f/list-images.tsv) · [Apache License 2.0 for the annotation project](https://github.com/calfa-co/rasam-dataset/blob/c670eb6e6b3292899873d8b98c6575b8defce96f/LICENSE). The annotation files remain unmodified. The generator extracts their main-text lines, normalizes spelling for searching and converts matches to line numbers for a new paired index.
 
 * BULAC_MS_ARA_1943_180478 · [311387.jpg](https://bina.bulac.fr/iiif/2/311387/full/2200,3147/0/default.jpg) · [311387.xml](https://raw.githubusercontent.com/calfa-co/rasam-dataset/c670eb6e6b3292899873d8b98c6575b8defce96f/page/rasam2/BULAC_MS_ARA_1943_180478.xml)
 * BULAC_MS_ARA_1943_180479 · [311388.jpg](https://bina.bulac.fr/iiif/2/311388/full/3550,5100/0/default.jpg) · [311388.xml](https://raw.githubusercontent.com/calfa-co/rasam-dataset/c670eb6e6b3292899873d8b98c6575b8defce96f/page/rasam2/BULAC_MS_ARA_1943_180479.xml)
 
-For reproduction, save the four linked files as `311387.jpg`, `311388.jpg`, `311387.xml` and `311388.xml` in a separate input directory. From the task root, run `python3.11 authoring/generate.py EMPTY_OUTPUT INPUT_DIRECTORY` with Pillow 11.3.0. The source XML files are external. To reproduce the concordance from the packaged crops, put `A.jpg` and `B.jpg` from `environment/assets/` alongside the two XML files in the input directory. Half-open source crop boxes in native pixels are (545,158,2095,2708) and (180,357,2600,4421). The second excerpt is resampled to 1573 × 2642 to bring its writing to a similar scale.
+The two source crops are the original V1 task files A.jpg and B.jpg. To recreate them from the linked scans use Pillow 11.3.0, crop half-open rectangles (545,158,2095,2708) and (180,357,2600,4421), convert to L and resize to (1550,2550) and (1573,2642), respectively, with Lanczos. Save JPEG at quality 74 with optimize=True. No historical recto-verso relationship is claimed. Opposite-page ink, pairing, physical position, exposure, rotations and camera jitter are simulated. The 35 lines on each side are the MainZone of each corresponding PAGE file.
 
-The generator tests all 70 main-text rows against all 14 queries, checks that all text-line polygons are within the crops, verifies increasing baselines and excludes near-misses within one character edit. There are 35 distinct hits. Two omitted or extraneous line references in the whole index are allowed. The main-text annotations come from the second IA and Khatt Maghrebi hackathon. They are a scholarly source, with no separate modern reader adjudication claimed.
+Use a directory INPUT containing A.jpg, B.jpg, 311387.xml and 311388.xml. The named SHA-256 digests follow.
+
+* B.jpg 457d5e6132b76ab9a4cdffa8c6c7a3e95b02552d675f613f6747ebb329e7d914
+* A.jpg 9283c0b934085edfdcdb95e1bba4a2aca2d2d6ff19053bf2b0403ad73224692f
+* 311387.xml 55b553a8b349c3d8739140a25efe638a37d9f0801e77664fcd3a71beef8b6e98
+* 311388.xml bfe61e1ed4c93280e76bbefa47473d68d8bc9322374b45d8fab7e71b17e38ad0
+
+Run from the task root in an authoring environment with Python 3.11, OpenCV 4.13.0 and NumPy 2.4.3. Use a fresh output directory. The solver has no use for the XML, generator or stored positions. The line audits use the external XML. Their agreement verifies the conversion of scholarly transcriptions, not fresh human reading of the image.
+
+```
+python3.11 authoring/generate.py INPUT OUTPUT
+cmp OUTPUT/folio.jpg environment/assets/folio.jpg
+cmp OUTPUT/layout.json authoring/layout.json
+python3.11 authoring/index.py INPUT
+python3.11 authoring/verify_index.py INPUT
+mkdir -p cpu
+c++ -std=c++17 -O3 -shared -fPIC authoring/relax.cpp -o cpu/blocks.so
+python3.11 authoring/orient.py environment/assets
+```
+
+On macOS use -dynamiclib in place of -shared -fPIC. The reconstruction exploits mirrored ink and then optimizes continuity at adjoining edges on the two faces simultaneously. This demonstrates a solution on the supplied image. Mathematical uniqueness has not been proved. The first 14 queries reproduce the prior list. Additional queries cover remaining shared normalized words of length at least six selected at design time. Each query is matched within a single line. The exact-match pilot required all 104 associations. This revision retains the original allowance of two missing or extra associations across the whole index. No allowance applies to the register.
 
 ## RASAM annotation license
 
@@ -217,3 +243,7 @@ The generator tests all 70 main-text rows against all 14 queries, checks that al
    limitations under the License.
 
 ```
+
+## Source-side cross-check
+
+Run `python3.11 authoring/source_check.py environment/assets INPUT` with the two original crops. Each of the 512 photographs independently selects its highest normalized correlation among both full source pages and both possible orientations. All 512 winners are distinct in physical page coordinates. All positions and rotation flags agree with the pixel-only reconstruction. The smallest winner-to-runner-up correlation gap is 0.237. This cross-check uses privileged source material only to audit the simulation. It is separate from the solve using the public input.
