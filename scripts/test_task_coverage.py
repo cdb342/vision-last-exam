@@ -1,6 +1,7 @@
 """Regression tests for the optional task coverage audit. No media or network needed."""
 
 import csv
+import hashlib
 import io
 import json
 import statistics
@@ -108,8 +109,51 @@ class SnapshotTests(unittest.TestCase):
 
     def test_unknown_is_missing_evidence(self):
         stats = tc.coverage(list(self.rows.values()), ["reference", "primary"])
-        self.assertEqual((stats["tasks"], stats["known"], len(stats["unknown_ids"])), (362, 272, 90))
+        self.assertEqual((stats["tasks"], stats["known"], len(stats["unknown_ids"])), (362, 338, 24))
         self.assertTrue(all("unknown" not in cell["values"] for cell in stats["cells"]))
+
+    def test_original_unresolved_cohort_and_review_status(self):
+        rows = tc.reviewed_snapshot()
+        reviewed = [r for r in rows.values() if "review" in r]
+        # Sorted IDs with reference=unknown at d528b8a, joined with LF, no final LF.
+        ids = "\n".join(sorted(r["task_id"] for r in reviewed))
+        self.assertEqual(hashlib.sha256(ids.encode()).hexdigest(),
+                         "544be346a01390b9ce879279d698ecbe3411f9c2b7282bdef260e968fba74688")
+        for scope, expected in {"release": (21, 20, 24), "added": (12, 1, 0),
+                                "ready": (9, 3, 0), "all": (42, 24, 24)}.items():
+            counts = Counter(r["review"]["status"] for r in tc.select(rows, scope) if "review" in r)
+            self.assertEqual(tuple(counts[s] for s in tc.REVIEW_STATES), expected)
+        for row in reviewed:
+            review = row["review"]
+            self.assertEqual(row["reference"] == "unknown", review["status"] == "unresolved")
+            prefix = f"{tc.PROJECT}/blob/{row['head']}/tasks/{row['task_id']}/"
+            self.assertTrue(any(url.startswith(prefix) for url in review["links"].values()))
+
+    def test_audit_selection_keeps_partial_separate(self):
+        args = ["--format", "json", "--scope", "all", "--axes", "reference"]
+        result = json.loads(cli(*args, "--review", "audited"))
+        self.assertEqual((result["tasks"], result["known"], len(result["reviews"])), (90, 66, 90))
+        self.assertEqual(len(result["unknown_ids"]), 24)
+        part = json.loads(cli(*args, "--review", "partial"))
+        self.assertEqual((part["tasks"], part["known"]), (24, 24))
+        self.assertIn("ind-pulley-phase-001", part["reviews"])
+        self.assertNotIn("ind-composite-tap-001", part["reviews"])
+        unresolved = json.loads(cli(*args, "--review", "unresolved"))
+        self.assertEqual((unresolved["known"], unresolved["occupied"]), (0, 0))
+        self.assertEqual(sorted(unresolved["reviews"]), result["unknown_ids"])
+        self.assertNotIn("reviews", json.loads(cli(*args)))
+
+    def test_audit_filters_and_historical_pins(self):
+        res = json.loads(cli("--review", "documented", "--scope", "ready", "--format", "json",
+                             "--where", "primary=match"))
+        self.assertGreater(res["tasks"], 0)
+        self.assertTrue(all(self.rows[k]["primary"] == "match" for k in res["reviews"]))
+        cli("--review", "partial", "--add", "ind-edge-forensics-001", error=True)
+        cli("--report", "--review", "audited", error=True)
+        shared = next(r for r in tc.select(tc.reviewed_snapshot(), "stage")
+                      if r["origin"] == "both" and "review" in r)
+        self.assertEqual(shared["head"], tc.STAGE)
+        self.assertTrue(any(tc.MAIN in url for url in shared["review"]["links"].values()))
 
     def test_snapshot_tables_reproduce(self):
         self.assertEqual(cli("--report"), (tc.DATA / "RESULTS.md").read_text(encoding="utf-8"))
@@ -234,6 +278,28 @@ class LocalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             tc.annotate(tc.snapshot(), {}, complete=True)
 
+    def test_review_validation(self):
+        row = {"task_id": "med-audit-001", "reference": "unknown"}
+        record = [row["task_id"], "unresolved", "No source log.", "instruction.md#L1"]
+        for bad in ([], [record, record], [["bad", *record[1:]]],
+                    [[record[0], "documented", *record[2:]]],
+                    [[record[0], "other", *record[2:]]],
+                    [[*record[:2], "", record[3]]],
+                    [[*record[:3], "../task.toml"]], [[*record[:3], "javascript:alert(1)"]]):
+            with self.subTest(bad=bad):
+                with self.path.open("w", newline="", encoding="utf-8") as stream:
+                    writer = csv.writer(stream)
+                    writer.writerow(["task_id", "status", "note", "evidence"])
+                    writer.writerows(bad)
+                with self.assertRaises(ValueError):
+                    tc.review_references({row["task_id"]: dict(row, head=tc.MAIN)}, self.path)
+
+    def test_no_historical_review_on_local_tasks(self):
+        cli("--tasks", str(self.root), "--review", "audited", error=True)
+        local = cli("--tasks", str(self.root), "--format", "html")
+        payload = json.loads(local.split('id="payload" type="application/json">')[1].split("</script>")[0])
+        self.assertNotIn("review", payload["rows"][0])
+
     def test_html_payload_and_scope_projection(self):
         summary = "</script><b>sample</b>"
         self.write(dict(self.row, summary_zh=summary))
@@ -243,6 +309,7 @@ class LocalTests(unittest.TestCase):
         page = cli("--scope", "all", "--format", "html")
         data = json.loads(page.split('id="payload" type="application/json">')[1].split("</script>")[0])
         self.assertEqual(len(data["rows"]), 362)
+        self.assertEqual(sum("review" in r for r in data["rows"]), 90)
         self.assertEqual(len(data["scopes"]["stage"]), 131)
         self.assertEqual(len(data["scopes"]["release"]), 122)
         cli("--format", "html", "--axes", "work", error=True)

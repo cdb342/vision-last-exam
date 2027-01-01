@@ -26,13 +26,18 @@ details summary {cursor:pointer} footer {font-size:13px}
 </style>
 <header><h1>VLE task coverage</h1><label>Scope <select id="scope"></select></label></header>
 <p id="stamp"></p>
-<small>Only the release represents published tasks. Additional tags are provisional. A blank cell can reflect sampling, missing annotations or an inapplicable combination.</small>
+<small>Only the release represents published tasks. The audit covers 90 previously unresolved IDs. Partial tags count only supported source types. A blank cell can reflect sampling, missing annotations or an inapplicable combination.</small>
 <section>
 <nav>
 <label>Rows <select id="first"></select></label>
 <label>Columns <select id="second"></select></label>
 <label>Filter <select id="field"></select></label>
 <select id="value" aria-label="Filter value"></select>
+<label id="review-label">Reference audit <select id="review">
+<option value="">All tasks</option><option value="audited">Rechecked only</option>
+<option value="documented">Documented</option><option value="partial">Partial</option>
+<option value="unresolved">Unresolved</option>
+</select></label>
 <button id="reset">Reset</button>
 </nav>
 <p id="stats"></p>
@@ -64,6 +69,7 @@ options("scope", Object.keys(data.scopes));
 get("scope").value = data.scope;
 const fields = Object.keys(data.axes);
 for (const id of ["first", "field"]) options(id, fields);
+get("review-label").hidden = !data.rows.some(r => r.review);
 get("stamp").textContent = [data.as_of || "Local manifests", ...data.filters].join(" · ");
 for (const [field, terms] of Object.entries(data.vocabulary)) {
     put(get("terms"), "h2", field);
@@ -89,7 +95,18 @@ function inspect() {
         const t = stage && r.origin === "both" ? r.stage_seconds : r.seconds;
         put(cell, "small", [r.origin, sha?.slice(0,8), t ? t + " s" : ""].filter(Boolean).join(" · "));
         put(tr, "td", [r.domain, r.capability, r.modality].join(" · "));
-        const details = put(put(tr, "td"), "details");
+        const profile = put(tr, "td");
+        if (r.review) {
+            const sources = put(profile, "details");
+            put(sources, "summary", "Reference · " + r.review.status);
+            if (stage && r.origin === "both") put(sources, "small", "Evidence reviewed on the release revision.");
+            put(sources, "p", r.review.note);
+            for (const [name, url] of Object.entries(r.review.links)) {
+                put(sources, "a", name).href = url;
+                sources.append(" ");
+            }
+        }
+        const details = put(profile, "details");
         put(details, "summary", r.work.split("|").join(" + "));
         const tags = put(details, "div");
         tags.className = "chips";
@@ -108,7 +125,10 @@ function render() {
     const x = get("first").value, y = get("second").value;
     const scope = new Set(data.scopes[get("scope").value]);
     const value = get("value").value;
-    rows = data.rows.filter(r => scope.has(r.task_id) && (!value || has(r, get("field").value, value)));
+    const status = get("review").value;
+    rows = data.rows.filter(r => scope.has(r.task_id) &&
+        (!status || (r.review && (status === "audited" || r.review.status === status))) &&
+        (!value || has(r, get("field").value, value)));
     const counts = new Map();
     let unknown = 0;
     for (const r of rows) {
@@ -155,6 +175,7 @@ function setColumns() {
 }
 function setFilter() { options("value", ["", ...data.axes[get("field").value], "unknown"]); }
 function reset() {
+    get("review").value = "";
     get("first").value = get("field").value = "domain";
     get("search").value = "";
     setColumns();
@@ -164,7 +185,7 @@ function reset() {
 }
 get("first").onchange = () => { setColumns(); render(); };
 get("field").onchange = () => { setFilter(); render(); };
-get("scope").onchange = get("second").onchange = get("value").onchange = render;
+get("review").onchange = get("scope").onchange = get("second").onchange = get("value").onchange = render;
 get("search").oninput = inspect;
 get("reset").onclick = reset;
 get("clear").onclick = () => { clearCell(); get("search").value = ""; inspect(); };

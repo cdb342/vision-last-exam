@@ -58,7 +58,38 @@ The profiles are a first pass by OpenAI Codex using task descriptions, instructi
 
 Use the [vocabulary](vocabulary.json) for all codes. Choose the primary operation from the requested output. For instance, matching marks across two views to estimate a distance is primarily `measure`, with `match` as secondary. A recovered past trajectory is `track`, predicting beyond the cutoff is `forecast`. Reserve `identify_bounds` for tasks asking what can be determined or which hypotheses remain compatible. A tolerance alone does not qualify. Selecting an action from fixed material can be `decide` with `fixed` interaction.
 
-Distinguish the reference source from the answer policy. A curated annotation can be scored exactly or with a tolerance. Accepting any equivalent answer (`alternatives`) differs from requiring the full collection (`set`). Multiple rules may apply. The audit does not validate ground truth, prove uniqueness or infer what a model actually did. For 90 IDs, reference provenance was left unresolved. This alone says nothing about the adequacy of their ground truth.
+Distinguish the reference source from the answer policy. A curated annotation can be scored exactly or with a tolerance. Accepting any equivalent answer (`alternatives`) differs from requiring the full collection (`set`). Multiple rules may apply. The audit does not validate ground truth, prove uniqueness or infer what a model actually did. The first pass left 90 reference sources unresolved. The follow-up below covers exactly those IDs.
+
+## Checking reference provenance
+
+[Per-task evidence and links](RESULTS.md#reference-audit) · [Source notes](reference_audit.csv) · [Initial profiles](https://github.com/cdb342/vision-last-exam/blob/d528b8a561dda9b3d1ccdd216c59d84dc7fea9af/docs/coverage/profiles.csv)
+
+We checked the pinned task materials, including the grading contract, against provenance notes, original records and upstream data where available. The follow-up changes only the reference tags of 66 profiles. The other 272 first-pass profiles were outside the review. The label describes a source type. It does not certify correctness, expert authorship or solvability.
+
+| Status | IDs | Meaning |
+| --- | ---: | --- |
+| `documented` | 42 | Evidence identifies the source and how it relates to the scored answer. The degree of independent checking varies by row. |
+| `partial` | 24 | A component or source type is identifiable. The note records a missing alignment, disputed assumption or other limit. Only supported types are tagged. |
+| `unresolved` | 24 | A source video, stored answer or oracle alone cannot establish the labeling method. The reference stays `unknown`. |
+
+In the HTML viewer select **Reference audit** and expand a task’s reference row. Use the following commands for the complete audit and for the cases needing stronger evidence. JSON includes notes and links when a review filter is selected. The snapshot scope still defaults to `release`.
+
+```sh
+python3 scripts/task_coverage.py --scope all --review audited --axes reference --format json
+python3 scripts/task_coverage.py --scope all --review partial --axes primary
+python3 scripts/task_coverage.py --scope all --review unresolved --axes domain
+```
+
+The default reference counts include supported types from partial rows. A documented-only query covers just the 42 in this follow-up. Unreviewed rows cannot be inferred to have stronger evidence. Review filters do not apply to local tasks or candidate additions.
+
+**How to reproduce spot checks**
+
+- For the English and French addresses and the Mandarin news report, compare the reference transcript with the linked public text. Use NFC, case folding and alphanumeric characters only. The entire normalized reference must occur contiguously. A match establishes textual agreement, without identifying the compiler’s transcription process.
+- For the GPS photographs, resolve each stored file title through Wikimedia Commons page coordinates. Compare latitude and longitude separately. For acoustic distance and hydraulic ratios, use the onset pairs and speed constant, or the Froude values and the equation in the prompt.
+- For T-LESS, join the selected test scenes and frame IDs to `scene_gt.json` from `tless_test_primesense_all.zip`. Count every annotated instance by object ID and apply `raw_to_part` in each view. Compare each view to its bin separately. Summing across views would count the same inventory three times.
+- For the Arabic index, read the two pinned RASAM PAGE XML main zones in order. Apply the task’s normalization and substring test to each of 28 queries against 70 lines. Check the fragment register separately against the layout. For the historical-writer grouping, partition the folios by the recorded writer ID and compare unordered groups.
+
+The application is offline. Evidence links can point to answer-bearing reviewer material. Keep this audit outside solver inputs. When correcting a reference, edit [profiles.csv](profiles.csv) and [reference_audit.csv](reference_audit.csv) together. Within the latter, separate evidence paths with `|`. Task-relative paths resolve against the reviewed commit. External references use HTTPS. Regenerate the report and review the pinned expectations in [the tests](../../scripts/test_task_coverage.py).
 
 ## Interpreting the counts
 

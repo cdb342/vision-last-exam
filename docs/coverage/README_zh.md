@@ -58,7 +58,38 @@ OpenAI Codex 根据任务描述、题面、声明的评分规则和能查到的�
 
 [标签字典](vocabulary.json)列出全部取值。主项包括识别诊断、转录译码、定位分区、计量估参、匹配配准、追踪与过程复原、空间与结构重建、未来预测、方案选择与优化、判断可确定范围。两视角配准后求距离时，主项是计量 `measure`，辅助项是匹配 `match`。恢复过去轨迹用 `track`，推断观测结束之后的结果用 `forecast`。只有题目直接问哪些结论可确定、有哪些相容解释等才标记 `identify_bounds`。只给数值容差不算。固定资料下的方案选择可以同时是 `decide` 与 `fixed`。
 
-真值来源和评分方法分开看。专家标注可以精确匹配，也可以容许位置误差。任意等价答案均可得分用 `alternatives`，要求列全用 `set`。一题可以采用多种判分规则。本分析没有重新证明 GT 正确性、唯一性或模型实际推理过程。90 题的真值来源暂记为未知，仅说明本次材料不足以归类。
+真值来源和评分方法分开看。专家标注可以精确匹配，也可以容许位置误差。任意等价答案均可得分用 `alternatives`，要求列全用 `set`。一题可以采用多种判分规则。本分析没有重新证明 GT 正确性、唯一性或模型实际推理过程。首轮有 90 题的真值来源未确定，下面只复核这一批。
+
+## 如何查真值来源
+
+[逐题依据与链接](RESULTS.md#reference-audit) · [核查记录](reference_audit.csv) · [首轮标注](https://github.com/cdb342/vision-last-exam/blob/d528b8a561dda9b3d1ccdd216c59d84dc7fea9af/docs/coverage/profiles.csv)
+
+按快照固定的版本检查题包与评分逻辑，再对照可取得的作者说明、原始记录和上游数据。只修改了 66 题的来源标签，另 272 题未参与这轮复核。确认来源不意味着答案正确、专家签字或可从题面唯一解出。
+
+| 状态 | 题数 | 判断标准 |
+| --- | ---: | --- |
+| `documented` | 42 | 有材料说明来源与判分目标的关系。各题复算程度见对应记录。 |
+| `partial` | 24 | 部分字段或来源类型有依据。缺少的映射、争议假设等已逐题写明，仅标出能确认的部分。 |
+| `unresolved` | 24 | 只能查到录制素材、答案文件或标准解等，仍无法确认标注方法。来源保留为 `unknown`。 |
+
+在交互页面的 **Reference audit** 里选择状态，展开每道题的来源行。以下命令可以分别查看全部复核记录、部分有依据的题、来源未确定的题。使用复核筛选时，JSON 同时提供逐题说明和链接。缺省范围仍是正式版。
+
+```sh
+python3 scripts/task_coverage.py --scope all --review audited --axes reference --format json
+python3 scripts/task_coverage.py --scope all --review partial --axes primary
+python3 scripts/task_coverage.py --scope all --review unresolved --axes domain
+```
+
+常规来源统计会计入部分有依据的标签。筛选 `documented` 只查看这次复核的 42 题，不能把未复核的题自动算作已确认。复核筛选只适用于此次快照，不能和本地题包或增量试算混用。
+
+**几种可复查的核对方法**
+
+- 两份英法讲话和一份中文新闻稿分别与评分文本做 NFC 规范化，折叠大小写，只保留字母和数字。检查整段是否在原文中连续出现。文字吻合仍无法断定作者采用了哪种转写方法。
+- 定位题用原文件名查询 Wikimedia Commons 页面坐标，逐张比较经纬度。爆炸测距用声画起点之差乘题设声速，水跃用给出的弗劳德数和题面公式复算。
+- T-LESS 料箱题按场景、帧号读取 `tless_test_primesense_all.zip` 中的 `scene_gt.json`，按物体编号统计全部实例，再用 `raw_to_part` 换成题包编号。每个视角分别对照同一料箱，不能把三个视角的数量相加。
+- 阿拉伯语索引按顺序读取两份固定版本 RASAM PAGE XML 的正文区，依题目规则逐一检查 28 个词与 70 行的包含关系。另以布局表核对拼接编号。历史书手题按作者 ID 把页面分组，按无序集合比对。
+
+工具离线运行。证据链接可能指向含有答案的评审材料，勿放入答题环境。修订来源时同时检查 [profiles.csv](profiles.csv) 和 [reference_audit.csv](reference_audit.csv)。证据路径以 `|` 分隔，题内相对路径使用实际复核的提交版本，外部链接使用 HTTPS。重新生成报告，核对[测试预期](../../scripts/test_task_coverage.py)。
 
 ## 如何看覆盖度
 

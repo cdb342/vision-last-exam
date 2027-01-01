@@ -28,6 +28,7 @@ AXES = {**OFFICIAL, "primary": list(VOCAB["work"]), **{k: list(v) for k, v in VO
 FACETS = "subject observation challenge reasoning space time interaction reference answer".split()
 PROFILE_FIELDS = ["task_id", "summary_zh", "primary", "secondary", *FACETS]
 ROSTER_FIELDS = "task_id origin pr head labels domain capability modality seconds stage_seconds".split()
+REVIEW_STATES = ("documented", "partial", "unresolved")
 SCOPES = {
     "release": {"released", "both"},
     "stage": {"staged", "both"},
@@ -205,7 +206,7 @@ def coverage(rows, axes, candidate=None):
 def markdown(report):
     r = report
     lines = [
-        f"## VLE coverage · {r['scope']}",
+        f"## VLE coverage · {r['scope']}" + "".join(f" · {v}" for v in r["filters"]),
         "",
         f"{r['tasks']} tasks, {r['known']} with all selected axes specified. "
         f"{r['occupied']} of {r['possible']} combinations observed, {r['singletons']} with one task.",
@@ -228,16 +229,82 @@ def markdown(report):
     return "\n".join(lines)
 
 
-def snapshot_report():
+def review_references(rows, path=DATA / "reference_audit.csv"):
+    """Attach evidence for the originally unresolved IDs, pinned to the reviewed revision."""
+    seen = set()
+    for entry in csv_rows(path, ["task_id", "status", "note", "evidence"]):
+        key, status = entry["task_id"], entry["status"]
+        require(key in rows and status in REVIEW_STATES, f"{key}: unknown task or review status")
+        row = rows[key]
+        require((row["reference"] == "unknown") == (status == "unresolved"),
+                f"{key}: reference and status disagree")
+        note = entry["note"]
+        require(note.strip() and not any(c in note for c in "|\r\n<>"), f"{key}: invalid evidence note")
+        links = {}
+        for source in entry["evidence"].split("|"):
+            if re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(?:\.[A-Za-z0-9]+)?(?:#L[1-9][0-9]*)?", source):
+                url = f"{PROJECT}/blob/{row['head']}/tasks/{key}/{source}"
+            else:
+                require(re.fullmatch(r"https://[a-zA-Z0-9.-]+/[a-zA-Z0-9_./?=&+#-]+", source),
+                        f"{key}: invalid evidence link")
+                url = source
+            label = source.split("/")[2] if source.startswith("https://") else source
+            require(label not in links, f"{key}: duplicate evidence label")
+            links[label] = url
+        row["review"] = {"status": status, "note": note, "links": links}
+        seen.add(key)
+    missing = {k for k, v in rows.items() if v["reference"] == "unknown"} - seen
+    require(not missing, f"Missing unresolved evidence notes: {sorted(missing)}")
+
+
+def reviewed_snapshot():
     rows = snapshot()
     annotate(rows, profiles(DATA / "profiles.csv"), complete=True)
+    review_references(rows)
+    return rows
+
+
+def review_tables(rows):
+    reviewed = [r for r in rows.values() if "review" in r]
+    result = [
+        "", "## Reference audit", "",
+        f"The follow-up covers the {len(reviewed)} previously unresolved IDs. "
+        "It does not reassess the other profiles. Evidence links use the reviewed revision, "
+        "including the release revision for IDs shared with staging. External pages may change.",
+        "",
+        "Documented identifies a source and its role. Partial records only the supported part. "
+        "Unresolved means the source of the answer remains unknown. The reference totals above "
+        "include partial tags. No status certifies correctness or independent human validation.",
+        "",
+        "| Reviewed subset | Documented | Partial | Unresolved |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for scope in ("release", "added", "ready", "all"):
+        counts = Counter(r["review"]["status"] for r in select(rows, scope) if "review" in r)
+        result.append(f"| {scope} | " + " | ".join(str(counts[s]) for s in REVIEW_STATES) + " |")
+    for status in reversed(REVIEW_STATES):
+        result += ["", f"### {status.title()}", "", "| Task | Source type | Finding and limits | Evidence |",
+                   "| --- | --- | --- | --- |"]
+        for r in reviewed:
+            review = r["review"]
+            if review["status"] != status:
+                continue
+            key = r["task_id"]
+            links = " · ".join(f"[{name}]({url})" for name, url in review["links"].items())
+            result.append(f"| `{key}` | {r['reference'].replace('|', ', ')} | {review['note']} | {links} |")
+    return result
+
+
+def snapshot_report():
+    rows = reviewed_snapshot()
     groups = {scope: select(rows, scope) for scope in SCOPES}
     text = [
         "# Task coverage snapshot",
         "",
         f"Recorded {AS_OF}. Regenerate with `python3 scripts/task_coverage.py --report`.",
         f"[Release]({PROJECT}/tree/{MAIN}/tasks) · [Staging]({PROJECT}/tree/{STAGE}/tasks) · "
-        "[Counting rules and limitations](README.md) · [Task index](roster.csv) · [Analyst labels](profiles.csv)",
+        "[Counting rules and limitations](README.md) · [Task index](roster.csv) · [Analyst labels](profiles.csv) · "
+        "[Reference audit](#reference-audit)",
         "",
         "## Distinct task IDs and observed official combinations",
         "",
@@ -289,26 +356,26 @@ def snapshot_report():
             counts = [sum(tag in r[axis].split("|") for r in groups[k]) for k in ("release", "stage", "ready", "all")]
             if tag != "unknown" or any(counts):
                 text.append(f"| {axis} | {tag} | " + " | ".join(map(str, counts)) + " |")
-    return "\n".join(text)
+    return "\n".join(text + review_tables(rows))
 
 
 def run(args):
     require(args.axes != "", "Specify at least one axis")
     require(args.add != "", "Specify a candidate ID")
     if args.report:
-        require(not any((args.tasks, args.profiles, args.scope, args.axes, args.where, args.add, args.add_dir,
+        require(not any((args.tasks, args.profiles, args.scope, args.axes, args.where, args.review,
+                         args.add, args.add_dir,
                          args.add_profile, args.format != "markdown")), "--report takes no other options")
         return snapshot_report()
     if args.tasks:
-        require(not args.scope, "--tasks selects a local corpus, omit --scope")
+        require(not args.scope and not args.review, "--tasks uses local data, omit --scope and --review")
         rows = {p.parent.name: manifest(p.parent) for p in sorted(args.tasks.glob("*/task.toml"))}
         require(rows, "No local task manifests found")
         annotate(rows, profiles(args.profiles) if args.profiles else {})
         scope, group = "local", list(rows.values())
     else:
         require(not args.profiles, "Use --profiles with --tasks")
-        rows = snapshot()
-        annotate(rows, profiles(DATA / "profiles.csv"), complete=True)
+        rows = reviewed_snapshot()
         scope = args.scope or "release"
         group = select(rows, scope)
 
@@ -332,6 +399,13 @@ def run(args):
         group = [row for row in group if value in row[field].split("|")]
         require(not candidate or value in candidate[field].split("|"), "Candidate outside filter")
 
+    filters = list(args.where)
+    if args.review:
+        require(candidate is None, "Omit additions when filtering the historical review")
+        group = [r for r in group if "review" in r and
+                 args.review in ("audited", r["review"]["status"])]
+        filters.append(f"review={args.review}")
+
     if args.format == "html":
         require(not candidate and not args.axes, "For HTML, select axes in the browser and omit additions")
         # Keep membership rules on the Python side, including the 93 shared IDs.
@@ -340,12 +414,14 @@ def run(args):
             keys = set(scopes["all"])
             scopes = {name: [r["task_id"] for r in select(rows, name) if r["task_id"] in keys] for name in SCOPES}
         payload = dict(rows=group, scope=scope, scopes=scopes, axes=AXES, vocabulary=VOCAB, project=PROJECT, stage=STAGE,
-                       filters=args.where, as_of=None if args.tasks else AS_OF)
+                       filters=filters, as_of=None if args.tasks else AS_OF)
         template = Path(__file__).with_suffix(".html").read_text(encoding="utf-8")
         return template.replace("__DATA__", json.dumps(payload).replace("<", r"\u003c"))
 
     report = coverage(group, (args.axes or "domain,capability,modality").split(","), candidate)
-    report.update(scope=scope, filters=args.where, as_of=None if args.tasks else AS_OF)
+    report.update(scope=scope, filters=filters, as_of=None if args.tasks else AS_OF)
+    if args.review:
+        report["reviews"] = {r["task_id"]: r["review"] for r in group}
     if args.format == "json":
         return json.dumps(report, ensure_ascii=False, indent=2)
     return markdown(report)
@@ -355,6 +431,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", action="store_true", help="Rebuild the complete snapshot tables")
     parser.add_argument("--scope", choices=SCOPES, help="Snapshot subset (default release)")
+    parser.add_argument("--review", choices=("audited", *REVIEW_STATES),
+                        help="Restrict a snapshot scope to the reference audit or one of its statuses")
     parser.add_argument("--tasks", type=Path, help="Read local */task.toml files instead")
     parser.add_argument("--profiles", type=Path, help="Optional local annotation CSV")
     parser.add_argument("--axes", help="1-3 comma-separated axes (default domain,capability,modality)")
