@@ -58,29 +58,39 @@ OpenAI Codex 根据任务描述、题面、声明的评分规则和能查到的�
 
 [标签字典](vocabulary.json)列出全部取值。主项包括识别诊断、转录译码、定位分区、计量估参、匹配配准、追踪与过程复原、空间与结构重建、未来预测、方案选择与优化、判断可确定范围。两视角配准后求距离时，主项是计量 `measure`，辅助项是匹配 `match`。恢复过去轨迹用 `track`，推断观测结束之后的结果用 `forecast`。只有题目直接问哪些结论可确定、有哪些相容解释等才标记 `identify_bounds`。只给数值容差不算。固定资料下的方案选择可以同时是 `decide` 与 `fixed`。
 
-真值来源和评分方法分开看。专家标注可以精确匹配，也可以容许位置误差。任意等价答案均可得分用 `alternatives`，要求列全用 `set`。一题可以采用多种判分规则。本分析没有重新证明 GT 正确性、唯一性或模型实际推理过程。首轮有 90 题的真值来源未确定，下面只复核这一批。
+真值来源和评分方法分开看。专家标注可以精确匹配，也可以容许位置误差。任意等价答案均可得分用 `alternatives`，要求列全用 `set`。一题可以采用多种判分规则。本分析没有重新证明 GT 正确性、唯一性或模型实际推理过程。
 
 ## 如何查真值来源
 
-[逐题依据与链接](RESULTS.md#reference-audit) · [核查记录](reference_audit.csv) · [首轮标注](https://github.com/cdb342/vision-last-exam/blob/d528b8a561dda9b3d1ccdd216c59d84dc7fea9af/docs/coverage/profiles.csv)
+[逐题依据与链接](RESULTS.md#reference-audit) · [首轮标注](https://github.com/cdb342/vision-last-exam/blob/d528b8a561dda9b3d1ccdd216c59d84dc7fea9af/docs/coverage/profiles.csv)
 
-按快照固定的版本检查题包与评分逻辑，再对照可取得的作者说明、原始记录和上游数据。只修改了 66 题的来源标签，另 272 题未参与这轮复核。确认来源不意味着答案正确、专家签字或可从题面唯一解出。
+362 题现已全部复核。第一批是初筛未确定来源的 90 题，第二批是已有来源标签的 272 题。逐题对照快照版本的题包、评分规则、作者记录和可取得的上游材料。正式版与暂存版共有的题仍按正式版取证。作者记录的直接观察也可以有据，核到来源不保证已经独立复现、专家签字、唯一可解或获官方接收。
+
+| 批次 | 题数 | 来源有据 | 部分有据 | 来源未明 |
+| --- | ---: | ---: | ---: | ---: |
+| [第一批](reference_audit.csv) | 90 | 42 | 24 | 24 |
+| [第二批](reference_followup.csv) | 272 | 238 | 24 | 10 |
+| **去重总计** | **362** | **280** | **48** | **34** |
+
+第一批为 66 题补充了来源。对照[第一批完成时的版本](https://github.com/cdb342/vision-last-exam/blob/32d090f6d49b27d196feaa742b42c5d3fc3e5e7d/docs/coverage/profiles.csv)，第二批有 107 题补充来源类型，23 题更换或删减类型，10 题退回 `unknown`，132 题保留原分类。分类表只改 `reference` 字段。两批均保留逐题依据，每题至少有一条指向固定提交的题内链接。
+
+按决定答案的证据选标签。例如标定位置再求距离可同时标为仪器量测与规则推导。真实地形上的虚拟相机位姿可以完全由渲染程序设定。同一份转写的两种导出仍属同一份标注。题目有捷径、难度不足或被移出候选，与来源能否查明分开记录。
 
 | 状态 | 题数 | 判断标准 |
 | --- | ---: | --- |
-| `documented` | 42 | 有材料说明来源与判分目标的关系。各题复算程度见对应记录。 |
-| `partial` | 24 | 部分字段或来源类型有依据。缺少的映射、争议假设等已逐题写明，仅标出能确认的部分。 |
-| `unresolved` | 24 | 只能查到录制素材、答案文件或标准解等，仍无法确认标注方法。来源保留为 `unknown`。 |
+| `documented` | 280 | 有材料说明来源与判分目标的关系。各题复算程度见对应记录。 |
+| `partial` | 48 | 部分字段或来源类型有依据。缺少的映射、争议假设等已逐题写明，仅标出能确认的部分。 |
+| `unresolved` | 34 | 只能查到录制素材、答案文件或标准解等，仍无法确认标注方法。来源保留为 `unknown`。 |
 
-在交互页面的 **Reference audit** 里选择状态，展开每道题的来源行。以下命令可以分别查看全部复核记录、部分有依据的题、来源未确定的题。使用复核筛选时，JSON 同时提供逐题说明和链接。缺省范围仍是正式版。
+在交互页面用 **Audit batch** 选择批次，用 **Reference audit** 选择证据状态，展开每道题的来源行。以下命令可以分别查看全部复核记录、部分有依据的题、来源未确定的题。使用复核筛选时，JSON 同时提供逐题说明和链接。缺省范围仍是正式版。
 
 ```sh
 python3 scripts/task_coverage.py --scope all --review audited --axes reference --format json
-python3 scripts/task_coverage.py --scope all --review partial --axes primary
+python3 scripts/task_coverage.py --scope all --batch followup --review partial --axes primary
 python3 scripts/task_coverage.py --scope all --review unresolved --axes domain
 ```
 
-常规来源统计会计入部分有依据的标签。筛选 `documented` 只查看这次复核的 42 题，不能把未复核的题自动算作已确认。复核筛选只适用于此次快照，不能和本地题包或增量试算混用。
+常规来源统计会计入部分有依据的标签。在全部范围内筛选 `documented` 可单看 280 题，添加 `--batch initial` 或 `--batch followup` 可限定核查批次。复核筛选只适用于此次快照，不能和本地题包或增量试算混用。
 
 **几种可复查的核对方法**
 
@@ -88,8 +98,13 @@ python3 scripts/task_coverage.py --scope all --review unresolved --axes domain
 - 定位题用原文件名查询 Wikimedia Commons 页面坐标，逐张比较经纬度。爆炸测距用声画起点之差乘题设声速，水跃用给出的弗劳德数和题面公式复算。
 - T-LESS 料箱题按场景、帧号读取 `tless_test_primesense_all.zip` 中的 `scene_gt.json`，按物体编号统计全部实例，再用 `raw_to_part` 换成题包编号。每个视角分别对照同一料箱，不能把三个视角的数量相加。
 - 阿拉伯语索引按顺序读取两份固定版本 RASAM PAGE XML 的正文区，依题目规则逐一检查 28 个词与 70 行的包含关系。另以布局表核对拼接编号。历史书手题按作者 ID 把页面分组，按无序集合比对。
+- 电路板题用图像尺寸、类别和排序后的缺陷框匹配验证集 JSON。24 个框唯一对应六条图像记录。心脏 MRI 以来源编号联结测试集 CSV，逐例核对十例类别、两个关键帧和两项射血分数，允许原表取整误差。
+- 建筑损伤题按灾后图文件名和等级筛选 xBD 多边形。五幅图上的 12 个目标均有至少两处候选，仅凭等级无法确认具体建筑。
+- 相机重访题对十组共 88 个位移向量分别求最小欧氏距离，核查范围限于题包保留的候选。滑块拼图从初盘按记录移动空位 34 步。两道心率题分别对 54 次和 30 次屏显读数分窗求均值并保留一位小数。
+- 沸腾题按帧率换算，原片 180 帧约对应 3551 个传感器采样点。读取所链接的热学数组，分别对 `surface_temperature_C`、`thermocouple_1_C`、`heat_flux_W_cm2` 求滑动均值，保留两位小数。六组三列数值均有匹配窗口，起点不唯一。
+- 刀具题先将清单中的 22 处论文标签映射到题设类别再比较。投篮题先按构建脚本的固定种子打乱六条人工标注，再对照题内编号。
 
-工具离线运行。证据链接可能指向含有答案的评审材料，勿放入答题环境。修订来源时同时检查 [profiles.csv](profiles.csv) 和 [reference_audit.csv](reference_audit.csv)。证据路径以 `|` 分隔，题内相对路径使用实际复核的提交版本，外部链接使用 HTTPS。重新生成报告，核对[测试预期](../../scripts/test_task_coverage.py)。
+工具离线运行。证据链接可能指向含有答案的评审材料，勿放入答题环境。修订来源时同时检查 [profiles.csv](profiles.csv) 和对应批次的核查表。证据路径以 `|` 分隔，题内相对路径使用实际复核的提交版本，外部链接使用 HTTPS。重新生成报告，核对[测试预期](../../scripts/test_task_coverage.py)。
 
 ## 如何看覆盖度
 

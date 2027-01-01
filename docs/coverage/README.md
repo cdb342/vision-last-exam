@@ -58,29 +58,39 @@ The profiles are a first pass by OpenAI Codex using task descriptions, instructi
 
 Use the [vocabulary](vocabulary.json) for all codes. Choose the primary operation from the requested output. For instance, matching marks across two views to estimate a distance is primarily `measure`, with `match` as secondary. A recovered past trajectory is `track`, predicting beyond the cutoff is `forecast`. Reserve `identify_bounds` for tasks asking what can be determined or which hypotheses remain compatible. A tolerance alone does not qualify. Selecting an action from fixed material can be `decide` with `fixed` interaction.
 
-Distinguish the reference source from the answer policy. A curated annotation can be scored exactly or with a tolerance. Accepting any equivalent answer (`alternatives`) differs from requiring the full collection (`set`). Multiple rules may apply. The audit does not validate ground truth, prove uniqueness or infer what a model actually did. The first pass left 90 reference sources unresolved. The follow-up below covers exactly those IDs.
+Distinguish the reference source from the answer policy. A curated annotation can be scored exactly or with a tolerance. Accepting any equivalent answer (`alternatives`) differs from requiring the full collection (`set`). Multiple rules may apply. The audit does not validate ground truth, prove uniqueness or infer what a model actually did.
 
 ## Checking reference provenance
 
-[Per-task evidence and links](RESULTS.md#reference-audit) · [Source notes](reference_audit.csv) · [Initial profiles](https://github.com/cdb342/vision-last-exam/blob/d528b8a561dda9b3d1ccdd216c59d84dc7fea9af/docs/coverage/profiles.csv)
+[Per-task evidence and links](RESULTS.md#reference-audit) · [Initial profiles](https://github.com/cdb342/vision-last-exam/blob/d528b8a561dda9b3d1ccdd216c59d84dc7fea9af/docs/coverage/profiles.csv)
 
-We checked the pinned task materials, including the grading contract, against provenance notes, original records and upstream data where available. The follow-up changes only the reference tags of 66 profiles. The other 272 first-pass profiles were outside the review. The label describes a source type. It does not certify correctness, expert authorship or solvability.
+All 362 snapshot IDs have a review. The initial 90 lacked source tags. The follow-up checked the other 272 against the pinned tasks, grading rules, source notes and available upstream records. For IDs shared with staging the evidence stays pinned to the release. A documented source can be a contributor's direct observation. It does not imply independent replication, expert review, a unique solution or an accepted submission.
+
+| Batch | IDs | Documented | Partial | Unresolved |
+| --- | ---: | ---: | ---: | ---: |
+| [Initial](reference_audit.csv) | 90 | 42 | 24 | 24 |
+| [Follow-up](reference_followup.csv) | 272 | 238 | 24 | 10 |
+| **Distinct tasks** | **362** | **280** | **48** | **34** |
+
+The first batch changed 66 source tags. Compared with the [90-task review revision](https://github.com/cdb342/vision-last-exam/blob/32d090f6d49b27d196feaa742b42c5d3fc3e5e7d/docs/coverage/profiles.csv), the follow-up expands 107 profiles, revises or removes types on 23 and resets 10 to `unknown`. The remaining 132 keep their source types. Only the `reference` field changes. Both batches have a review note and at least one pinned task link for every ID.
+
+Choose tags for the evidence that sets the answer. For example, calibrated camera positions plus a distance calculation support `measurement|derivation`. A virtual camera over a real terrain map can still have a pose set entirely by `construction`. The same transcription in two file formats counts as one underlying annotation. Separate judgments about shortcuts, difficulty and task removal from source identification.
 
 | Status | IDs | Meaning |
 | --- | ---: | --- |
-| `documented` | 42 | Evidence identifies the source and how it relates to the scored answer. The degree of independent checking varies by row. |
-| `partial` | 24 | A component or source type is identifiable. The note records a missing alignment, disputed assumption or other limit. Only supported types are tagged. |
-| `unresolved` | 24 | A source video, stored answer or oracle alone cannot establish the labeling method. The reference stays `unknown`. |
+| `documented` | 280 | Evidence identifies the source and how it relates to the scored answer. The degree of independent checking varies by row. |
+| `partial` | 48 | A component or source type is identifiable. The note records a missing alignment, disputed assumption or other limit. Only supported types are tagged. |
+| `unresolved` | 34 | A source video, stored answer or oracle alone cannot establish the labeling method. The reference stays `unknown`. |
 
-In the HTML viewer select **Reference audit** and expand a task’s reference row. Use the following commands for the complete audit and for the cases needing stronger evidence. JSON includes notes and links when a review filter is selected. The snapshot scope still defaults to `release`.
+In the HTML viewer combine **Audit batch** with **Reference audit** and expand a task’s reference row. Use the following commands for the complete audit and for the cases needing stronger evidence. JSON includes notes and links when a review filter is selected. The snapshot scope still defaults to `release`.
 
 ```sh
 python3 scripts/task_coverage.py --scope all --review audited --axes reference --format json
-python3 scripts/task_coverage.py --scope all --review partial --axes primary
+python3 scripts/task_coverage.py --scope all --batch followup --review partial --axes primary
 python3 scripts/task_coverage.py --scope all --review unresolved --axes domain
 ```
 
-The default reference counts include supported types from partial rows. A documented-only query covers just the 42 in this follow-up. Unreviewed rows cannot be inferred to have stronger evidence. Review filters do not apply to local tasks or candidate additions.
+The default reference counts include supported types from partial rows. Use `--review documented` for the 280 with a documented source in the full snapshot. Restrict either status or all reviews to a batch with `--batch initial` or `--batch followup`. Review filters do not apply to local tasks or candidate additions.
 
 **How to reproduce spot checks**
 
@@ -88,8 +98,13 @@ The default reference counts include supported types from partial rows. A docume
 - For the GPS photographs, resolve each stored file title through Wikimedia Commons page coordinates. Compare latitude and longitude separately. For acoustic distance and hydraulic ratios, use the onset pairs and speed constant, or the Froude values and the equation in the prompt.
 - For T-LESS, join the selected test scenes and frame IDs to `scene_gt.json` from `tless_test_primesense_all.zip`. Count every annotated instance by object ID and apply `raw_to_part` in each view. Compare each view to its bin separately. Summing across views would count the same inventory three times.
 - For the Arabic index, read the two pinned RASAM PAGE XML main zones in order. Apply the task’s normalization and substring test to each of 28 queries against 70 lines. Check the fragment register separately against the layout. For the historical-writer grouping, partition the folios by the recorded writer ID and compare unordered groups.
+- For the PCB task, compare each board's dimensions, class and sorted bounding boxes to the linked validation JSON. All 24 boxes resolve to six unique entries. For cardiac MRI, join the ten cases to the linked test CSV by source ID and compare pathology, both frame numbers and both ejection fractions within rounding precision.
+- For xBD, group the post-disaster polygons by file stem and damage grade. All twelve groups contain at least two candidate buildings across five tiles. A matching grade alone does not identify a building.
+- For camera revisits, minimize the Euclidean norm over each of the ten groups of stored offsets (88 vectors). This checks the retained candidates only. Replay the 34 blank moves from the recorded sliding-puzzle grid. For the two heart-rate tasks average each window's display readings and round to one decimal place (54 and 30 readings).
+- For BoilingBench, use the linked thermal array. At the stated frame rate 180 source frames span about 3,551 sensor samples. Compare the sliding means of `surface_temperature_C`, `thermocouple_1_C` and `heat_flux_W_cm2` to the stored triples rounded to two decimals. All six have matching windows. Matching start times are nonunique.
+- For the tool-wear study, map the 22 manifest labels to the task vocabulary before comparison. For the six basketball shots, apply the builder's seeded shuffle to the annotation rows before matching them to shot IDs.
 
-The application is offline. Evidence links can point to answer-bearing reviewer material. Keep this audit outside solver inputs. When correcting a reference, edit [profiles.csv](profiles.csv) and [reference_audit.csv](reference_audit.csv) together. Within the latter, separate evidence paths with `|`. Task-relative paths resolve against the reviewed commit. External references use HTTPS. Regenerate the report and review the pinned expectations in [the tests](../../scripts/test_task_coverage.py).
+The application is offline. Evidence links can point to answer-bearing reviewer material. Keep this audit outside solver inputs. When correcting a reference, edit [profiles.csv](profiles.csv) and the matching batch CSV together. In the batch file, separate evidence paths with `|`. Task-relative paths resolve against the reviewed commit. External references use HTTPS. Regenerate the report and review the pinned expectations in [the tests](../../scripts/test_task_coverage.py).
 
 ## Interpreting the counts
 

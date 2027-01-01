@@ -109,33 +109,74 @@ class SnapshotTests(unittest.TestCase):
 
     def test_unknown_is_missing_evidence(self):
         stats = tc.coverage(list(self.rows.values()), ["reference", "primary"])
-        self.assertEqual((stats["tasks"], stats["known"], len(stats["unknown_ids"])), (362, 338, 24))
+        self.assertEqual((stats["tasks"], stats["known"], len(stats["unknown_ids"])), (362, 328, 34))
         self.assertTrue(all("unknown" not in cell["values"] for cell in stats["cells"]))
 
     def test_original_unresolved_cohort_and_review_status(self):
         rows = tc.reviewed_snapshot()
-        reviewed = [r for r in rows.values() if "review" in r]
+        reviewed = [r for r in rows.values() if r["review"]["batch"] == "initial"]
         # Sorted IDs with reference=unknown at d528b8a, joined with LF, no final LF.
         ids = "\n".join(sorted(r["task_id"] for r in reviewed))
         self.assertEqual(hashlib.sha256(ids.encode()).hexdigest(),
                          "544be346a01390b9ce879279d698ecbe3411f9c2b7282bdef260e968fba74688")
         for scope, expected in {"release": (21, 20, 24), "added": (12, 1, 0),
                                 "ready": (9, 3, 0), "all": (42, 24, 24)}.items():
-            counts = Counter(r["review"]["status"] for r in tc.select(rows, scope) if "review" in r)
+            counts = Counter(r["review"]["status"] for r in tc.select(rows, scope)
+                             if r["review"]["batch"] == "initial")
             self.assertEqual(tuple(counts[s] for s in tc.REVIEW_STATES), expected)
-        for row in reviewed:
+
+    def test_followup_covers_the_complement(self):
+        rows = tc.reviewed_snapshot()
+        reviewed = [r for r in rows.values() if r["review"]["batch"] == "followup"]
+        ids = "\n".join(sorted(r["task_id"] for r in reviewed))
+        self.assertEqual(hashlib.sha256(ids.encode()).hexdigest(),
+                         "2c1fb4de2c835e059cc4eb088681979080a9c68077e7416ec1150754de3fd966")
+        for scope, expected in {"release": (29, 18, 10), "added": (24, 1, 0),
+                                "ready": (166, 4, 0), "draft": (19, 1, 0), "all": (238, 24, 10)}.items():
+            counts = Counter(r["review"]["status"] for r in tc.select(rows, scope)
+                             if r["review"]["batch"] == "followup")
+            self.assertEqual(tuple(counts[s] for s in tc.REVIEW_STATES), expected)
+        self.assertEqual(len(rows), 362)
+        for row in rows.values():
             review = row["review"]
             self.assertEqual(row["reference"] == "unknown", review["status"] == "unresolved")
             prefix = f"{tc.PROJECT}/blob/{row['head']}/tasks/{row['task_id']}/"
             self.assertTrue(any(url.startswith(prefix) for url in review["links"].values()))
 
+    def test_reference_corrected_independently_of_media(self):
+        rows = tc.reviewed_snapshot()
+        for key, sources, status in (
+            ("bio-bioscan-cryptic-001", "annotation", "documented"),
+            ("geo-disaster-damage-001", "annotation", "partial"),
+            ("game-dice-cup-001", "unknown", "unresolved"),
+            ("game-15puzzle-blind-001", "record|derivation", "documented"),
+            ("geo-terrain-multisensor-001", "construction", "documented"),
+        ):
+            self.assertEqual((rows[key]["reference"], rows[key]["review"]["status"]), (sources, status))
+
+    def test_batch_and_status_filters_intersect(self):
+        args = ["--format", "json", "--scope", "all", "--axes", "reference"]
+        initial = json.loads(cli(*args, "--batch", "initial"))
+        later = json.loads(cli(*args, "--batch", "followup"))
+        self.assertEqual((initial["tasks"], initial["known"]), (90, 66))
+        self.assertEqual((later["tasks"], later["known"]), (272, 262))
+        self.assertFalse(set(initial["reviews"]) & set(later["reviews"]))
+        self.assertEqual(set(initial["reviews"]) | set(later["reviews"]), set(self.rows))
+        missing = json.loads(cli(*args, "--batch", "followup", "--review", "unresolved"))
+        self.assertEqual(sorted(missing["reviews"]), later["unknown_ids"])
+        self.assertEqual(missing["tasks"], 10)
+        draft = json.loads(cli("--scope", "draft", "--batch", "initial", "--format", "json"))
+        self.assertEqual(draft["reviews"], {})
+        cli("--batch", "followup", "--add", "ind-edge-forensics-001", error=True)
+        cli("--batch", "initial", "--report", error=True)
+
     def test_audit_selection_keeps_partial_separate(self):
         args = ["--format", "json", "--scope", "all", "--axes", "reference"]
         result = json.loads(cli(*args, "--review", "audited"))
-        self.assertEqual((result["tasks"], result["known"], len(result["reviews"])), (90, 66, 90))
-        self.assertEqual(len(result["unknown_ids"]), 24)
+        self.assertEqual((result["tasks"], result["known"], len(result["reviews"])), (362, 328, 362))
+        self.assertEqual(len(result["unknown_ids"]), 34)
         part = json.loads(cli(*args, "--review", "partial"))
-        self.assertEqual((part["tasks"], part["known"]), (24, 24))
+        self.assertEqual((part["tasks"], part["known"]), (48, 48))
         self.assertIn("ind-pulley-phase-001", part["reviews"])
         self.assertNotIn("ind-composite-tap-001", part["reviews"])
         unresolved = json.loads(cli(*args, "--review", "unresolved"))
@@ -285,6 +326,7 @@ class LocalTests(unittest.TestCase):
                     [[record[0], "documented", *record[2:]]],
                     [[record[0], "other", *record[2:]]],
                     [[*record[:2], "", record[3]]],
+                    [[*record[:3], "https://example.org/external"]],
                     [[*record[:3], "../task.toml"]], [[*record[:3], "javascript:alert(1)"]]):
             with self.subTest(bad=bad):
                 with self.path.open("w", newline="", encoding="utf-8") as stream:
@@ -292,9 +334,24 @@ class LocalTests(unittest.TestCase):
                     writer.writerow(["task_id", "status", "note", "evidence"])
                     writer.writerows(bad)
                 with self.assertRaises(ValueError):
-                    tc.review_references({row["task_id"]: dict(row, head=tc.MAIN)}, self.path)
+                    tc.review_references({row["task_id"]: dict(row, head=tc.MAIN)}, {"initial": self.path})
+
+    def test_known_sources_need_one_review_across_batches(self):
+        key = "med-audit-001"
+        rows = {key: {"reference": "annotation", "head": tc.MAIN}}
+        header = "task_id,status,note,evidence\n"
+        paths = {"initial": self.path, "followup": self.root / "more.csv"}
+        for path in paths.values():
+            path.write_text(header, encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Missing reference reviews"):
+            tc.review_references(rows, paths)
+        for path in paths.values():
+            path.write_text(header + f"{key},documented,Source masks.,task.toml\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "duplicate reference review"):
+            tc.review_references(rows, paths)
 
     def test_no_historical_review_on_local_tasks(self):
+        cli("--tasks", str(self.root), "--batch", "initial", error=True)
         cli("--tasks", str(self.root), "--review", "audited", error=True)
         local = cli("--tasks", str(self.root), "--format", "html")
         payload = json.loads(local.split('id="payload" type="application/json">')[1].split("</script>")[0])
@@ -309,7 +366,8 @@ class LocalTests(unittest.TestCase):
         page = cli("--scope", "all", "--format", "html")
         data = json.loads(page.split('id="payload" type="application/json">')[1].split("</script>")[0])
         self.assertEqual(len(data["rows"]), 362)
-        self.assertEqual(sum("review" in r for r in data["rows"]), 90)
+        self.assertEqual(sum("review" in r for r in data["rows"]), 362)
+        self.assertEqual(Counter(r["review"]["batch"] for r in data["rows"]), {"initial": 90, "followup": 272})
         self.assertEqual(len(data["scopes"]["stage"]), 131)
         self.assertEqual(len(data["scopes"]["release"]), 122)
         cli("--format", "html", "--axes", "work", error=True)

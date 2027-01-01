@@ -29,6 +29,7 @@ FACETS = "subject observation challenge reasoning space time interaction referen
 PROFILE_FIELDS = ["task_id", "summary_zh", "primary", "secondary", *FACETS]
 ROSTER_FIELDS = "task_id origin pr head labels domain capability modality seconds stage_seconds".split()
 REVIEW_STATES = ("documented", "partial", "unresolved")
+REVIEW_BATCHES = {"initial": DATA / "reference_audit.csv", "followup": DATA / "reference_followup.csv"}
 SCOPES = {
     "release": {"released", "both"},
     "stage": {"staged", "both"},
@@ -229,12 +230,15 @@ def markdown(report):
     return "\n".join(lines)
 
 
-def review_references(rows, path=DATA / "reference_audit.csv"):
-    """Attach evidence for the originally unresolved IDs, pinned to the reviewed revision."""
+def review_references(rows, batches=REVIEW_BATCHES):
+    """Each snapshot ID needs one review tied to its own revision, including known types."""
     seen = set()
-    for entry in csv_rows(path, ["task_id", "status", "note", "evidence"]):
+    fields = ["task_id", "status", "note", "evidence"]
+    entries = ((batch, entry) for batch, path in batches.items() for entry in csv_rows(path, fields))
+    for batch, entry in entries:
         key, status = entry["task_id"], entry["status"]
         require(key in rows and status in REVIEW_STATES, f"{key}: unknown task or review status")
+        require(key not in seen, f"{key}: duplicate reference review across batches")
         row = rows[key]
         require((row["reference"] == "unknown") == (status == "unresolved"),
                 f"{key}: reference and status disagree")
@@ -251,10 +255,12 @@ def review_references(rows, path=DATA / "reference_audit.csv"):
             label = source.split("/")[2] if source.startswith("https://") else source
             require(label not in links, f"{key}: duplicate evidence label")
             links[label] = url
-        row["review"] = {"status": status, "note": note, "links": links}
+        require(any(not source.startswith("https:") for source in entry["evidence"].split("|")),
+                f"{key}: include evidence from the pinned task")
+        row["review"] = {"batch": batch, "status": status, "note": note, "links": links}
         seen.add(key)
-    missing = {k for k, v in rows.items() if v["reference"] == "unknown"} - seen
-    require(not missing, f"Missing unresolved evidence notes: {sorted(missing)}")
+    missing = set(rows) - seen
+    require(not missing, f"Missing reference reviews: {sorted(missing)}")
 
 
 def reviewed_snapshot():
@@ -265,11 +271,13 @@ def reviewed_snapshot():
 
 
 def review_tables(rows):
-    reviewed = [r for r in rows.values() if "review" in r]
+    reviewed = list(rows.values())
     result = [
         "", "## Reference audit", "",
-        f"The follow-up covers the {len(reviewed)} previously unresolved IDs. "
-        "It does not reassess the other profiles. Evidence links use the reviewed revision, "
+        f"All {len(reviewed)} snapshot IDs were checked once across two batches. "
+        "The [initial batch](reference_audit.csv) covered the missing sources. "
+        "The [follow-up](reference_followup.csv) rechecked the existing tags. "
+        "Task links use the reviewed revision, "
         "including the release revision for IDs shared with staging. External pages may change.",
         "",
         "Documented identifies a source and its role. Partial records only the supported part. "
@@ -279,19 +287,24 @@ def review_tables(rows):
         "| Reviewed subset | Documented | Partial | Unresolved |",
         "| --- | ---: | ---: | ---: |",
     ]
-    for scope in ("release", "added", "ready", "all"):
-        counts = Counter(r["review"]["status"] for r in select(rows, scope) if "review" in r)
-        result.append(f"| {scope} | " + " | ".join(str(counts[s]) for s in REVIEW_STATES) + " |")
+    for batch in REVIEW_BATCHES:
+        result += [f"| **{batch}** | | | |"]
+        for scope in ("release", "added", "ready", "draft", "all"):
+            counts = Counter(r["review"]["status"] for r in select(rows, scope)
+                             if r["review"]["batch"] == batch)
+            result.append(f"| {scope} | " + " | ".join(str(counts[s]) for s in REVIEW_STATES) + " |")
+    counts = Counter(r["review"]["status"] for r in reviewed)
+    result.append("| **Both batches** | " + " | ".join(str(counts[s]) for s in REVIEW_STATES) + " |")
     for status in reversed(REVIEW_STATES):
-        result += ["", f"### {status.title()}", "", "| Task | Source type | Finding and limits | Evidence |",
-                   "| --- | --- | --- | --- |"]
+        result += ["", f"### {status.title()}", "", "| Task | Batch | Source type | Finding and limits | Evidence |",
+                   "| --- | --- | --- | --- | --- |"]
         for r in reviewed:
             review = r["review"]
             if review["status"] != status:
                 continue
             key = r["task_id"]
             links = " · ".join(f"[{name}]({url})" for name, url in review["links"].items())
-            result.append(f"| `{key}` | {r['reference'].replace('|', ', ')} | {review['note']} | {links} |")
+            result.append(f"| `{key}` | {review['batch']} | {r['reference'].replace('|', ', ')} | {review['note']} | {links} |")
     return result
 
 
@@ -363,12 +376,12 @@ def run(args):
     require(args.axes != "", "Specify at least one axis")
     require(args.add != "", "Specify a candidate ID")
     if args.report:
-        require(not any((args.tasks, args.profiles, args.scope, args.axes, args.where, args.review,
+        require(not any((args.tasks, args.profiles, args.scope, args.axes, args.where, args.review, args.batch,
                          args.add, args.add_dir,
                          args.add_profile, args.format != "markdown")), "--report takes no other options")
         return snapshot_report()
     if args.tasks:
-        require(not args.scope and not args.review, "--tasks uses local data, omit --scope and --review")
+        require(not (args.scope or args.review or args.batch), "Omit --scope, --review and --batch with --tasks")
         rows = {p.parent.name: manifest(p.parent) for p in sorted(args.tasks.glob("*/task.toml"))}
         require(rows, "No local task manifests found")
         annotate(rows, profiles(args.profiles) if args.profiles else {})
@@ -400,11 +413,14 @@ def run(args):
         require(not candidate or value in candidate[field].split("|"), "Candidate outside filter")
 
     filters = list(args.where)
-    if args.review:
+    if args.review or args.batch:
         require(candidate is None, "Omit additions when filtering the historical review")
-        group = [r for r in group if "review" in r and
-                 args.review in ("audited", r["review"]["status"])]
-        filters.append(f"review={args.review}")
+        if args.batch:
+            group = [r for r in group if r["review"]["batch"] == args.batch]
+            filters.append(f"batch={args.batch}")
+        if args.review:
+            group = [r for r in group if args.review in ("audited", r["review"]["status"])]
+            filters.append(f"review={args.review}")
 
     if args.format == "html":
         require(not candidate and not args.axes, "For HTML, select axes in the browser and omit additions")
@@ -420,7 +436,7 @@ def run(args):
 
     report = coverage(group, (args.axes or "domain,capability,modality").split(","), candidate)
     report.update(scope=scope, filters=filters, as_of=None if args.tasks else AS_OF)
-    if args.review:
+    if args.review or args.batch:
         report["reviews"] = {r["task_id"]: r["review"] for r in group}
     if args.format == "json":
         return json.dumps(report, ensure_ascii=False, indent=2)
@@ -431,6 +447,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", action="store_true", help="Rebuild the complete snapshot tables")
     parser.add_argument("--scope", choices=SCOPES, help="Snapshot subset (default release)")
+    parser.add_argument("--batch", choices=REVIEW_BATCHES, help="Restrict the snapshot to one review batch")
     parser.add_argument("--review", choices=("audited", *REVIEW_STATES),
                         help="Restrict a snapshot scope to the reference audit or one of its statuses")
     parser.add_argument("--tasks", type=Path, help="Read local */task.toml files instead")
